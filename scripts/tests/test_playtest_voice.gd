@@ -197,3 +197,48 @@ func test_talking_to_naomi_again_does_not_replay_her_line() -> void:
 func _frames(count: int) -> void:
 	for _i: int in count:
 		await runner.get_tree().process_frame
+
+
+func test_handover_camera_tracks_live_lines_and_returns_control() -> void:
+	var reduced: bool = Settings.get_value("reduce_motion")
+	Settings.set_value("reduce_motion", false)
+	_main = load(MAIN_SCENE).instantiate()
+	runner.add_child(_main)
+	var actor: WardCharacter = (_main.get_node("World") as AuthoredWorld).get_character("staff_bennett")
+	var info: InfoPanel = _main.get_node("InfoPanel")
+	var card: Control = info.get_node("Root/Panel")
+	var left: float = card.anchor_left
+	var view: Viewport = info.get_viewport()
+	var original: Camera3D = view.get_camera_3d()
+	var player: Node3D = _main.get_node("Player")
+	player.global_position = actor.global_position + Vector3.BACK * 1.6
+	var start: Transform3D = original.global_transform
+	(actor.get_node("Interactable") as Interactable).interact(player)
+	await runner.get_tree().create_timer(0.6).timeout
+	var lens: Camera3D = view.get_camera_3d()
+	check(lens != original, "first greeting frames the live actor")
+	check(card.anchor_left > 0.5, "card clears the performance")
+	var face: Vector2 = lens.unproject_position(actor.global_position + Vector3.UP * 1.55)
+	check(face.x > 0 and face.x < card.position.x and face.y > 0, "face visible beside card")
+	info.close()
+	check_eq(view.get_camera_3d(), original, "close immediately restores first person")
+	check_eq(card.anchor_left, left, "card layout restored")
+	check_eq(original.global_transform, start, "original camera did not move")
+	AudioDirector.cancel_pending_events()
+	var badge: Dictionary = {"voice_speaker": "staff_bennett", "voiced": false}
+	info.open(badge)
+	for id: String in AudioDirector.get_scene_lines(HANDOVER_SCENE):
+		EventBus.subtitle_shown.emit(id, "", "", 1.0)
+		check(view.get_camera_3d() != original, "framed " + id)
+		EventBus.dialogue_line_finished.emit(id, true)
+	check_eq(view.get_camera_3d(), original, "last line restores first person")
+	info.open(badge)
+	EventBus.subtitle_shown.emit(BENNETT_GREETING, "", "", 1.0)
+	EventBus.dialogue_line_finished.emit(BENNETT_GREETING, false)
+	check_eq(view.get_camera_3d(), original, "interruption releases the camera")
+	Settings.set_value("reduce_motion", true)
+	info.open(badge)
+	EventBus.subtitle_shown.emit(BENNETT_GREETING, "", "", 1.0)
+	check_eq(view.get_camera_3d(), original, "reduce motion keeps first person")
+	info.close()
+	Settings.set_value("reduce_motion", reduced)
