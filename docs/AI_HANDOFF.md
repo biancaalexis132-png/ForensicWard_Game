@@ -20,6 +20,7 @@ One row per branch that someone is working on. Claim the folders or files you wi
 
 | Workstream | Branch | Agent / session | Latest verified commit | Claimed files | State |
 |---|---|---|---|---|---|
+| Live Naomi handover | `codex/live-naomi-handover` (#154) | Codex | `fb1919e` | `scripts/ui/InfoPanel.gd`, `scripts/tests/test_playtest_voice.gd` | CI passed, Mac visual and audio review pending |
 | Staff remember earlier choices | `claude/staff-remember-choices` (draft PR to `main`) | Claude Code (cloud) | see Log | `data/acknowledgements.json`, `scripts/narrative/Acknowledgements.gd`, `test_acknowledgements.gd`; 5 lines in `Character.gd` | Lines approved by Bi 2026-11-05 |
 | Elias meds and labs (approved by Bi 2026-11-05) | `claude/meds-labs-approved` (draft PR to `main`; #134 merged) | Claude Code (cloud) | see PR | `data/clinical_workups/*`, `scripts/clinical/ClinicalWorkup.gd`, `ClinicalOrders.result_for`, `scripts/tests/test_clinical_workup.gd` | Draft; locked in every build until approved. The "Flesh out the Elias encounter" session owns the encounter UI and `data/elias_encounter.json` |
 | Smooth panel, menu and subtitle transitions | `claude/smooth-transitions` (draft PR to `main`) | Claude Code (cloud) | see Log | `scripts/ui/UITransition.gd`, `test_ui_transitions.gd`; small edits to `Main.gd` (`_open_panel` split, fade), `InfoPanel.gd`, `HUD.gd` | Full QA; waiting on Bi |
@@ -688,6 +689,16 @@ Copy this block to the top of the log and fill every field. Write "none" rather 
 ```
 
 ## Log
+
+### 2026-12-20 — Codex — Chapter 1 live handover (#154)
+
+- Verified `codex/live-naomi-handover` at `fb1919e88304c241a271fde4e3a0198232e7c19f` against main `5199b50f59c1e365188b61c9f6485efb1d878516`. No review threads. The older lighting entry predates current main.
+- `scripts/ui/InfoPanel.gd` follows Naomi's five existing voice cues with a temporary camera and moves the card aside. Closing releases the camera. Reduce Motion keeps the usual view. Tests in `scripts/tests/test_playtest_voice.gd`. No clinical, save or dialogue changes.
+- Hosted Godot 4.7 validation run 50501063253 passed (python3 tests/qa/run.py with CI Godot). Gameplay 484/0, GLB 211/0. Mac 4.7.2 focused 9/0 and five-cue playback restored the camera. Local suite 484/0 included missing imported resource errors after file offloading. Music mock server binding blocked locally. Use hosted results. Export booted with --headless --quit-after 10. Standard signature passed, strict passed on a clean copy without FinderInfo. Build is local only in outputs/ForensicWard-Handover.app.
+- Next steps for Mac review
+  1. Play Chapter 1 near and far from Naomi. Check framing, card, subtitles and audio through all five lines.
+  2. Close midway, walk away, return and check for repeats. Repeat from a new game with Reduce Motion.
+  3. If adjustments are needed, change InfoPanel.gd and rerun the voice tests and full QA on a fully downloaded checkout.
 
 ### 2026-11-05 evening — Claude Code — lighting and materials baseline
 

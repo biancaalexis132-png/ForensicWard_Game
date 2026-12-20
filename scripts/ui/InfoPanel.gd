@@ -37,7 +37,22 @@ var is_open: bool = false
 var blocking: bool = false
 
 
+# A temporary lens on the live ward. The player's camera and interaction ray
+# remain untouched. AudioDirector still owns all timing and interruption.
+var _handover_pending: bool = false
+var _lens: Camera3D
+var _previous: Camera3D
+var _naomi: WardCharacter
+var _shots: Array = []
+var _dim_color: Color
+
+
 func _ready() -> void:
+	_dim_color = $Root/Dim.color
+	EventBus.subtitle_shown.connect(_on_spoken_line)
+	EventBus.dialogue_line_finished.connect(_on_line_end)
+	EventBus.game_loaded.connect(func(_slot: int) -> void: _release_lens())
+	set_process(false)
 	visible = false
 	_options = VBoxContainer.new()
 	_close_button.get_parent().add_child(_options)
@@ -79,6 +94,8 @@ func _unhandled_input(event: InputEvent) -> void:
 
 
 func open(data: Dictionary) -> void:
+	_release_lens()
+	_handover_pending = data.get("voice_speaker", "") == "staff_bennett" and not data.get("voiced", true)
 	# Already showing (a choice's response, the next scene): ease the new text in.
 	if is_open:
 		UITransition.fade_in(_body, UITransition.TEXT_SECONDS)
@@ -113,6 +130,7 @@ func open(data: Dictionary) -> void:
 func close() -> void:
 	if not is_open or blocking:
 		return
+	_release_lens()
 	_conversation.cancel()
 	_document.clear()
 	_document.visible = false
@@ -156,3 +174,98 @@ func _select_option(interaction_id: String, option_id: String) -> void:
 	# The handler may have replaced this panel with its response or changed chapter.
 	if is_open and _interaction_id == interaction_id:
 		close()
+
+
+func _on_spoken_line(id: String, _speaker: String, _text: String, _duration: float) -> void:
+	if _handover_pending and id == "ch1_b2_bennett_001":
+		_handover_pending = false
+		_start_handover()
+	if not is_instance_valid(_lens):
+		return
+	for shot: Dictionary in _shots:
+		if shot["line"] == id:
+			_frame(float(shot["fov"]))
+			return
+	_release_lens()
+
+
+func _start_handover() -> void:
+	var view: Viewport = get_viewport()
+	var size: Vector2 = view.get_visible_rect().size
+	if Settings.get_value("reduce_motion") or size.x < 900 or size.x < size.y:
+		return
+	var camera: Camera3D = view.get_camera_3d()
+	if camera == null:
+		return
+	var data: Variant = JSON.parse_string(FileAccess.get_file_as_string("res://data/cinematics/naomi_handover.json"))
+	if not data is Dictionary or not data.get("shots") is Array or data.shots.is_empty():
+		return
+	for node: Node in get_tree().get_nodes_in_group(WardCharacter.GROUP):
+		var actor: WardCharacter = node as WardCharacter
+		if actor.character_id != "staff_bennett" or not actor.is_visible_in_tree() or actor.get_viewport() != view:
+			continue
+		_naomi = actor
+		_previous = camera
+		_shots = data.shots
+		_lens = Camera3D.new()
+		_lens.name = "HandoverCamera"
+		_lens.near = camera.near
+		_lens.cull_mask = camera.cull_mask
+		add_child(_lens)
+		_lens.global_position = camera.global_position
+		_lens.make_current()
+		_panel.anchor_left = 0.58
+		_panel.anchor_right = 0.97
+		_panel.anchor_top = 0.19
+		_panel.anchor_bottom = 0.73
+		$Root/Dim.color = Color(0, 0, 0, 0.08)
+		set_process(true)
+		return
+
+
+func _frame(authored_fov: float) -> void:
+	# Fit the same shoulder shot at different interaction distances. Aim to the
+	# right of Naomi so her face lands at 29% of the viewport, clear of the card.
+	if not is_instance_valid(_naomi):
+		_release_lens()
+		return
+	var target: Vector3 = _naomi.global_position + Vector3.UP * 1.43
+	var distance: float = _lens.global_position.distance_to(target)
+	if distance < 0.45 or distance > 3.5:
+		_release_lens()
+		return
+	var size: Vector2 = get_viewport().get_visible_rect().size
+	var half_height: float = tan(deg_to_rad(authored_fov * 0.5)) * 1.55
+	_lens.fov = clampf(rad_to_deg(2.0 * atan(half_height / distance)), 22.0, 83.0)
+	_lens.look_at(target)
+	_lens.rotate_object_local(Vector3.UP, -atan(0.42 * size.aspect() * tan(deg_to_rad(_lens.fov * 0.5))))
+
+
+func _on_line_end(id: String, completed: bool) -> void:
+	if is_instance_valid(_lens) and (not completed or id == _shots.back()["line"]):
+		_release_lens()
+
+
+func _process(_delta: float) -> void:
+	# Cancellation during the silent gap between two lines emits no line end.
+	if not AudioDirector.is_voice_busy() or not is_instance_valid(_naomi) or not _lens.current \
+			or Settings.get_value("reduce_motion") or not _naomi.is_visible_in_tree():
+		_release_lens()
+
+
+func _release_lens() -> void:
+	_handover_pending = false
+	set_process(false)
+	if not is_instance_valid(_lens):
+		return
+	if _lens.current and is_instance_valid(_previous) and _previous.is_inside_tree():
+		_previous.make_current()
+	_lens.queue_free()
+	_lens = null
+	_previous = null
+	_naomi = null
+	_panel.anchor_left = _text_anchors[0]
+	_panel.anchor_top = _text_anchors[1]
+	_panel.anchor_right = _text_anchors[2]
+	_panel.anchor_bottom = _text_anchors[3]
+	$Root/Dim.color = _dim_color
