@@ -294,3 +294,38 @@ func test_replay_keeps_the_encounter_transcript_unchanged() -> void:
 	check_eq(screen.get_transcript_text(), before, "replay did not add another step")
 	screen.close()
 	check(not AudioDirector.is_voice_busy(), "leaving releases the voice channel")
+
+
+func test_interview_portraits_preserve_exam_and_restore_camera() -> void:
+	_main = load(MAIN_SCENE).instantiate()
+	runner.add_child(_main)
+	await wait_physics_frames(2)
+	var view: Viewport = runner.get_viewport()
+	var previous: Camera3D = view.get_camera_3d()
+	var reduced: bool = Settings.get_value("reduce_motion")
+	Settings.set_value("reduce_motion", false)
+	EventBus.ui_panel_requested.emit("interview", {"patient_id": "pt_elias_ward"})
+	var screen: EncounterScreen = _main.get_node("EncounterScreen")
+	var stage: EncounterStage = screen._stage
+	await wait_physics_frames(5)
+	var wide: Camera3D = view.get_camera_3d()
+	var roles: Dictionary = {"player": "doctor", "staff_sitter_adler": "sitter", "pt_elias_ward": "patient"}
+	for speaker: String in roles:
+		stage.frame_voice(speaker)
+		check(view.get_camera_3d() == stage.portrait, speaker + " gets a portrait")
+		var head: Vector3 = stage._markers[roles[speaker] + "_head"].global_position
+		var at: Vector2 = stage.portrait.unproject_position(head) / view.get_visible_rect().size
+		check(at.x > 0.25 and at.x < 0.75 and at.y > 0.12 and at.y < 0.4, "clear of transcript: %s %s" % [speaker, at])
+	stage.settle()
+	check(view.get_camera_3d() == wide, "wide after speaking")
+	Settings.set_value("reduce_motion", true)
+	stage.beat("staff_sitter_adler", "read_clipboard")
+	stage.frame_voice("staff_sitter_adler")
+	check(view.get_camera_3d() == wide, "no reverse cut with reduced motion")
+	Settings.set_value("reduce_motion", false)
+	stage.perform("exam_pulse")
+	stage.frame_voice("player")
+	check(view.get_camera_3d() != stage.portrait, "exam takes priority")
+	screen.close()
+	check(view.get_camera_3d() == previous, "first person restored")
+	Settings.set_value("reduce_motion", reduced)

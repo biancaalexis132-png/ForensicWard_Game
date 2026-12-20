@@ -20,6 +20,7 @@ One row per branch that someone is working on. Claim the folders or files you wi
 
 | Workstream | Branch | Agent / session | Latest verified commit | Claimed files | State |
 |---|---|---|---|---|---|
+| Interview portraits | `codex/interview-portraits` | Codex | `b024469` | EncounterStage, EncounterScreen, test_playtest_voice | Draft #156 on #155, owner review pending |
 | Bedside speech | `codex/bedside-speech` (#155) | Codex | `dc9f3fc` | AudioDirector, ConversationPlayer, encounter, ward, settings, test_playtest_voice, project.godot, ward_rounds.json | Mac build and playback probe, pending listening and review |
 | Staff remember earlier choices | `claude/staff-remember-choices` (draft PR to `main`) | Claude Code (cloud) | see Log | `data/acknowledgements.json`, `scripts/narrative/Acknowledgements.gd`, `test_acknowledgements.gd`; 5 lines in `Character.gd` | Lines approved by Bi 2026-11-05 |
 | Elias meds and labs (approved by Bi 2026-11-05) | `claude/meds-labs-approved` (draft PR to `main`; #134 merged) | Claude Code (cloud) | see PR | `data/clinical_workups/*`, `scripts/clinical/ClinicalWorkup.gd`, `ClinicalOrders.result_for`, `scripts/tests/test_clinical_workup.gd` | Draft; locked in every build until approved. The "Flesh out the Elias encounter" session owns the encounter UI and `data/elias_encounter.json` |
@@ -689,6 +690,15 @@ Copy this block to the top of the log and fill every field. Write "none" rather 
 ```
 
 ## Log
+
+### 2026-12-20 — Codex — Interview Room A (#156)
+
+- Verified `codex/interview-portraits` at b0244698b75870ebdcda2647f8d28ec82ca9ea8b on #155 at 9690980eb5e398cbe0a384ab88e8145a8ea657d0. Parent hosted validation 50649888327 passed. No hosted result for this stacked PR.
+- scripts/encounter/EncounterStage.gd locks portrait shots to sampled head positions, preserves exam actions and reduced motion, and turns Tom toward the doctor between clipboard readings. scripts/ui/EncounterScreen.gd forwards normal and replay turns. scripts/tests/test_playtest_voice.gd checks projection, exam priority, reduced motion and restoration.
+- Mac local only, repacked from Voices. python3 work/voice/build.py qa followed by bash work/voice/run.sh '' passed 44/0 on Godot 4.7.2. Earlier run invalid because the temporary pack was reused while running. Clean rerun only logged the sandbox system CA error. Signed outputs/ForensicWard-Interview.app booted headless. Separate Metal Forward+ probe on M1 verified all three faces clear of transcript. No full real-time playthrough.
+- Next steps
+  1. In Interview Room A verify timing during natural speech, skipping, replay and exam steps with both player models.
+  2. Review #155 before integrating #156. Run full hosted validation on main-targeting PR.
 
 ### 2026-12-20 — Codex — voice gaps in patient conversations (#155)
 

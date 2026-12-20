@@ -21,6 +21,9 @@ var patient: Node3D = null
 var sitter: Node3D = null
 var doctor: Node3D = null
 var exam_camera: Camera3D = null
+var portrait: Camera3D
+var _walking: bool = false
+var _focus_role: String = ""
 var current_action: String = ""
 
 var _doctor_pose: ExamPoseModifier = null
@@ -58,6 +61,10 @@ func begin(patient_id: String, sitter_id: String) -> void:
 	add_child(exam_camera)
 	exam_camera.global_position = base + forward * 1.45 - right * 0.75 + Vector3.UP * 1.45
 	exam_camera.look_at(base + Vector3.UP * 0.85 + right * 0.3 + forward * 0.25)
+	portrait = Camera3D.new()
+	portrait.name = "InterviewPortrait"
+	portrait.near = 0.035
+	add_child(portrait)
 	_cut(SHOT_ESTABLISHING)
 	if is_instance_valid(_doctor_pose):
 		_doctor_pose.look_at_node(_markers.get("patient_head"), 1.0)
@@ -78,6 +85,8 @@ func end() -> void:
 ## Performs one action: the psychiatrist's movement and, when given, the
 ## patient's own response. Returns immediately; the motion plays on.
 func perform(action: String, patient_action: String = "") -> void:
+	_walking = false
+	_focus_role = ""
 	current_action = action
 	_seq += 1
 	_run(action, patient_action, _seq)
@@ -100,11 +109,59 @@ func beat(speaker: String, act: String) -> void:
 				_patient_pose.reach("r", null, 0.0)
 	if speaker.begins_with("staff_") and is_instance_valid(sitter) and speaker == str(sitter.get("character_id")):
 		# The sitter stands by the door, behind the establishing camera: turn the shot around.
-		_cut(SHOT_ON_SITTER)
+		if not Settings.get_value("reduce_motion"):
+			_cut(SHOT_ON_SITTER)
+		if act != "read_clipboard" and is_instance_valid(_sitter_pose):
+			_sitter_pose.look_at_node(_markers.get("doctor_head"), 0.7)
 		if is_instance_valid(_doctor_pose):
 			_doctor_pose.look_at_node(_markers.get("sitter_head"), 1.0)
 	elif speaker == "pt_elias_ward" and is_instance_valid(_doctor_pose):
+		if act in ["no_response", "look_at_player"]:
+			frame_voice(speaker)
 		_doctor_pose.look_at_node(_markers.get("patient_head"), 1.0)
+
+
+## Use a locked shot, sampled once per turn, so head animation never shakes
+## the lens. Preserve the upper half of the frame for faces above the chart.
+func frame_voice(speaker: String) -> void:
+	_focus_role = ""
+	if not is_instance_valid(portrait) or Settings.get_value("reduce_motion"):
+		return
+	if current_action.begins_with("exam_") or current_action in ["offer_hand", "offer_cup"]:
+		return
+	if speaker == "player":
+		_focus_role = "doctor"
+	elif is_instance_valid(sitter) and speaker == sitter.get("character_id"):
+		_focus_role = "sitter"
+	elif is_instance_valid(patient) and speaker == patient.get("character_id"):
+		_focus_role = "patient"
+	else:
+		_cut(SHOT_ESTABLISHING)
+		return
+	if not _walking:
+		_frame_portrait()
+
+
+func _frame_portrait() -> void:
+	if _focus_role.is_empty() or Settings.get_value("reduce_motion"):
+		return
+	var actor: Node3D = doctor if _focus_role == "doctor" else patient if _focus_role == "patient" else sitter
+	var marker: Node3D = _markers.get(_focus_role + "_head")
+	if not is_instance_valid(actor) or not is_instance_valid(marker):
+		return
+	var head: Vector3 = marker.global_position
+	var height: float = head.y - actor.global_position.y
+	if height < 0.7 or height > 2.3:
+		return
+	var forward: Vector3 = -actor.global_basis.z.slide(Vector3.UP).normalized()
+	if forward.is_zero_approx():
+		return
+	var side: Vector3 = forward.cross(Vector3.UP)
+	var offset: float = -0.33 if _focus_role == "patient" else 0.33
+	portrait.global_position = head + forward * 1.06 + side * offset + Vector3.UP * 0.035
+	portrait.fov = 43.0 if _focus_role == "sitter" else 39.0
+	portrait.look_at(head - Vector3.UP * 0.18 + side * offset * 0.3)
+	_cut_camera(portrait)
 
 
 func speaking(speaker: String) -> void:
@@ -119,6 +176,9 @@ func speaking(speaker: String) -> void:
 ## A finding the patient shows (an arm left raised) is lowered by the
 ## psychiatrist at the end, as on the ward.
 func settle() -> void:
+	_focus_role = ""
+	_walking = false
+	current_action = ""
 	_seq += 1
 	if is_instance_valid(_doctor_pose):
 		_doctor_pose.reach("r", null, 0.0)
@@ -141,9 +201,12 @@ func _run(action: String, patient_action: String, seq: int) -> void:
 		if is_instance_valid(_doctor_pose):
 			_doctor_pose.look_at_node(_markers.get("sitter_head"), 1.0)
 		return
+	_walking = true
 	await _walk_doctor(_exam_spot if exam else _talk_spot, seq)
 	if seq != _seq:
 		return
+	_walking = false
+	_frame_portrait()
 	if exam:
 		_cut_camera(exam_camera)
 	if not is_instance_valid(_doctor_pose):
