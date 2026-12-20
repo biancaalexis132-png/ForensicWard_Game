@@ -1,3 +1,5 @@
+**Interview Room A portraits (Codex, draft #156 on #155)** — Stable doctor, patient and sitter shots during spoken turns, replay and selected silent reactions. Mac Forward+ stills verified above transcript. Local focused suite 44/0. Full playthrough pending.
+
 **Bedside speech (Codex, 2026-12-20, draft #155)** — PR #154 merged at 555a6fc. Unrecorded dialogue can now use English system voices. Interview Room A supports replay. Seven prototype ward-round prompts await review. Local Mac focused tests 43/0. Listening quality and full hosted QA pending.
 
 **Naomi’s live handover (Codex, 2026-12-20, draft #154)** — The first Chapter 1 conversation frames five recorded lines in the ward. Reduce Motion preserves the usual view. Hosted validation passed on fb1919e (484 gameplay tests, 211 models). Mac export boots. Framing, captions and audio still need in-game review.
