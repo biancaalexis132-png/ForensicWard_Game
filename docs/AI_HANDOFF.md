@@ -20,7 +20,7 @@ One row per branch that someone is working on. Claim the folders or files you wi
 
 | Workstream | Branch | Agent / session | Latest verified commit | Claimed files | State |
 |---|---|---|---|---|---|
-| Live Naomi handover | `codex/live-naomi-handover` (#154) | Codex | `fb1919e` | `scripts/ui/InfoPanel.gd`, `scripts/tests/test_playtest_voice.gd` | CI passed, Mac visual and audio review pending |
+| Bedside speech | `codex/bedside-speech` (#155) | Codex | `dc9f3fc` | AudioDirector, ConversationPlayer, encounter, ward, settings, test_playtest_voice, project.godot, ward_rounds.json | Mac build and playback probe, pending listening and review |
 | Staff remember earlier choices | `claude/staff-remember-choices` (draft PR to `main`) | Claude Code (cloud) | see Log | `data/acknowledgements.json`, `scripts/narrative/Acknowledgements.gd`, `test_acknowledgements.gd`; 5 lines in `Character.gd` | Lines approved by Bi 2026-11-05 |
 | Elias meds and labs (approved by Bi 2026-11-05) | `claude/meds-labs-approved` (draft PR to `main`; #134 merged) | Claude Code (cloud) | see PR | `data/clinical_workups/*`, `scripts/clinical/ClinicalWorkup.gd`, `ClinicalOrders.result_for`, `scripts/tests/test_clinical_workup.gd` | Draft; locked in every build until approved. The "Flesh out the Elias encounter" session owns the encounter UI and `data/elias_encounter.json` |
 | Smooth panel, menu and subtitle transitions | `claude/smooth-transitions` (draft PR to `main`) | Claude Code (cloud) | see Log | `scripts/ui/UITransition.gd`, `test_ui_transitions.gd`; small edits to `Main.gd` (`_open_panel` split, fade), `InfoPanel.gd`, `HUD.gd` | Full QA; waiting on Bi |
@@ -689,6 +689,16 @@ Copy this block to the top of the log and fill every field. Write "none" rather 
 ```
 
 ## Log
+
+### 2026-12-20 — Codex — voice gaps in patient conversations (#155)
+
+- PR #154 merged into main at 555a6fc. Verified `codex/bedside-speech` at `dc9f3fc7e775d200e9837b43dd13072932b1e70f`. Recorded audio keeps priority. Godot text-to-speech uses installed English voices. No external generation, downloaded audio, clinical decisions or save changes. Seven prototype-only lines in data/ward_rounds.json pending owner review in docs/clinical_review_log.md.
+- project.godot enables speech. systems/audio/AudioDirector.gd manages playback, completion, interruption and timeouts. scripts/dialogue/ConversationPlayer.gd forwards role IDs. scripts/ui/{EncounterScreen,WardRoundScreen,PauseMenu}.gd and scripts/autoload/Settings.gd add replay, replies and an opt-out. Tests in scripts/tests/test_playtest_voice.gd.
+- Mac Godot 4.7.2, `bash work/voice/run.sh ''` (local only, headless --main-pack with TestRunner.tscn, test base explicitly resolved for exported pack). 43 passed, 0 failed across playtest_voice, elias_encounter, ward_round_conversation and ward_rounds. Local app outputs/ForensicWard-Voices.app repacked from Handover with updated scripts, project setting and ward data. Signature verified and headless boot OK. Separate Mac speech probe started distinct voices for doctor, sitter and Elias. No subjective listening signoff. Hosted full QA run 50649646220 pending at handoff.
+- Next steps
+  1. Check hosted run, then listen to both profiles and the sitter in Interview Room A. Try skip, replay and leaving early.
+  2. Check bedside prompts in data/ward_rounds.json with owner. Verify silent reactions and review levels on Mac.
+  3. Compare volume and character consistency to the authored recordings before replacing any temporary speech with licensed cast recordings.
 
 ### 2026-12-20 — Codex — Chapter 1 live handover (#154)
 
