@@ -51,6 +51,7 @@ func _ready() -> void:
 	_conversation = ConversationPlayer.new()
 	_conversation.name = "Conversation"
 	add_child(_conversation)
+	_conversation.line_started.connect(_on_voice_turn)
 	EncounterManager.encounter_changed.connect(func(_id: String) -> void:
 		if is_open:
 			_refresh())
@@ -61,6 +62,7 @@ func _ready() -> void:
 ## data: {"patient_id": String, "world": Node (the interview room's cameras and markers)}
 func open(data: Dictionary) -> void:
 	_last_exchange.clear()
+	_skip_button.visible = false
 	patient_id = str(data.get("patient_id", ""))
 	_world = data.get("world", null)
 	if not EncounterManager.is_playable(patient_id):
@@ -212,6 +214,11 @@ func get_step_labels() -> Array[String]:
 
 ## Replaying only sends lines to the voice channel. Never reapply a step,
 ## append another transcript entry or repeat an exam animation.
+func _on_voice_turn(_index: int, segment: Dictionary) -> void:
+	if is_open and is_instance_valid(_stage):
+		_stage.frame_voice(str(segment.get("speaker", "")))
+
+
 func repeat_exchange() -> void:
 	if presenting or not is_open or _last_exchange.is_empty():
 		return
@@ -223,6 +230,8 @@ func repeat_exchange() -> void:
 	await _conversation.play(_last_exchange.duplicate())
 	if token != _token:
 		return
+	if is_instance_valid(_stage):
+		_stage.settle()
 	presenting = false
 	_skip_button.visible = false
 	_refresh()
