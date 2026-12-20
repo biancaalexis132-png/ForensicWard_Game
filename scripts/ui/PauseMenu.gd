@@ -20,6 +20,7 @@ const TOGGLES: Dictionary = {
 
 ## Toggles added in code (CheckBox name -> Settings key), listed after the scene's own.
 const EXTRA_TOGGLES: Dictionary = {
+	"ConversationSpeech": ["conversation_speech", "Speak dialogue without recordings"],
 	"SubtitleSpeakerNames": ["subtitle_speaker_names", "Subtitles: show speaker names"],
 	"SubtitleBackground": ["subtitle_background", "Subtitles: background box"],
 	"ObjectiveChecklist": ["objective_checklist", "Objectives: show checklist"],

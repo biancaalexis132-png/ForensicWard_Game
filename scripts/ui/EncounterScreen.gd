@@ -40,6 +40,8 @@ var _tabs: HBoxContainer
 var _steps: VBoxContainer
 var _side: RichTextLabel
 var _skip_button: Button
+var _repeat_button: Button
+var _last_exchange: Array[Dictionary] = []
 
 
 func _ready() -> void:
@@ -58,6 +60,7 @@ func _ready() -> void:
 
 ## data: {"patient_id": String, "world": Node (the interview room's cameras and markers)}
 func open(data: Dictionary) -> void:
+	_last_exchange.clear()
 	patient_id = str(data.get("patient_id", ""))
 	_world = data.get("world", null)
 	if not EncounterManager.is_playable(patient_id):
@@ -207,7 +210,26 @@ func get_step_labels() -> Array[String]:
 
 # --- Presentation -------------------------------------------------------------------
 
+## Replaying only sends lines to the voice channel. Never reapply a step,
+## append another transcript entry or repeat an exam animation.
+func repeat_exchange() -> void:
+	if presenting or not is_open or _last_exchange.is_empty():
+		return
+	_token += 1
+	var token: int = _token
+	presenting = true
+	_skip_button.visible = true
+	_refresh()
+	await _conversation.play(_last_exchange.duplicate())
+	if token != _token:
+		return
+	presenting = false
+	_skip_button.visible = false
+	_refresh()
+
+
 func _present(result: Dictionary) -> void:
+	_last_exchange.clear()
 	_token += 1
 	var token: int = _token
 	presenting = true
@@ -246,6 +268,7 @@ func _speak(speaker: String, text: String) -> void:
 	var parts: Array[Dictionary] = [{"speaker": speaker, "text": text, "line_id": AudioDirector.find_line(speaker, text)}]
 	if is_instance_valid(_stage):
 		_stage.speaking(speaker)
+	_last_exchange.append_array(parts)
 	await _conversation.play(parts)
 
 
@@ -317,6 +340,7 @@ func _visible_steps() -> Array[Dictionary]:
 
 
 func _refresh() -> void:
+	_repeat_button.visible = not presenting and not _last_exchange.is_empty()
 	for child: Node in _tabs.get_children():
 		_tabs.remove_child(child)
 		child.queue_free()
@@ -467,6 +491,10 @@ func _build() -> void:
 	_skip_button.visible = false
 	_skip_button.pressed.connect(skip_line)
 	buttons.add_child(_skip_button)
+	_repeat_button = UIStyle.button("Replay dialogue")
+	_repeat_button.name = "ReplayDialogue"
+	_repeat_button.pressed.connect(repeat_exchange)
+	buttons.add_child(_repeat_button)
 	var end: Button = UIStyle.button("Leave the room  (Esc)")
 	end.pressed.connect(close)
 	buttons.add_child(end)

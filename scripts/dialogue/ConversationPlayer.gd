@@ -5,7 +5,7 @@ extends Node
 ## over a narrative scene.
 ##
 ## Each segment plays its clip (subtitle timed to the clip) or, without one,
-## a subtitle-only fallback for its reading time when `subtitle_fallback` is
+## a system voice or timed subtitles for its reading time when `subtitle_fallback` is
 ## on. skip_line() ends the current line and moves on; cancel() stops the
 ## whole conversation. Nothing here writes story, clinical or save state: the
 ## caller applies a choice once, before or after presentation, never per line.
@@ -54,7 +54,9 @@ func play(segments: Array[Dictionary]) -> bool:
 		if not line_id.is_empty():
 			await AudioDirector.play_line(line_id)
 		else:
-			await AudioDirector.play_text(_speaker_name(str(segment.get("speaker", ""))), str(segment.get("text", "")))
+			var speaker: String = str(segment.get("speaker", ""))
+			var name_tag: String = str(segment.get("speaker_name", _speaker_name(speaker)))
+			await AudioDirector.play_text(name_tag, str(segment.get("text", "")), speaker)
 		if token != _token:
 			completed = false
 			break
@@ -94,6 +96,8 @@ func _exit_tree() -> void:
 static func _speaker_name(speaker: String) -> String:
 	if speaker == VoiceScript.NARRATOR or speaker.is_empty():
 		return ""
+	if speaker == "staff_sitter_adler":
+		return "Tom Adler"
 	if speaker == "player":
 		return "You"
 	var staff: Dictionary = ContentRegistry.get_staff(speaker)

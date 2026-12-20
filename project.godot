@@ -16,6 +16,10 @@ config/version="0.1.0-sprint1"
 run/main_scene="res://scenes/main/Main.tscn"
 config/features=PackedStringArray("4.7", "Forward Plus")
 
+[audio]
+
+general/text_to_speech=true
+
 [autoload]
 
 EventBus="*res://scripts/autoload/EventBus.gd"

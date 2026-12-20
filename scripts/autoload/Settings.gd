@@ -23,6 +23,7 @@ const DEFAULTS: Dictionary = {
 	"objective_checklist": true,    ## Show the chapter's done and current objectives on screen.
 	"objective_banners": true,      ## "Objective complete" and "New objective" banners.
 	"objective_sound": true,        ## A quiet chime with the objective-complete banner.
+	"conversation_speech": true,
 	"recap_narration": true,    ## Voice-over is optional; recap captions remain.
 	"text_scale": 1.0,
 	"perf_log": false,         ## Debug: ZoneDirector writes user://perf_log.csv around zone transitions.
