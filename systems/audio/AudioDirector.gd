@@ -119,6 +119,7 @@ var _tweens: Dictionary = {} ## Object -> Tween, so a new fade replaces the old 
 var _current_line_id: String = ""
 var _current_line_token: int = 0
 var _current_voice: Node = null
+var _speech_token: int = 0
 ## speaker -> the VOICE_VARIANTS entry it uses now; absent = main voice.
 var _voice_variants: Dictionary = {}
 ## Bumped whenever dialogue is started or stopped, so a scene notices interruptions.
@@ -690,10 +691,79 @@ func find_choice_line(patient_id: String, choice_id: String) -> String:
 	return str(_choice_index.get(patient_id + ":" + choice_id, ""))
 
 
-## Shows a subtitle with no clip for an estimated reading time: the fallback
-## for text that has no recording (or whose clip failed to load). Awaitable;
-## false if stopped or replaced first.
-func play_text(speaker_name: String, text: String) -> bool:
+## Keep recordings first. Only authored speaking roles can use system speech.
+## Untagged captions and narrator descriptions stay silent without a clip.
+static func system_voice_id(voices: Array, role: String, female: bool) -> String:
+	if role != "player" and not role.begins_with("staff_") and not role.begins_with("pt_") and not role.begins_with("wr_"):
+		return ""
+	var preferred: Array = ["Samantha", "Karen", "Moira"] if female else ["Daniel", "Rishi", "Reed"]
+	if role == "staff_sitter_adler":
+		preferred = ["Rishi", "Reed", "Daniel"]
+	elif role == "pt_elias_ward":
+		preferred = ["Reed", "Daniel", "Rishi"]
+	elif role.begins_with("wr_"):
+		var first: int = role.hash() % preferred.size()
+		preferred = preferred.slice(first) + preferred.slice(0, first)
+	var best: String = ""
+	var rank: int = preferred.size() + 1
+	for voice: Dictionary in voices:
+		var language: String = str(voice.get("language", "")).to_lower().replace("_", "-")
+		var id: String = str(voice.get("id", ""))
+		if language.get_slice("-", 0) != "en" or id.is_empty():
+			continue
+		var score: int = preferred.size()
+		for i: int in preferred.size():
+			if str(voice.get("name", "")).begins_with(preferred[i]):
+				score = i
+				break
+		if score < rank:
+			best = id
+			rank = score
+	return best
+
+
+func _start_speech(role: String, text: String) -> bool:
+	if role.is_empty() or not Settings.get_value("conversation_speech") or DisplayServer.get_name() == "headless":
+		return false
+	if not DisplayServer.has_feature(DisplayServer.FEATURE_TEXT_TO_SPEECH):
+		return false
+	var volume: int = roundi(100.0 * float(get_setting("volume_master")) * float(get_setting("volume_voice")))
+	if volume <= 0:
+		return false
+	var female: bool = role in ["staff_bennett", "pt_mara_ellis"]
+	if role == "player":
+		female = get_voice_variant("player") == "female"
+	elif role.begins_with("wr_"):
+		female = WardRounds.get_case(role).get("patient", {}).get("sex", "") == "female"
+	var id: String = system_voice_id(DisplayServer.tts_get_voices(), role, female)
+	if id.is_empty():
+		return false
+	DisplayServer.tts_set_utterance_callback(DisplayServer.TTS_UTTERANCE_ENDED, _speech_ended)
+	DisplayServer.tts_set_utterance_callback(DisplayServer.TTS_UTTERANCE_CANCELED, _speech_ended)
+	_speech_token = _current_line_token
+	_set_dialogue_duck(true)
+	DisplayServer.tts_speak(text, id, volume, 1.0, 1.0, _speech_token)
+	return true
+
+
+func _speech_ended(token: int) -> void:
+	if token != 0 and token == _speech_token:
+		_speech_token = 0
+		_finish_line(_current_line_id, true, token)
+
+
+func _notification(what: int) -> void:
+	if _speech_token == 0:
+		return
+	if what == NOTIFICATION_PAUSED:
+		DisplayServer.tts_pause()
+	elif what == NOTIFICATION_UNPAUSED:
+		DisplayServer.tts_resume()
+
+
+## Completion follows the system voice. A watchdog prevents a driver that
+## drops its callback from locking the interview. Silent lines use reading time.
+func play_text(speaker_name: String, text: String, role: String = "") -> bool:
 	if text.strip_edges().is_empty():
 		return true
 	stop_dialogue()
@@ -701,8 +771,12 @@ func play_text(speaker_name: String, text: String) -> bool:
 	var line_id: String = "text:%d" % _text_serial
 	_current_line_id = line_id
 	_current_line_token = _dialogue_token
+	var speaking: bool = _start_speech(role, text)
 	var duration: float = reading_seconds(text)
-	get_tree().create_timer(duration, false).timeout.connect(_on_unvoiced_timeout.bind(line_id, _current_line_token))
+	if speaking:
+		duration = maxf(duration, text.split(" ", false).size() * 0.45)
+	var timeout: float = duration * 2.0 + 3.0 if speaking else duration
+	get_tree().create_timer(timeout, false).timeout.connect(_on_unvoiced_timeout.bind(line_id, _current_line_token))
 	EventBus.subtitle_shown.emit(line_id, speaker_name, text, duration)
 	var completed: bool = false
 	while true:
@@ -710,6 +784,8 @@ func play_text(speaker_name: String, text: String) -> bool:
 		if result[0] == line_id:
 			completed = result[1]
 			break
+	if speaking:
+		_release_duck_if_quiet()
 	return completed
 
 
@@ -795,6 +871,9 @@ func _on_unvoiced_timeout(line_id: String, line_token: int) -> void:
 func _finish_line(line_id: String, completed: bool, line_token: int) -> void:
 	if _current_line_id != line_id or _current_line_token != line_token:
 		return # Already stopped or replaced.
+	if _speech_token != 0:
+		_speech_token = 0
+		DisplayServer.tts_stop()
 	_current_line_id = ""
 	_current_line_token = 0
 	_current_voice = null

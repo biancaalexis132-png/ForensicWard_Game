@@ -48,9 +48,12 @@ var _replay: Button
 var _close_button: Button
 ## Case id -> character id for the patients who wait on the ward in 3D.
 var _ward_models: Dictionary = {}
+var _speech: ConversationPlayer
 
 
 func _ready() -> void:
+	_speech = ConversationPlayer.new()
+	add_child(_speech)
 	layer = 9
 	_ward_models = WardRoundBedside.load_data().get("patients", {})
 	_build()
@@ -80,6 +83,7 @@ func open(data: Dictionary = {}) -> void:
 func close() -> void:
 	if not is_open:
 		return
+	_speech.cancel()
 	visible = false
 	is_open = false
 	EventBus.ui_panel_closed.emit(PANEL_ID)
@@ -88,6 +92,7 @@ func close() -> void:
 # --- Actions (buttons call these; so do tests) -----------------------------------
 
 func select_case(id: String) -> void:
+	_speech.cancel()
 	case_id = id
 	for i: int in _census.item_count:
 		if _census.get_item_metadata(i) == id:
@@ -112,7 +117,7 @@ func open_bedside(opening_id: String) -> String:
 	if needs_visit(case_id):
 		return ""
 	var text: String = WardRounds.open_bedside(case_id, opening_id)
-	_after_bedside(text)
+	_after_bedside(text, opening_id)
 	return text
 
 
@@ -120,24 +125,56 @@ func ask(question_id: String) -> String:
 	if needs_visit(case_id):
 		return ""
 	var text: String = WardRounds.ask_bedside(case_id, question_id)
-	_after_bedside(text)
+	_after_bedside(text, question_id)
 	return text
 
 
 func repair() -> String:
 	var text: String = WardRounds.repair_bedside(case_id)
-	_after_bedside(text)
+	_after_bedside(text, "repair")
 	return text
 
 
-func _after_bedside(text: String) -> void:
+func _after_bedside(text: String, prompt: String) -> void:
 	if text.is_empty():
 		return
 	if not _transcript.has(case_id):
 		_transcript[case_id] = []
 	_transcript[case_id].append(text)
+	_say_reply(text, prompt)
 	_build_bedside()
 	_build_chart()
+
+
+## Speak quoted dialogue or the words following a leading gesture. Chart entries,
+## action labels, trust notices and nonverbal observations are never read.
+static func reply_words(label: String, first_name: String) -> String:
+	if label.begins_with("(") and label.contains(")"):
+		return label.substr(label.find(")") + 1).strip_edges()
+	var prefix: String = first_name + ": “"
+	if not label.begins_with(prefix) or not label.ends_with("”"):
+		return ""
+	return label.trim_prefix(prefix).trim_suffix("”").strip_edges()
+
+
+func _say_reply(label: String, prompt: String = "") -> void:
+	if label.is_empty():
+		return
+	_speech.cancel()
+	if not is_open or not Settings.get_value("conversation_speech") or DisplayServer.get_name() == "headless":
+		return
+	var patient: Dictionary = WardRounds.get_case(case_id).get("patient", {})
+	var first_name: String = str(patient.get("name", "")).get_slice(" ", 0)
+	var words: String = reply_words(label, first_name)
+	var parts: Array[Dictionary] = []
+	var question: String = str(WardRounds.bedside().get("player_lines", {}).get(prompt, ""))
+	if ClinicalRules.build_mode == "prototype" and not question.is_empty():
+		parts.append({"speaker": "player", "text": question, "line_id": AudioDirector.find_line("player", question)})
+	if not words.is_empty():
+		parts.append({"speaker": case_id, "speaker_name": first_name,
+				"text": words, "line_id": AudioDirector.find_line(case_id, words)})
+	if not parts.is_empty():
+		_speech.play(parts)
 
 
 func show_tab(tab_name: String) -> void:
@@ -199,6 +236,7 @@ func submit() -> Dictionary:
 		if review["outcome"] == WardRoundCatalog.ACCEPTED:
 			_refresh_census()
 			show_tab("Debrief")
+			_say_reply(WardRounds.plan_response(case_id))
 	return review
 
 
@@ -331,6 +369,7 @@ func _build_follow_up(case: Dictionary) -> void:
 ## Checks in on an earlier patient (the button calls this; so do tests).
 func follow_up() -> String:
 	var text: String = WardRounds.follow_up(case_id)
+	_say_reply(text, "follow_up")
 	if not text.is_empty():
 		_build_bedside()
 		_refresh_census()

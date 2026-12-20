@@ -242,3 +242,55 @@ func test_handover_camera_tracks_live_lines_and_returns_control() -> void:
 	check_eq(view.get_camera_3d(), original, "reduce motion keeps first person")
 	info.close()
 	Settings.set_value("reduce_motion", reduced)
+
+
+func test_system_speech_cast_and_caption_boundaries() -> void:
+	var voices: Array = [
+		{"name": "Samantha", "language": "en_US", "id": "a"},
+		{"name": "Daniel", "language": "en-GB", "id": "b"},
+		{"name": "Rishi", "language": "en_IN", "id": "c"},
+		{"name": "Reed", "language": "es_ES", "id": "d"}]
+	check_eq(AudioDirector.system_voice_id(voices, "player", true), "a", "female profile")
+	check_eq(AudioDirector.system_voice_id(voices, "player", false), "b", "male profile")
+	check_eq(AudioDirector.system_voice_id(voices, "staff_sitter_adler", false), "c", "distinct sitter")
+	check_eq(AudioDirector.system_voice_id([], "player", false), "", "no installed voices")
+	check_eq(AudioDirector.system_voice_id(voices, "narrator", false), "", "no stage directions")
+	check_eq(AudioDirector.system_voice_id([voices[3]], "pt_elias_ward", false), "", "English only")
+	check_eq(WardRoundScreen.reply_words("Test: “Hello.”", "Test"), "Hello.", "only quoted speech")
+	check_eq(WardRoundScreen.reply_words("(Looks away.)", "Test"), "", "nonverbal")
+	check_eq(WardRoundScreen.reply_words("(Nods.) Hello.", "Test"), "Hello.", "strip acting direction")
+	check_eq(WardRoundScreen.reply_words("Test looks away.", "Test"), "", "observations stay silent")
+	check_eq(WardRoundScreen.reply_words("Other: “Hello.”", "Test"), "", "wrong speaker")
+
+
+func test_stale_speech_callback_cannot_cut_off_next_line() -> void:
+	AudioDirector.play_text("You", "Hello.", "player")
+	AudioDirector.stop_dialogue()
+	AudioDirector.play_text("Tom", "Hello.", "staff_sitter_adler")
+	AudioDirector._speech_ended(-1)
+	check(AudioDirector.is_dialogue_playing(), "stale callback ignored")
+	AudioDirector.stop_dialogue()
+	check(not AudioDirector.is_dialogue_playing(), "skip or close releases voice")
+
+
+func test_replay_keeps_the_encounter_transcript_unchanged() -> void:
+	_main = load(MAIN_SCENE).instantiate()
+	runner.add_child(_main)
+	await wait_physics_frames(2)
+	EventBus.ui_panel_requested.emit("interview", {"patient_id": "pt_elias_ward"})
+	var screen: EncounterScreen = _main.get_node("EncounterScreen")
+	check(screen.do_step("open_introduce"), "start the introduction")
+	for i: int in 30:
+		if not screen.is_presenting():
+			break
+		screen.skip_line()
+		await wait_physics_frames(4)
+	var before: String = screen.get_transcript_text()
+	check("Tom" in before, "sitter has replied")
+	check_eq(screen._last_exchange.size(), 2, "doctor, then sitter, no stage directions")
+	screen.repeat_exchange()
+	check(screen.is_presenting(), "replay started")
+	screen.skip_all()
+	check_eq(screen.get_transcript_text(), before, "replay did not add another step")
+	screen.close()
+	check(not AudioDirector.is_voice_busy(), "leaving releases the voice channel")

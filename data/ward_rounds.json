@@ -4009,6 +4009,15 @@
 		}
 	],
 	"bedside": {
+		"player_lines": {
+			"warm": "Hi, I'm the psychiatrist on the ward. I'd like to hear how you're doing. How are you today?",
+			"direct": "I'm the psychiatrist on your team. Let's start with a few questions.",
+			"rushed": "I've only got a few minutes. I'll need quick answers.",
+			"history": "Can you tell me what's been happening, in your own words?",
+			"mental_state": "How have you been feeling? What's been on your mind?",
+			"repair": "I'm sorry I rushed you. We can take this at your pace.",
+			"follow_up": "It's good to see you again. How have things been since we last talked?"
+		},
 		"review_status": "PENDING_PSYCHIATRIST_REVIEW",
 		"_note": "Bedside conversation before the chart: the opening sets the patient's trust; history and mental state need some trust; observations do not. Generic communication wording by Claude Code, pending the owner's review. Answers are each case's own chart text; nothing new is said about any patient.",
 		"openings": [
