@@ -693,6 +693,13 @@ Copy this block to the top of the log and fill every field. Write "none" rather 
 
 ## Log
 
+### 2026-12-25 05:30 UTC — Claude Code — combined Chapter 1 playthrough
+
+- Bi: "approved now make it even better". Merged PRs 157–164 on a local branch (not pushed), full suite 506/3 (the 3 were in the gameplay thread's PRs 160/164, since fixed there), and played Chapter 1 New Game to recap with a scripted real-time player.
+- Fixes: PR 166 (`claude/ch1-pacing`, from `main`): intercom 5 game minutes into the night instead of 15; sign-out objectives name the ward round; blocked notice lists names with commas. PR 161: `beat_b5_records` moved after the original beats and its `test_campaign` check matched to PR 164's. See `docs/handoffs/2026-12-25_claude_ch1_pacing.md` on PR 166.
+- Seen and fine: prologue 43 s into gameplay; handover scene right after Naomi's last line; records scene 1.3 s after the board closes; no scene ever cut into a screen or voiced line.
+- Next: Bi reviews PRs 162 (20 lines) and 166. Merge order for the stack: 158, 161, 162; 166 any time.
+
 ### 2026-12-25 04:30 UTC (later) — Claude Code — Chapter 2–5 story scenes
 
 - Coordinator's go-ahead (not Bi's approval) to carry the Chapter 1 scenes on to Chapters 2–5 as a separate draft PR. Branch `claude/story-scenes-ch2-5`, stacked on `claude/story-scenes-ch1` (#161). Ten scenes, 20 voiced lines (`NOT_CLINICAL`): Ch2 Mara's question, the lobby door found ajar, the missing hours; Ch3 the threshold, the repeated route marker; Ch4 the paper trail, the loop briefing, the repeated panel; Ch5 the door in two states, back to ward work. Details: `docs/CUTSCENES.md` "Chapter story scenes", `docs/handoffs/2026-12-25_claude_story_scenes_ch2_5.md`.

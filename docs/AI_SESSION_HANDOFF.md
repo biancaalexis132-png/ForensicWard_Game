@@ -1,5 +1,12 @@
 # AI session handoff
 
+## Claude Code combined Chapter 1 playthrough — 2026-12-25
+
+- Objective: Bi's "make it even better": check how the open PRs feel together and fix pacing.
+- Done: PR 166 `claude/ch1-pacing` (intercom timing, ward-round guidance, notice grammar); PR 161 test conflict with 164 removed. Gameplay thread fixed the NS_Phone clash (160/164) and 164's missing clips.
+- Tool: a throwaway scripted player (not committed) logged every screen, line, scene and beat with timestamps; it uses `Interactable.interact`, `InterviewScreen.ask_choice`, `PatientManager.save_note/perform_action`, `EvidenceBoard` link/argue and the handover board.
+- Next: Bi reviews 162 and 166. Possible next: a voiced Naomi line pointing at the ward round (needs Bi). Last updated 2026-12-25.
+
 ## Claude Code Chapter 2–5 story scenes — 2026-12-25
 
 - Objective: carry Bi's "make even better" on from Chapter 1 to Chapters 2–5 (coordinator's go-ahead; Bi reviews the wording).

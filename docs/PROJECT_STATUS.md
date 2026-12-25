@@ -30,6 +30,8 @@
 
 # Project status
 
+**Chapter 1 pacing from a combined playthrough (Claude Code, 2026-12-25; draft PR 166, not merged):** the night intercom now comes about 20 s into the night, before a player reaches the W0-B door, and the sign-out objectives name the ward round that gates the chapter's end.
+
 **Chapter 2–5 story scenes (Claude Code, 2026-12-25; draft PR, not merged):** `claude/story-scenes-ch2-5`, stacked on the Chapter 1 scenes. Each later chapter now pauses for two or three short painted, narrated scenes at its plot turns (Mara's question, the lobby door, the missing hours; the first entry and the repeated marker; the paper trail, the loop briefing and the repeated panel; the door in two states and the call back to ward work). Wording awaits Bi; not seen on the Mac.
 
 **Chapter 1 story scenes (Claude Code, 2026-12-25; draft PR, not merged):** `claude/story-scenes-ch1`, stacked on #158. Chapter 1 now pauses for a short painted, narrated scene after Naomi's handover, when the records stop matching, and when the night-shift transfer request appears; scenes wait until no screen or voiced line is up. Wording awaits Bi; not seen on the Mac.
