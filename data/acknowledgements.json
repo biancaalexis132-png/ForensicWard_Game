@@ -239,6 +239,34 @@
 			},
 			"text": "You left on time last night. Good. Do it again.",
 			"approved": true
+		},
+		{
+			"id": "ack_ch1_phone_message_taken",
+			"review_ref": "P1",
+			"chapter": "ch2",
+			"staff_id": "staff_bennett",
+			"when": {
+				"chapter_flag": {
+					"chapter": "ch1",
+					"flag": "ch1_phone_message_taken"
+				}
+			},
+			"text": "Before handover: Elias's sister rang back. He's agreed to a supervised visit, and the team is arranging it. Your message is how she reached the right people.",
+			"approved": false
+		},
+		{
+			"id": "ack_ch1_phone_call_back",
+			"review_ref": "P2",
+			"chapter": "ch2",
+			"staff_id": "staff_bennett",
+			"when": {
+				"chapter_flag": {
+					"chapter": "ch1",
+					"flag": "ch1_phone_call_back"
+				}
+			},
+			"text": "Before handover: a woman rang asking for Elias again. Switchboard didn't know who to put her through to. If she calls back, I'll make sure the team gets her number.",
+			"approved": false
 		}
 	]
 }

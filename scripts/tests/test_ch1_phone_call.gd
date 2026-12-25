@@ -111,3 +111,28 @@ func test_asking_to_call_back_also_closes_it() -> void:
 	_close()
 	check(_director().has_flag("ch1_phone_call_back"), "call back recorded")
 	check(not _director().has_flag("ch1_phone_message_taken"), "no message taken")
+
+
+func test_naomi_follows_up_in_chapter_two_once_approved() -> void:
+	check_eq(Acknowledgements.validate(), [] as Array[String], "acknowledgements valid")
+	var lines: Array = Acknowledgements.lines().filter(
+			func(line: Dictionary) -> bool: return str(line["id"]).begins_with("ack_ch1_phone_"))
+	check_eq(lines.size(), 2, "one follow-up for each way the call ended")
+	var approved: Array = []
+	for line: Dictionary in lines:
+		check(not bool(line.get("approved", true)), "gated until Bi approves: " + str(line["id"]))
+		var copy: Dictionary = line.duplicate(true)
+		copy["approved"] = true
+		approved.append(copy)
+	Acknowledgements.override(approved)
+	await runner.get_tree().process_frame
+	await _save_note()
+	_use_phone()
+	await runner.get_tree().process_frame
+	_choose("Ask her to call back")
+	await runner.get_tree().process_frame
+	_close()
+	check(_director().start_chapter("ch2"), "chapter 2")
+	check_eq(str(Acknowledgements.pending(_director(), "staff_bennett").get("id", "")), "ack_ch1_phone_call_back",
+			"Naomi remembers how the call ended")
+	Acknowledgements.reload()

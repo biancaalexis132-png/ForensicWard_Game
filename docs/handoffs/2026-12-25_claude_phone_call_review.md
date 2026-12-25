@@ -23,3 +23,16 @@
 **Clinical point to check:** the scene assumes the usual rule that staff can't even confirm a patient is on the ward without the patient's consent.
 
 **Outcome:** Bi replied "approved" on 2026-12-25 at 04:42 UTC. All 9 lines and the confidentiality rule are approved as written.
+
+## Follow-up in Chapter 2 (new, PENDING your review)
+
+These lines are switched off in the game until you approve them. Naomi says one of them the first time you talk to her in Chapter 2, depending on how the call ended.
+
+| # | When | Naomi |
+|---|---|---|
+| 10 | You took her message | Before handover: Elias's sister rang back. He's agreed to a supervised visit, and the team is arranging it. Your message is how she reached the right people. |
+| 11 | You asked her to call back | Before handover: a woman rang asking for Elias again. Switchboard didn't know who to put her through to. If she calls back, I'll make sure the team gets her number. |
+
+**Clinical point to check:** line 10 assumes Elias, who doesn't speak, can agree to a supervised visit in his own way.
+
+To reply, say "approve 10 and 11", or say what to change.
