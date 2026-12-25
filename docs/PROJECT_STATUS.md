@@ -30,6 +30,8 @@
 
 # Project status
 
+**Story cutscenes (Claude Code, 2026-12-25; draft PR, not merged):** `claude/story-cutscenes` from `main` `555a6fc`. New Game now opens on Bi's painted Chapter 1 art with narrated subtitles (who you are, where, what is at stake), and Chapters 2–5 open on their painted title panel with two narrated lines; recaps no longer repeat those images. Wording awaits Bi; not seen or heard on the Mac.
+
 **Staff remember earlier choices (Claude Code, 2026-11-05; draft PR, not merged):** `claude/staff-remember-choices` from `main` `b1c3e63`. Staff can open their first reply in a chapter with one line about an earlier choice, once. 17 lines approved by Bi (2026-11-05) and switched on, shown as text until voiced. Not tested on the Mac.
 **Smooth transitions (Claude Code, 2026-11-05; draft PR, not merged):** `claude/smooth-transitions` from `main` `b1c3e63`. Screens, the pause menu, new dialogue text and subtitles ease in instead of popping; reduce motion turns it off. Not tested on the Mac.
 **Conversation performances (Claude Code, 2026-11-05; draft PR, not merged):** `claude/conversation-performances` from `main` `4ff8219`. Staff and patients other than Naomi now show their own speaking and listening faces, look at whoever is talking, glance away naturally while they speak, and staff take a short beat before replying to your choices. Patients stay neutral (no averted eyes or pauses). Not tested on the Mac.

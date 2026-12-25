@@ -1,5 +1,14 @@
 # AI session handoff
 
+## Claude Code story cutscenes — 2026-12-25
+
+- Objective: Bi asked for real story at the start, using the painted cutscenes with subtitles. Graphics and gameplay belong to the thread "Make the game more compelling".
+- Branch `claude/story-cutscenes` (draft PR to `main`), from `main` `555a6fc`, latest verified commit `f3ba909`.
+- Done: painted, narrated New Game prologue (6 panels, about 51 s); painted, narrated openings for Chapters 2–5; recaps trimmed so no image repeats; 14 new narrator clips; tests updated. Full QA stages pass (see `docs/AI_HANDOFF.md` Log).
+- Pending Bi: the wording of the 14 lines, the preview in `/mnt/project-files/story_cutscenes/`, and the fixed female protagonist in the art (a male psychiatrist still sees her). Mac look and listen.
+- Next exact step: apply Bi's wording changes, re-voice with `tools/audio/generate_voice.py <ids>`, run `build_manifest.py`, rerun `test_cutscene`, `test_presentation`, `test_narration` and the audio test. See `docs/handoffs/2026-12-25_claude_story_cutscenes.md`.
+- Constraints: owner art stays byte-identical; no Ward Zero or diagnosis in the prologue; never merge; never run git on the SSK drive. Last updated 2026-12-25.
+
 ## Claude Code Elias bedside encounter — 2026-11-05
 
 ## Claude Code "Make the game more compelling" (Bi's seven-point roadmap) — 2026-11-05
