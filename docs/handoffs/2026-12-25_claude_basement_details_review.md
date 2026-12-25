@@ -1,4 +1,4 @@
-# Look closer below the hospital: review sheet
+# Look closer below the hospital: review sheet (APPROVED)
 
 **Where:** Chapters 3 to 5 send you down into the closed historic wing and Ward Zero. Until now there was nothing down there to look at. These 12 props now get a "Look at" prompt, the same as the 12 you approved for the clinical wing.
 
@@ -30,4 +30,4 @@
 
 **Graphics fix in the same change:** the art I added for screens and boards upstairs was also being laid over the old wing's rota board, census board and staff photograph, turning them into a modern ward notice and a training certificate. The research level's switched-off terminal was also showing a lock screen. The old wing and Ward Zero now keep their own period boards, and the offline terminal stays dark.
 
-To reply, say "approve", or give the line numbers to change.
+**Outcome:** Bi replied "approve" on 2026-12-25 at 22:20 UTC. All 12 lines are approved as written.

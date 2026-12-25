@@ -29,31 +29,31 @@
 				"text": "Opening the cabinet door sets off an alarm at the nursing station, so nobody opens it just to look."}
 		],
 		"zone_historic_sublevel": [
-			{"id": "historic_rota", "node": "Corridor_NoticeBoard_Rota", "title": "Duty rota", "review_status": "PENDING",
+			{"id": "historic_rota", "node": "Corridor_NoticeBoard_Rota", "title": "Duty rota", "review_status": "APPROVED",
 				"text": "A duty rota is still pinned up, its paper gone the colour of weak tea. Night staff initials run down one column. Across the bottom, someone has written \"two on, always\" in red pencil."},
-			{"id": "historic_census", "node": "NS_Board_Census", "title": "Ward census board", "review_status": "PENDING",
+			{"id": "historic_census", "node": "NS_Board_Census", "title": "Ward census board", "review_status": "APPROVED",
 				"text": "Twenty-two beds are lettered onto the board in a careful hand. The names have been wiped away, but the bed numbers remain, with faint chalk ticks beside them for each round."},
-			{"id": "historic_bath", "node": "TR_Tub_1", "title": "Continuous bath", "review_status": "PENDING",
+			{"id": "historic_bath", "node": "TR_Tub_1", "title": "Continuous bath", "review_status": "APPROVED",
 				"text": "A deep enamel bath with brass fittings for a canvas cover. Baths like this were once used to calm agitated patients, sometimes for hours at a time. A thermometer bracket is still screwed to the rim."},
-			{"id": "historic_grille", "node": "MS_ServingGrille", "title": "Dispensing grille", "review_status": "PENDING",
+			{"id": "historic_grille", "node": "MS_ServingGrille", "title": "Dispensing grille", "review_status": "APPROVED",
 				"text": "A steel grille with a hatch at waist height, where medicines were handed out one patient at a time. The counter beneath it is worn smooth in a single spot."},
-			{"id": "historic_staff_photo", "node": "AO_Frame_StaffPhoto", "title": "Staff photograph", "review_status": "PENDING",
+			{"id": "historic_staff_photo", "node": "AO_Frame_StaffPhoto", "title": "Staff photograph", "review_status": "APPROVED",
 				"text": "Nurses and attendants in two rows on the hospital steps, squinting into the sun. No one in the photograph is named, and the corner where a date would go has been torn away."},
-			{"id": "historic_tally_marks", "node": "PR1_TallyMarks", "title": "Marks on the wall", "review_status": "PENDING",
+			{"id": "historic_tally_marks", "node": "PR1_TallyMarks", "title": "Marks on the wall", "review_status": "APPROVED",
 				"text": "Short scratches in the plaster beside the bed, grouped in fives. There are hundreds of them, all at the height of someone lying down."}
 		],
 		"zone_ward_zero": [
-			{"id": "w0_bench", "node": "W0T_Bench", "title": "Waiting bench", "review_status": "PENDING",
+			{"id": "w0_bench", "node": "W0T_Bench", "title": "Waiting bench", "review_status": "APPROVED",
 				"text": "A slatted wooden bench outside the inner door, like the ones in outpatient waiting rooms. The slats are worn pale where people sat."},
-			{"id": "w0_direction_board", "node": "W0T_DirectionBoard", "title": "Direction board", "review_status": "PENDING",
+			{"id": "w0_direction_board", "node": "W0T_DirectionBoard", "title": "Direction board", "review_status": "APPROVED",
 				"text": "A painted board points the way to Observation, Instruments, Plant and Store. The lettering is the same narrow typeface as the oldest signs upstairs."},
-			{"id": "w0_instrument_cabinet", "node": "OM_Cabinet", "title": "Instrument cabinet", "review_status": "PENDING",
+			{"id": "w0_instrument_cabinet", "node": "OM_Cabinet", "title": "Instrument cabinet", "review_status": "APPROVED",
 				"text": "Glass-fronted shelves hold a galvanometer, a stopwatch and a row of thermometers in a felt-lined case. Every instrument has a handwritten tag tied on with string."},
-			{"id": "w0_card_index", "node": "SS_CardIndex", "title": "Equipment card index", "review_status": "PENDING",
+			{"id": "w0_card_index", "node": "SS_CardIndex", "title": "Equipment card index", "review_status": "APPROVED",
 				"text": "Drawers of index cards, one for each piece of equipment: serial number, location and date checked. The cards stop partway through a drawer, in the middle of the alphabet."},
-			{"id": "w0_iron_bed", "node": "IC_Bed", "title": "Iron bed", "review_status": "PENDING",
+			{"id": "w0_iron_bed", "node": "IC_Bed", "title": "Iron bed", "review_status": "APPROVED",
 				"text": "A plain iron bedstead, bolted to the floor through all four feet. The mattress is long gone, and the springs have rusted into a single sheet."},
-			{"id": "w0_motor_generator", "node": "PR_MotorGenerator_0", "title": "Motor generator", "review_status": "PENDING",
+			{"id": "w0_motor_generator", "node": "PR_MotorGenerator_0", "title": "Motor generator", "review_status": "APPROVED",
 				"text": "A squat motor-generator set on a concrete plinth. It once turned mains power into something steadier for the equipment down here. Someone has chalked a number on its casing and circled it twice."}
 		]
 	}
