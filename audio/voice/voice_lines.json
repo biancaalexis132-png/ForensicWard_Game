@@ -181,6 +181,54 @@
 		"fx": "narration",
 		"source_hash": "2b28e8c574f0b694f558dd5ab3e990ac02e45f20"
 	},
+	"ch1_sc_handover_01": {
+		"path": "audio/voice/ch1/ch1_sc_handover_01.ogg",
+		"speaker": "narrator",
+		"voice": "en_US-ljspeech-high",
+		"speed": 0.92,
+		"fx": "narration",
+		"source_hash": "7923834a0298de20009195ab56bc27b889f840ef"
+	},
+	"ch1_sc_handover_02": {
+		"path": "audio/voice/ch1/ch1_sc_handover_02.ogg",
+		"speaker": "narrator",
+		"voice": "en_US-ljspeech-high",
+		"speed": 0.92,
+		"fx": "narration",
+		"source_hash": "d0f7302102130d7e896ba1dad3e60285bbdbed5c"
+	},
+	"ch1_sc_night_01": {
+		"path": "audio/voice/ch1/ch1_sc_night_01.ogg",
+		"speaker": "narrator",
+		"voice": "en_US-ljspeech-high",
+		"speed": 0.92,
+		"fx": "narration",
+		"source_hash": "1b4712f77c523092f7c1fffc86d842390940a617"
+	},
+	"ch1_sc_night_02": {
+		"path": "audio/voice/ch1/ch1_sc_night_02.ogg",
+		"speaker": "narrator",
+		"voice": "en_US-ljspeech-high",
+		"speed": 0.92,
+		"fx": "narration",
+		"source_hash": "915f6d45f960675735cb10e954b96cf7081b8e4b"
+	},
+	"ch1_sc_records_01": {
+		"path": "audio/voice/ch1/ch1_sc_records_01.ogg",
+		"speaker": "narrator",
+		"voice": "en_US-ljspeech-high",
+		"speed": 0.92,
+		"fx": "narration",
+		"source_hash": "95d5b2e0cc5981722c6c3e2be5bad9fa680194ec"
+	},
+	"ch1_sc_records_02": {
+		"path": "audio/voice/ch1/ch1_sc_records_02.ogg",
+		"speaker": "narrator",
+		"voice": "en_US-ljspeech-high",
+		"speed": 0.92,
+		"fx": "narration",
+		"source_hash": "88c24ada75096c043a3d8b0861f1538d310afafa"
+	},
 	"ch1_v_0380f52e7c": {
 		"path": "audio/voice/ch1/ch1_v_0380f52e7c.ogg",
 		"speaker": "narrator",

@@ -1,0 +1,76 @@
+{
+  "schema_version": 1,
+  "cutscene_id": "cs_ch01_scene_records",
+  "chapter_id": "ch1",
+  "source_scene_id": "CH01_SCENE_09_DUPLICATE_TRANSFER_ID",
+  "source": "Chapter 1 story scene: The transfer summary and the archive roster are linked on the evidence board (hyp_identity_reuse supported). The owner's painted Chapter 1 panel 04 (the transfer file) (Static Graphic-Novel Cutscenes Final v1, unchanged, single layer) held over two narrated lines from data/narrative/scenes_ch1.json. Added at the owner's request on 2026-12-25 (\"make even better\") so the story keeps its pull between the opening and the recap; queued by StoryScenes until the screen and dialogue are clear. The chapter recap still shows the panel as a recap.",
+  "mode": "campaign",
+  "approved": true,
+  "trigger": {
+    "kind": "story_beat",
+    "beat_id": "beat_b5_records"
+  },
+  "fallback_action": "restore_world",
+  "music": {
+    "cue": "mus_transition_unease",
+    "ambience": "duck",
+    "ambience_db": -8.0,
+    "fade": 1.5
+  },
+  "panels": [
+    {
+      "id": "p01",
+      "duration_seconds": 7.0,
+      "transition": "fade_black",
+      "transition_seconds": 1.2,
+      "frame": "inset",
+      "layers": [
+        {
+          "texture": "res://assets/cutscenes/static_gn_v1/ch01/chapter_01_panel_04.png",
+          "parallax": 1.0
+        }
+      ],
+      "motion": {
+        "zoom_from": 1.0,
+        "zoom_to": 1.035,
+        "pan_from": [
+          0.0,
+          0.0
+        ],
+        "pan_to": [
+          0.006,
+          0.0
+        ]
+      },
+      "caption_ref": null,
+      "line_id": "ch1_sc_records_01"
+    },
+    {
+      "id": "p01b",
+      "duration_seconds": 7.5,
+      "transition": "cut",
+      "transition_seconds": 0.0,
+      "frame": "inset",
+      "layers": [
+        {
+          "texture": "res://assets/cutscenes/static_gn_v1/ch01/chapter_01_panel_04.png",
+          "parallax": 1.0
+        }
+      ],
+      "motion": {
+        "zoom_from": 1.035,
+        "zoom_to": 1.07,
+        "pan_from": [
+          0.006,
+          0.0
+        ],
+        "pan_to": [
+          0.012,
+          0.0
+        ]
+      },
+      "caption_ref": null,
+      "line_id": "ch1_sc_records_02"
+    }
+  ]
+}

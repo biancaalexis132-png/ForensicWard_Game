@@ -1,5 +1,13 @@
 # AI progress tracker
 
+## Chapter 1 story scenes — Claude Code (cloud), 2026-12-25
+
+| Task | State | Depends on | Paths | Validation | Next action |
+|---|---|---|---|---|---|
+| `story_beat` trigger and `StoryScenes` queue | Done, draft PR | #158 | `scripts/cutscene/{StoryScenes,CutsceneRegistry}.gd`, `Main.gd` | `test_story_scenes` 5/0, full QA | Bi merges after #158 |
+| Three Chapter 1 scenes (handover, records, night) | Done, draft PR | | `data/cutscenes/cs_ch01_scene_*.json`, `data/narrative/scenes_ch1.json` | `test_cutscenes.py`, audio 1790/0 | Approved by Bi; merge after #158 |
+| Story scenes for Chapters 2–5 | Not started | Bi's go-ahead | `data/story_chapter2..5.json` beats | | Ask Bi |
+
 ## Story cutscenes — Claude Code (cloud), 2026-12-25
 
 | Task | State | Depends on | Paths | Validation | Next action |
