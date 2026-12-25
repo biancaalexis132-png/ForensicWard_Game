@@ -1,0 +1,63 @@
+{
+	"schema_version": "0.1",
+	"chapter": "ch2",
+	"provisional": false,
+	"_note": "Narration for Chapter 2's story scenes (cutscenes with trigger story_beat): cs_ch02_scene_mara, cs_ch02_scene_lobby, cs_ch02_scene_hours. Each recalls only what the player has just seen or been told in that chapter, keeps patient care separate from the records inquiry, and states no diagnosis or unexplained event as fact. Written 2026-12-25 to continue the owner's \"make even better\" request; the wording awaits the owner's review. Line IDs are stable: never reuse an ID for different wording.",
+	"clinical_review_status": "NOT_CLINICAL",
+	"speakers": {
+		"narrator": ""
+	},
+	"scenes": [
+		{
+			"id": "ch2_scene_mara",
+			"beat": "Mara Ellis's records question is sent to Records, separate from her care",
+			"location": "story_scene",
+			"lines": [
+				{
+					"id": "ch2_sc_mara_01",
+					"speaker": "narrator",
+					"text": "Mara's question is about her aunt's record from 1988. One copy is dated the twelfth of October. The archive copy says the fourteenth."
+				},
+				{
+					"id": "ch2_sc_mara_02",
+					"speaker": "narrator",
+					"text": "Her assessment stays in her notes. Her question goes to Records. Keeping the two apart is how both get taken seriously."
+				}
+			]
+		},
+		{
+			"id": "ch2_scene_lobby",
+			"beat": "The restricted lift lobby door is found ajar after it was seen shut and latched",
+			"location": "story_scene",
+			"lines": [
+				{
+					"id": "ch2_sc_lobby_01",
+					"speaker": "narrator",
+					"text": "The lift lobby doors were shut, latched, and reading locked. When you turn back, the right-hand door stands a few centimetres open."
+				},
+				{
+					"id": "ch2_sc_lobby_02",
+					"speaker": "narrator",
+					"text": "Nobody passed you that you saw. But nobody watched the doors the whole time, either. The work orders come before any conclusion."
+				}
+			]
+		},
+		{
+			"id": "ch2_scene_hours",
+			"beat": "The Records analyst reports that clock differences explain only part of the missing interval",
+			"location": "story_scene",
+			"lines": [
+				{
+					"id": "ch2_sc_hours_01",
+					"speaker": "narrator",
+					"text": "Some of the gap is only clocks that never agreed. The rest of the missing hours, the records cannot account for."
+				},
+				{
+					"id": "ch2_sc_hours_02",
+					"speaker": "narrator",
+					"text": "The analyst will not fill the gap with a guess, and neither will you. It goes into the record as missing."
+				}
+			]
+		}
+	]
+}

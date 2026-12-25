@@ -1,0 +1,63 @@
+{
+	"schema_version": "0.1",
+	"chapter": "ch4",
+	"provisional": false,
+	"_note": "Narration for Chapter 4's story scenes (cutscenes with trigger story_beat): cs_ch04_scene_paper, cs_ch04_scene_brief, cs_ch04_scene_repeat. Each recalls only what the player has just seen or been told in that chapter, keeps patient care separate from the records inquiry, and states no diagnosis or unexplained event as fact. Written 2026-12-25 to continue the owner's \"make even better\" request; the wording awaits the owner's review. Line IDs are stable: never reuse an ID for different wording.",
+	"clinical_review_status": "NOT_CLINICAL",
+	"speakers": {
+		"narrator": ""
+	},
+	"scenes": [
+		{
+			"id": "ch4_scene_paper",
+			"beat": "The outside reviewer's comparison of the retained originals still shows a time-order contradiction",
+			"location": "story_scene",
+			"lines": [
+				{
+					"id": "ch4_sc_paper_01",
+					"speaker": "narrator",
+					"text": "The outside reviewer has checked the retained originals, allowing for every known display error. The order of events still contradicts itself."
+				},
+				{
+					"id": "ch4_sc_paper_02",
+					"speaker": "narrator",
+					"text": "Nobody can make the versions agree without throwing one away. So nobody throws one away."
+				}
+			]
+		},
+		{
+			"id": "ch4_scene_brief",
+			"beat": "Hale briefs the controlled inspection of the Ward Zero corridor",
+			"location": "story_scene",
+			"lines": [
+				{
+					"id": "ch4_sc_brief_01",
+					"speaker": "narrator",
+					"text": "One corridor, one straight walk out and back. Two survey teams, two sheets, and nobody copies from anybody."
+				},
+				{
+					"id": "ch4_sc_brief_02",
+					"speaker": "narrator",
+					"text": "The stop word is hold. Anyone says it, everyone stops, and everyone comes out."
+				}
+			]
+		},
+		{
+			"id": "ch4_scene_repeat",
+			"beat": "The team meets the same damaged panel twice on a straight corridor and returns under the stop protocol",
+			"location": "story_scene",
+			"lines": [
+				{
+					"id": "ch4_sc_repeat_01",
+					"speaker": "narrator",
+					"text": "A straight corridor with no turns. Then the junction marker, and a damaged panel the team has already passed."
+				},
+				{
+					"id": "ch4_sc_repeat_02",
+					"speaker": "narrator",
+					"text": "Someone says hold. Both teams stop, and both sheets record the same panel twice. It is logged as observed, and unverified."
+				}
+			]
+		}
+	]
+}

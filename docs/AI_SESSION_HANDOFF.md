@@ -1,12 +1,21 @@
 # AI session handoff
 
+## Claude Code Chapter 2–5 story scenes — 2026-12-25
+
+- Objective: carry Bi's "make even better" on from Chapter 1 to Chapters 2–5 (coordinator's go-ahead; Bi reviews the wording).
+- Branch `claude/story-scenes-ch2-5` (draft PR to `claude/story-scenes-ch1`, #161). Data, audio and tests only; no engine change.
+- Done: ten painted, narrated scenes at plot turns, 20 voiced, subtitled lines, seven flag-only beats, tests extended. Full QA stages pass (see `docs/AI_HANDOFF.md` Log).
+- Pending Bi: wording of the 20 lines (and the 6 in #161); merge #158, then #161, then this PR. Mac look and listen.
+- Next exact step: apply wording changes, re-voice (`/tmp/venv-audio/bin/python tools/audio/generate_voice.py <ids>`, then `build_manifest.py` with the same venv after a Godot `--editor --import`), rerun `test_story_scenes`, `test_cutscene`, the audio test.
+- Constraints: scenes follow story turns, never clinical actions; no patient's behaviour paired with an unexplained event (Ch2 panel 05 kept out); reserved reveal cues stay out; owner art unchanged. Last updated 2026-12-25.
+
 ## Claude Code Chapter 1 story scenes — 2026-12-25
 
 - Objective: Bi's "make even better" after approving the painted opening: keep the story's pull inside the chapters, starting with Chapter 1.
 - Branch `claude/story-scenes-ch1` (draft PR to `claude/story-cutscenes`, #158), latest verified commit `6d6e602`.
 - Done: `story_beat` trigger, `StoryScenes` queue, three Chapter 1 scenes with 6 voiced, subtitled lines, tests. Full QA stages pass (see `docs/AI_HANDOFF.md` Log).
 - Pending Bi: wording of the 6 lines; merge #158 first, then this PR (retarget to `main`). Mac look and listen.
-- Next exact step: apply wording changes and re-voice (`tools/audio/generate_voice.py <ids>`, `build_manifest.py`); rerun `test_story_scenes`, audio test. Then Chapters 2–5 scenes if asked.
+- Next exact step: apply wording changes and re-voice (`tools/audio/generate_voice.py <ids>`, `build_manifest.py`); rerun `test_story_scenes`, audio test. Chapters 2–5 scenes are in the PR stacked on this one.
 - Constraints: scenes follow story turns, never clinical actions (Bi found the split-screen after orders abrupt); owner art unchanged; no reveal before its scene. Last updated 2026-12-25.
 
 ## Claude Code story cutscenes — 2026-12-25
