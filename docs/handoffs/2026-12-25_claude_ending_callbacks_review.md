@@ -10,6 +10,6 @@
 | E2 | Naomi | You asked her to call back in Chapter 1 | Elias's sister rang back in the end. The team has her number now. It took longer than it should have. |
 | E3 | Dr Voss | You logged the eleven minutes for Hale in Chapter 3 | Your eleven-minute note from the first inspection is still in the file. Everything we've measured since has had to fit around it. |
 
-These lines stay switched off until you approve them. I'll record their voices after you approve.
+All three are switched on and voiced.
 
-To reply, say "approve", or give the line numbers to change.
+**Outcome:** Bi replied "approve" on 2026-12-25 at 23:15 UTC.

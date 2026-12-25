@@ -294,7 +294,7 @@
 				}
 			},
 			"text": "Elias's sister came in for her visit this week. He sat with her the whole hour. I thought you'd want to know.",
-			"approved": false
+			"approved": true
 		},
 		{
 			"id": "ack_ch5_phone_late",
@@ -308,7 +308,7 @@
 				}
 			},
 			"text": "Elias's sister rang back in the end. The team has her number now. It took longer than it should have.",
-			"approved": false
+			"approved": true
 		},
 		{
 			"id": "ack_ch5_time_note",
@@ -322,7 +322,7 @@
 				}
 			},
 			"text": "Your eleven-minute note from the first inspection is still in the file. Everything we've measured since has had to fit around it.",
-			"approved": false
+			"approved": true
 		}
 	]
 }

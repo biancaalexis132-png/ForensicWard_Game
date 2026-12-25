@@ -1,7 +1,7 @@
 extends TestCase
 ## The last chapter remembers the first choices: Naomi tells you how the
 ## Chapter 1 phone call turned out, and Voss mentions the Chapter 3 time note.
-## Lines are gated until Bi approves them.
+## Approved by Bi on 2026-12-25.
 
 const MAIN_SCENE: String = "res://scenes/main/Main.tscn"
 const IDS: Array[String] = ["ack_ch5_phone_visit", "ack_ch5_phone_late", "ack_ch5_time_note"]
@@ -50,11 +50,11 @@ func _play_to_chapter5(flags: Dictionary) -> void:
 	await runner.get_tree().process_frame
 
 
-func test_data_is_valid_and_gated() -> void:
+func test_data_is_valid_and_approved() -> void:
 	check_eq(Acknowledgements.validate(), [] as Array[String], "acknowledgements valid")
 	check_eq(_lines().size(), 3, "three callbacks")
 	for line: Dictionary in _lines():
-		check(not bool(line.get("approved", true)), "gated until Bi approves: " + str(line["id"]))
+		check(bool(line.get("approved", false)), "approved by Bi: " + str(line["id"]))
 		check_eq(str(line["chapter"]), "ch5", "plays in the last chapter")
 
 

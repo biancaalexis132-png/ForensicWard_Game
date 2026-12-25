@@ -8,7 +8,7 @@ This file stands in for the shared handoff docs, which other open PRs were editi
 
 ## Open
 - #167 `claude/basement-details`: 12 look-closer details in the historic sublevel and Ward Zero, approved by Bi; plus the SurfaceDetail period-zone fix. CI green and ready; Bi merges it.
-- `claude/ending-callbacks`: three Chapter 5 acknowledgements that pay off the Chapter 1 phone call and the Chapter 3 time note. `approved: false` until Bi reviews them. Voice them after approval.
+- `claude/ending-callbacks`: three Chapter 5 acknowledgements that pay off the Chapter 1 phone call and the Chapter 3 time note. Approved by Bi ("approve", 2026-12-25 23:15 UTC) and voiced.
 
 ## Workflow notes
 - Merging: Bi merges, except where Bi explicitly hands merging to someone else for a named set of PRs.
