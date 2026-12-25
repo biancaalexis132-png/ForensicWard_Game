@@ -52,7 +52,8 @@ func test_existing_chapter1_ids_still_resolve() -> void:
 	check_eq(objective_ids, ["obj_meet_bennett", "obj_see_elias", "obj_document", "obj_act", "obj_compare_records",
 			"obj_sign_out", "obj_w0b", "obj_end"], "objective ids unchanged")
 	var beat_ids: Array = story["beats"].map(func(b: Dictionary) -> String: return b["id"])
-	check_eq(beat_ids, ["beat_b2_handover", "beat_b6_intercom", "beat_b6_unease"], "beat ids unchanged")
+	# The original beats keep their ids and order; later beats are added after them.
+	check_eq(beat_ids.slice(0, 3), ["beat_b2_handover", "beat_b6_intercom", "beat_b6_unease"], "beat ids unchanged")
 	check(not ContentRegistry.get_dialogue(ELIAS).is_empty(), "Elias dialogue loads through the campaign")
 
 
