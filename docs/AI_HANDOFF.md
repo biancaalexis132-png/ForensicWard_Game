@@ -20,6 +20,7 @@ One row per branch that someone is working on. Claim the folders or files you wi
 
 | Workstream | Branch | Agent / session | Latest verified commit | Claimed files | State |
 |---|---|---|---|---|---|
+| Chapter 1 story scenes (painted, narrated scenes at plot turns) | `claude/story-scenes-ch1` (draft PR to `claude/story-cutscenes`) | Claude Code (cloud) | `6d6e602` | `scripts/cutscene/StoryScenes.gd`, `CutsceneRegistry.gd` (`story_beat`), `data/cutscenes/cs_ch01_scene_*.json`, `data/narrative/scenes_ch1.json`, `beat_b5_records` in `data/story_chapter1.json`, new clips in `audio/voice/ch1/`, manifest; small edits to `Main.gd`; `test_story_scenes.gd`, one line each in `test_campaign.gd`, `test_cutscene.gd` | Full QA stages pass; wording awaits Bi |
 | Story cutscenes: painted, narrated New Game opening and chapter openings | `claude/story-cutscenes` (draft PR to `main`) | Claude Code (cloud) | `f3ba909` | `data/cutscenes/cs_ch01_prologue.json`, `cs_ch0[2-5]_title.json`, `cs_ch0[1-5]_static_gn.json`, `data/narrative/{prologue_ch1,opening_ch2..5}.json`, `assets/cutscenes/static_gn_v1/ch01_alt/`, new clips in `audio/voice/ch1..5/`, `audio/voice/voice_lines.json`, `audio/manifest.json`, `tools/cutscenes/import_static_graphic_novel.py`, `test_cutscene.gd`, `test_narration.gd`, `test_presentation.gd`, `tests/qa/test_cutscenes.py` | Approved by Bi 2026-12-25; ready for Bi to merge (#158) |
 | Live Naomi handover | `codex/live-naomi-handover` (#154) | Codex | `fb1919e` | `scripts/ui/InfoPanel.gd`, `scripts/tests/test_playtest_voice.gd` | CI passed, Mac visual and audio review pending |
 | Staff remember earlier choices | `claude/staff-remember-choices` (draft PR to `main`) | Claude Code (cloud) | see Log | `data/acknowledgements.json`, `scripts/narrative/Acknowledgements.gd`, `test_acknowledgements.gd`; 5 lines in `Character.gd` | Lines approved by Bi 2026-11-05 |
@@ -690,6 +691,12 @@ Copy this block to the top of the log and fill every field. Write "none" rather 
 ```
 
 ## Log
+
+### 2026-12-25 04:30 UTC — Claude Code — Chapter 1 story scenes
+
+- Bi: "make even better" after approving #158. Branch `claude/story-scenes-ch1` stacked on `claude/story-cutscenes`; latest verified commit `6d6e602`. Three painted, narrated scenes at Chapter 1's plot turns via a new `story_beat` cutscene trigger and `StoryScenes` queue (waits for no screen, menu, transition or dialogue; saved). Details: `docs/CUTSCENES.md` "Chapter story scenes", `docs/handoffs/2026-12-25_claude_story_scenes_ch1.md`.
+- Tests (Godot 4.7 Linux headless): runner: Python OK, pharmacology 0 failures, QA 19/0/0, GLB 211/0, gameplay 487/2. The 2 were `test_campaign` (exact Chapter 1 beat list) and `test_cutscene` (used `story_beat` as an example of an invalid trigger kind); both updated, then `test_campaign` 26/0, `test_cutscene` 21/0, `test_story_scenes` 5/0. Then by hand: boot OK, audio 1790/0, CH1_SEQUENCE_DONE, `test_cutscenes.py` OK. No single end-to-end exit 0 claimed. Mac not run.
+- Next: (1) Bi reviews the 6 lines (`/mnt/project-files/story_cutscenes/chapter1_story_scenes_*`); (2) retarget the PR to `main` after #158 merges; (3) same for Chapters 2–5 if Bi wants.
 
 ### 2026-12-25 03:20 UTC — Claude Code — #158 approved
 
