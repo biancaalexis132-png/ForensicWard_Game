@@ -80,7 +80,7 @@ func build_zone(zone_id: String, scenes: Array[PackedScene]) -> Node3D:
 	_collect_state_nodes(root)
 	_apply_states()
 	EnvironmentFinish.apply(root)
-	SurfaceDetail.apply(root)
+	SurfaceDetail.apply(root, zone_id)
 	return root
 
 
