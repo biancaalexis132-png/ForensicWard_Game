@@ -1,13 +1,20 @@
 # AI progress tracker
 
+## Merge of the finished work — Claude Code (cloud), 2026-12-25
+
+| Task | State | Depends on | Paths | Validation | Next action |
+|---|---|---|---|---|---|
+| Merge #157–#166 into main | Done (Bi's card, this once) | | | CI green on each head; full QA on `b4e338b` exit 0 | Bi plays on the Mac |
+| Mac playthrough of the merged build | Waiting on Bi | Bi's Mac | `docs/MAC_RELEASE_BUILD.md` | | Bi |
+
 ## Chapter 1 story scenes — Claude Code (cloud), 2026-12-25
 
 | Task | State | Depends on | Paths | Validation | Next action |
 |---|---|---|---|---|---|
 | `story_beat` trigger and `StoryScenes` queue | Done, draft PR | #158 | `scripts/cutscene/{StoryScenes,CutsceneRegistry}.gd`, `Main.gd` | `test_story_scenes` 5/0, full QA | Bi merges after #158 |
 | Three Chapter 1 scenes (handover, records, night) | Done, draft PR | | `data/cutscenes/cs_ch01_scene_*.json`, `data/narrative/scenes_ch1.json` | `test_cutscenes.py`, audio 1790/0 | Bi reviews wording |
-| Combined Chapter 1 playthrough and pacing fixes | Done, draft PR 166 | | `data/story_chapter1.json`, `scripts/clinical/WardRounds.gd` | `test_ward_rounds` 11/0, `test_sprint3` 18/0, replay | Bi reviews |
-| Story scenes for Chapters 2–5 | Done, draft PR (`claude/story-scenes-ch2-5`) | #161 | `data/cutscenes/cs_ch0[2-5]_scene_*.json`, `data/narrative/scenes_ch2..5.json`, beats in `data/story_chapter2..5.json` | `test_story_scenes` 5/0, `test_cutscene` 21/0, audio 1830/0 | Approved by Bi; merging |
+| Combined Chapter 1 playthrough and pacing fixes | Merged (#166) | | `data/story_chapter1.json`, `scripts/clinical/WardRounds.gd` | `test_ward_rounds` 11/0, `test_sprint3` 18/0, replay | Bi reviews |
+| Story scenes for Chapters 2–5 | Merged (#162) | | `data/cutscenes/cs_ch0[2-5]_scene_*.json`, `data/narrative/scenes_ch2..5.json`, beats in `data/story_chapter2..5.json` | `test_story_scenes` 5/0, `test_cutscene` 21/0, audio 1830/0 | Approved by Bi; merging |
 | Three Chapter 1 scenes (handover, records, night) | Done, draft PR | | `data/cutscenes/cs_ch01_scene_*.json`, `data/narrative/scenes_ch1.json` | `test_cutscenes.py`, audio 1790/0 | Approved by Bi; merge after #158 |
 | Story scenes for Chapters 2–5 | Not started | Bi's go-ahead | `data/story_chapter2..5.json` beats | | Ask Bi |
 
