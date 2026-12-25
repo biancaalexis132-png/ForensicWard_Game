@@ -168,4 +168,4 @@ Bi asked for the game to be "even better" after approving the opening. Between t
   - `cs_ch01_scene_records` when the transfer summary and the archive roster are linked on the evidence board (new `beat_b5_records`, which only sets the flag `records_question_linked`), panel 04 (the transfer file).
   - `cs_ch01_scene_night` when the night-shift transfer request appears (`beat_b6_intercom`), panel 06 (the W0-B door).
 - The Chapter 1 recap still shows these panels, as a recap. Lesson from the withdrawn split-screen milestone (Bi found it abrupt after placing orders): scenes follow story turns, never a clinical action, and never cut into a conversation or a voiced line.
-- Wording awaits Bi. Previews: `/mnt/project-files/story_cutscenes/chapter1_story_scenes_*`.
+- Bi approved the wording on 2026-12-25 ("i approve"). Previews: `/mnt/project-files/story_cutscenes/chapter1_story_scenes_*`.

@@ -2,7 +2,7 @@
 	"schema_version": "0.1",
 	"chapter": "ch1",
 	"provisional": false,
-	"_note": "Narration for Chapter 1's story scenes (cutscenes with trigger story_beat): cs_ch01_scene_handover after Naomi's handover, cs_ch01_scene_records when the records question is linked on the evidence board, cs_ch01_scene_night when the night-shift transfer request appears. Each recalls only what the player has just seen or been told and states no diagnosis or unexplained event as fact. Written 2026-12-25 at the owner's request (\"make even better\"); the wording awaits the owner's review. Line IDs are stable: never reuse an ID for different wording.",
+	"_note": "Narration for Chapter 1's story scenes (cutscenes with trigger story_beat): cs_ch01_scene_handover after Naomi's handover, cs_ch01_scene_records when the records question is linked on the evidence board, cs_ch01_scene_night when the night-shift transfer request appears. Each recalls only what the player has just seen or been told and states no diagnosis or unexplained event as fact. Written 2026-12-25 at the owner's request (\"make even better\"); the owner approved the wording (\"i approve\", 2026-12-25 04:14 UTC). Line IDs are stable: never reuse an ID for different wording.",
 	"clinical_review_status": "NOT_CLINICAL",
 	"speakers": {
 		"narrator": ""
