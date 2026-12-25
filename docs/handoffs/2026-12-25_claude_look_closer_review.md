@@ -1,5 +1,7 @@
 # Look closer: review sheet (12 lines)
 
+**APPROVED by Bi on 2026-12-25** ("they are great", project chat). All 12 entries are now `APPROVED` in `data/room_details.json` and play in every build.
+
 These are new descriptions that appear when the player presses E on a prop in the clinical wing. Every line is **PENDING**. Lines show up in prototype builds, which is what you play on the Mac, so you can see them in place. They are hidden in validated builds until you approve them.
 
 They add no clues, flags or save state; they are scenery. A few of them quietly point toward Chapter 1's open questions, all in ordinary terms with nothing supernatural:

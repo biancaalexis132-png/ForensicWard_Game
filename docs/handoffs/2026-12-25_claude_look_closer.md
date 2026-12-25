@@ -29,7 +29,11 @@ No clues, flags, trust, saves, audio or clinical content. Patients and patient r
 
 - Full QA on this branch: game 489/0, audio 1760/0, QA 19/0/0, GLB 211/0, Chapter 1 sequence done. Focused test_room_details 5/0, test_set_dressing 2/0 (its "not interactive" check now allows a look).
 
-## Pending
+## Approval
+
+- Bi approved all 12 lines on 2026-12-25 ("they are great"). They are now `APPROVED` and play in validated builds too. Add a line to `docs/clinical_review_log.md` once no other open PR is editing it.
+
+## Pending (superseded)
 
 - Bi approves or edits the 12 lines. On approval, set `review_status` to `APPROVED` and log it in `docs/clinical_review_log.md` once that file is free.
 - Possible next step: more details in the historic wing once #153 merges, and lines for other chapters.

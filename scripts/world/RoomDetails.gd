@@ -61,6 +61,10 @@ static func attach(root: Node3D, zone_id: String) -> int:
 ## Problems in the data file, for the content validator and tests.
 static func validate() -> Array[String]:
 	var problems: Array[String] = []
+	var parsed: Variant = JSON.parse_string(FileAccess.get_file_as_string(DATA_PATH))
+	if not parsed is Dictionary or not parsed.get("zones") is Dictionary:
+		problems.append("%s is not valid JSON with a zones object" % DATA_PATH)
+		return problems
 	var seen: Dictionary = {}
 	for zone_id: String in load_data().get("zones", {}):
 		for item: Variant in load_data()["zones"][zone_id]:

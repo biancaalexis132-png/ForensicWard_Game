@@ -34,6 +34,7 @@ func test_data_is_valid() -> void:
 
 func test_every_listed_prop_exists_in_the_clinical_wing() -> void:
 	await runner.get_tree().process_frame
+	check(RoomDetails.entries("zone_clinical_wing").size() >= 12, "the clinical wing lists its details")
 	var ids: Array = _details().map(func(d: RoomDetails) -> String: return str(d.entry["id"]))
 	for item: Dictionary in RoomDetails.entries("zone_clinical_wing"):
 		check(item["id"] in ids, "%s is lookable (node %s)" % [item["id"], item["node"]])
