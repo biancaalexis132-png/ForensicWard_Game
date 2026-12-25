@@ -691,6 +691,10 @@ Copy this block to the top of the log and fill every field. Write "none" rather 
 
 ## Log
 
+### 2026-12-25 later — Claude Code — #158 CI fix
+
+- Hosted CI on `147c069` logged one `ERROR: Parameter "t" is null` (dummy `texture_2d_initialize`) while patient models loaded after New Game; tests were 484/0. `805f77e` makes `TitleScreen` keep the threaded preloads it stops waiting for (timeout or restart) and collect them on close. Hosted `validate` passed on `805f77e`; PR #158 is mergeable. Waiting on Bi's review of the wording.
+
 ### 2026-12-25 — Claude Code — painted, narrated New Game opening and chapter openings
 
 - Bi: "the game starting now has like no story ... start with the cut scenes ... we made them with images and we can just add subtitles". Branch `claude/story-cutscenes` from `main` `555a6fc`; latest verified commit `f3ba909`.
