@@ -16,6 +16,8 @@
 - Done: `story_beat` trigger, `StoryScenes` queue, three Chapter 1 scenes with 6 voiced, subtitled lines, tests. Full QA stages pass (see `docs/AI_HANDOFF.md` Log).
 - Pending Bi: wording of the 6 lines; merge #158 first, then this PR (retarget to `main`). Mac look and listen.
 - Next exact step: apply wording changes and re-voice (`tools/audio/generate_voice.py <ids>`, `build_manifest.py`); rerun `test_story_scenes`, audio test. Chapters 2–5 scenes are in the PR stacked on this one.
+- Bi approved the 6 lines (2026-12-25 04:14 UTC). Pending Bi: merge #158 first, then this PR (retarget to `main`). Mac look and listen.
+- Next exact step: apply wording changes and re-voice (`tools/audio/generate_voice.py <ids>`, `build_manifest.py`); rerun `test_story_scenes`, audio test. Then Chapters 2–5 scenes if asked.
 - Constraints: scenes follow story turns, never clinical actions (Bi found the split-screen after orders abrupt); owner art unchanged; no reveal before its scene. Last updated 2026-12-25.
 
 ## Claude Code story cutscenes — 2026-12-25

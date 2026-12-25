@@ -168,7 +168,7 @@ Bi asked for the game to be "even better" after approving the opening. Between t
   - `cs_ch01_scene_records` when the transfer summary and the archive roster are linked on the evidence board (new `beat_b5_records`, which only sets the flag `records_question_linked`), panel 04 (the transfer file).
   - `cs_ch01_scene_night` when the night-shift transfer request appears (`beat_b6_intercom`), panel 06 (the W0-B door).
 - The Chapter 1 recap still shows these panels, as a recap. Lesson from the withdrawn split-screen milestone (Bi found it abrupt after placing orders): scenes follow story turns, never a clinical action, and never cut into a conversation or a voiced line.
-- Wording awaits Bi. Previews: `/mnt/project-files/story_cutscenes/chapter1_story_scenes_*`.
+- Bi approved the wording on 2026-12-25 ("i approve"). Previews: `/mnt/project-files/story_cutscenes/chapter1_story_scenes_*`.
 - Chapters 2 to 5 (same day, same request), from `data/narrative/scenes_ch2.json` to `scenes_ch5.json`. New beats only set a flag; reused beats keep their actions:
   - Ch2: `cs_ch02_scene_mara` when Mara's date question goes to Records (new `beat_ch2_mara_referred`), panel 03; `cs_ch02_scene_lobby` when the lift lobby door is found ajar (new `beat_ch2_lobby_ajar`), the alternate Chapter 1 panel 07 (the locked security door); `cs_ch02_scene_hours` when the analyst reports the unaccounted interval (new `beat_ch2_hours_unaccounted`), panel 06 (the archive).
   - Ch3: `cs_ch03_scene_threshold` when Facilities clears the circuit (`beat_ch3_open_threshold`), panel 03 (the Ward Zero door); `cs_ch03_scene_route` when the route marker repeats (new `beat_ch3_route_repeat`), panel 06 (the plan).
