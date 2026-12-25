@@ -1,0 +1,76 @@
+{
+  "schema_version": 1,
+  "cutscene_id": "cs_ch04_scene_paper",
+  "chapter_id": "ch4",
+  "source_scene_id": "CH04_SCENE_05_PAPER_TRAIL_FAILS",
+  "source": "Chapter 4 story scene: The outside reviewer's comparison of the retained originals still shows a time-order contradiction. The owner's painted Chapter 4 panel 07 (the plan compared at the desk) (Static Graphic-Novel Cutscenes Final v1, unchanged, single layer) held over two narrated lines from data/narrative/scenes_ch4.json. Added at the owner's request on 2026-12-25 (\"make even better\") so the story keeps its pull between the opening and the recap; queued by StoryScenes until the screen and dialogue are clear. The chapter recap still shows its own panels as a recap.",
+  "mode": "campaign",
+  "approved": true,
+  "trigger": {
+    "kind": "story_beat",
+    "beat_id": "beat_ch4_personal_call"
+  },
+  "fallback_action": "restore_world",
+  "music": {
+    "cue": "mus_narrative",
+    "ambience": "duck",
+    "ambience_db": -8.0,
+    "fade": 1.5
+  },
+  "panels": [
+    {
+      "id": "p01",
+      "duration_seconds": 7.0,
+      "transition": "fade_black",
+      "transition_seconds": 1.2,
+      "frame": "inset",
+      "layers": [
+        {
+          "texture": "res://assets/cutscenes/static_gn_v1/ch04/chapter_04_panel_07.png",
+          "parallax": 1.0
+        }
+      ],
+      "motion": {
+        "zoom_from": 1.0,
+        "zoom_to": 1.035,
+        "pan_from": [
+          0.0,
+          0.0
+        ],
+        "pan_to": [
+          0.006,
+          0.0
+        ]
+      },
+      "caption_ref": null,
+      "line_id": "ch4_sc_paper_01"
+    },
+    {
+      "id": "p01b",
+      "duration_seconds": 7.5,
+      "transition": "cut",
+      "transition_seconds": 0.0,
+      "frame": "inset",
+      "layers": [
+        {
+          "texture": "res://assets/cutscenes/static_gn_v1/ch04/chapter_04_panel_07.png",
+          "parallax": 1.0
+        }
+      ],
+      "motion": {
+        "zoom_from": 1.035,
+        "zoom_to": 1.07,
+        "pan_from": [
+          0.006,
+          0.0
+        ],
+        "pan_to": [
+          0.012,
+          0.0
+        ]
+      },
+      "caption_ref": null,
+      "line_id": "ch4_sc_paper_02"
+    }
+  ]
+}

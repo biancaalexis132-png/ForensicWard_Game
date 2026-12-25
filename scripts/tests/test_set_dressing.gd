@@ -38,7 +38,9 @@ func test_corridor_is_dressed_without_blocking_anything() -> void:
 		var at: Vector3 = (prop as Node3D).global_position
 		check(at.y > 1.0, "%s is off the floor (y %.2f)" % [prop.name, at.y])
 		check(not FloorPlan.room_at(plan["floors"], Vector2(at.x, at.z)).is_empty(), "%s is inside the wing" % prop.name)
-		check(prop.find_children("*", "Interactable", true, false).is_empty(), "%s is not interactive" % prop.name)
+		# Dressing never drives the story; at most it can be looked at (RoomDetails).
+		var uses: Array = prop.find_children("*", "Interactable", true, false)
+		check(uses.is_empty() or (uses.size() == 1 and prop.has_node(RoomDetails.NODE_NAME)), "%s is not interactive beyond a look" % prop.name)
 		for door: Dictionary in plan["doors"]:
 			var near: bool = Vector2(at.x, at.z).distance_to(door["position"]) < 0.6
 			check(not near, "%s keeps clear of %s" % [prop.name, door["label"]])

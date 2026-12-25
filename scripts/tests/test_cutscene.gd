@@ -54,13 +54,21 @@ func test_chapter_title_cards_are_approved_and_play() -> void:
 		check_eq((card.get("trigger", {}) as Dictionary).get("kind"), "chapter_start", id + " opens its chapter")
 		check_eq(CutsceneRegistry.chapter_start_cutscene("ch%d" % chapter), id, id + " is found for its chapter")
 		check_eq(card.get("chapter_id"), "ch%d" % chapter, id + " belongs to its chapter")
-		check_eq(card["panels"][0]["caption_ref"], "chapter.ch%d.title" % chapter, id + " opens on its chapter title")
+		# The owner's painted title panel (its art carries the chapter title), held
+		# over two narrated lines: the story so far, then the stakes (2026-12-25).
+		var title_art: String = "res://assets/cutscenes/static_gn_v1/ch0%d/chapter_0%d_panel_01.png" % [chapter, chapter]
+		check_eq((card["panels"] as Array).size(), 2, id + " holds the title panel over two lines")
 		for panel: Dictionary in card["panels"]:
-			check(panel["line_id"] == null, id + " has no dialogue")
+			check_eq(panel["layers"][0]["texture"], title_art, id + " shows the painted title panel")
+			check_eq((panel["layers"] as Array).size(), 1, id + " paints nothing over the owner's art")
+			var line: Dictionary = AudioDirector.get_line(str(panel["line_id"]))
+			check(not str(line.get("text", "")).is_empty(), id + " narrates: " + str(panel["line_id"]))
+			check(AudioDirector.get_voice_stream(str(panel["line_id"])) != null, id + " is voiced: " + str(panel["line_id"]))
+		check_eq(card["panels"][1]["transition"], "cut", id + " second line continues the same shot")
 		var director: CutsceneDirector = _director(false)
 		check(director.play(id), id + " plays outside review mode")
 		var elapsed: float = 0.0
-		while director.is_open and elapsed < 30.0:
+		while director.is_open and elapsed < 60.0:
 			director.advance(STEP)
 			elapsed += STEP
 		check(not director.is_open, id + " finishes")
@@ -119,7 +127,7 @@ func test_validation_rejects_invented_or_unsafe_content() -> void:
 		"panels carry no literal text": func(d: Dictionary) -> void: d["panels"][0]["caption"] = "Welcome to Ward Zero",
 		"caption_ref 'ward_zero.name' does not name approved campaign text": func(d: Dictionary) -> void: d["panels"][0]["caption_ref"] = "ward_zero.name",
 		"missing texture res://assets/cutscenes/ch01_pilot/nope.png": func(d: Dictionary) -> void: d["panels"][0]["layers"][0]["texture"] = "res://assets/cutscenes/ch01_pilot/nope.png",
-		"trigger.kind must be one of": func(d: Dictionary) -> void: d["trigger"] = {"kind": "story_beat", "beat_id": "ch1_start"},
+		"trigger.kind must be one of": func(d: Dictionary) -> void: d["trigger"] = {"kind": "on_door_open", "beat_id": "ch1_start"},
 		"mode must be one of": func(d: Dictionary) -> void: d["mode"] = "cinematic",
 		"mode campaign goes with trigger chapter_start": func(d: Dictionary) -> void: d["mode"] = "campaign",
 		"a campaign cutscene must be approved by the owner": func(d: Dictionary) -> void:

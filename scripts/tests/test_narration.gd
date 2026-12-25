@@ -48,7 +48,8 @@ func _voiced() -> CutsceneDirector:
 	var d: CutsceneDirector = _director()
 	check(d.play("cs_ch01_static_gn"), "real recap starts")
 	var data: Dictionary = d.get("_narration_data").duplicate(true)
-	var track: Dictionary = data["tracks"]["nar_ch01_p01"]
+	# The recap's first panel (p04 since the New Game prologue covers the arrival).
+	var track: Dictionary = data["tracks"]["nar_ch01_p04"]
 	track["audio_path"] = FIXTURE
 	var stream: AudioStreamOggVorbis = AudioStreamOggVorbis.load_from_file(FIXTURE)
 	track["cues"] = [{"start": 0.0, "end": stream.get_length(), "text": track["text"]}]
@@ -168,7 +169,7 @@ func test_load_interrupts_and_reduced_motion_keeps_panels_still() -> void:
 	Settings.set_value("reduce_motion", true)
 	var d: CutsceneDirector = _voiced()
 	d.advance(0.1)
-	var layer: Control = d.get_node("Root/Panel_p01/Art/Layer")
+	var layer: Control = d.get_node("Root/Panel_p04/Art/Layer")
 	var position: Vector2 = layer.position
 	var scale: Vector2 = layer.scale
 	d.advance(0.2)
@@ -209,11 +210,12 @@ func test_branch_replay_snapshots_context_and_never_changes_story() -> void:
 		var d: CutsceneDirector = _director()
 		d.open({"cutscene_id": "cs_ch05_static_gn", "story_context": story})
 		story["chapters"]["ch5"]["flags"].clear()
-		for _i: int in 5:
+		# p06 is the fifth recap panel (index 4): the title panel opens Chapter 5 instead.
+		for _i: int in 4:
 			d.next_panel()
 		check_eq(d.get("_track")["id"], "nar_ch05_p06_" + str(expected[ending]), "shared panel gets exactly its saved ending")
 		d.replay()
-		for _i: int in 5:
+		for _i: int in 4:
 			d.next_panel()
 		check_eq(d.get("_track")["id"], "nar_ch05_p06_" + str(expected[ending]), "replay holds immutable ending snapshot")
 		d.skip()
