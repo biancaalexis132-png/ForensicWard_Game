@@ -61,7 +61,7 @@
 		},
 		{
 			"id": "obj_sign_out",
-			"text": "Sign out at the nursing station handover board.",
+			"text": "Sign out at the nursing station handover board. Before the night is over, today's other admissions need accepted plans (EHR, Ward round).",
 			"complete_when": {
 				"shift": "night"
 			}
@@ -78,7 +78,7 @@
 		},
 		{
 			"id": "obj_end",
-			"text": "Sign out for the night at the handover board.",
+			"text": "Check every ward round plan is accepted (EHR, Ward round), then sign out for the night at the handover board.",
 			"complete_when": {
 				"flag": "chapter_complete"
 			}
@@ -108,7 +108,7 @@
 					}
 				]
 			},
-			"delay_minutes": 15,
+			"delay_minutes": 5,
 			"actions": [
 				{
 					"audio_event": "ch1_after_hours_intercom"

@@ -1509,84 +1509,100 @@
 			"text": "Let's leave the examination there for now and go back to a few general questions."
 		},
 		{
-			"file": "audio/voice/ch1/ch1_pro_01_arrival.ogg",
+			"file": "audio/voice/ch1/ch1_pro2_01_checkpoint.ogg",
 			"category": "narration",
-			"duration_seconds": 6.183,
+			"duration_seconds": 7.517,
 			"ids": [
-				"ch1_pro_01_arrival"
+				"ch1_pro2_01_checkpoint"
 			],
 			"integration_status": "integrated",
 			"license": "LJ Speech dataset: public domain (upstream MODEL_CARD); Piper vits-piper-en_US-ljspeech-high model source attribution retained; Sherpa-ONNX runtime Apache-2.0. The owner-approved recap narrator voice; no voice cloning.",
 			"location": "prologue",
 			"review_status": "pending_listening_review",
-			"sha256": "9e2a728e6c284c8bfb9190635c5dd838947f425f1e62d8113cf037ef44bbc5bb",
+			"sha256": "31c9490dd085a15528f936c6d6bfe5f95179cac899b18cfb7d6b7d1c2cea3db5",
 			"source": "Piper 'en_US-ljspeech-high' via Sherpa-ONNX (owner-approved narrator voice) speed 0.92, fx 'narration' (tools/audio/generate_voice.py)",
 			"speaker": "narrator",
-			"text": "Ashcroft State Forensic Hospital. Today is your first shift as the ward's new psychiatrist."
+			"text": "Ashcroft State Forensic Hospital. Every patient here was sent by a court, and every door you pass through is logged."
 		},
 		{
-			"file": "audio/voice/ch1/ch1_pro_02_badge.ogg",
+			"file": "audio/voice/ch1/ch1_pro2_02_corridor.ogg",
 			"category": "narration",
-			"duration_seconds": 6.418,
+			"duration_seconds": 6.466,
 			"ids": [
-				"ch1_pro_02_badge"
+				"ch1_pro2_02_corridor"
 			],
 			"integration_status": "integrated",
 			"license": "LJ Speech dataset: public domain (upstream MODEL_CARD); Piper vits-piper-en_US-ljspeech-high model source attribution retained; Sherpa-ONNX runtime Apache-2.0. The owner-approved recap narrator voice; no voice cloning.",
 			"location": "prologue",
 			"review_status": "pending_listening_review",
-			"sha256": "fa31cb8223e96943b91ad2a7f87fe7220f3b702d43186d4cbdcd19c21aac2157",
+			"sha256": "db5df6d9d98cc23f6b3c96020369efa483e328639260419513d9a17cc9eae0b3",
 			"source": "Piper 'en_US-ljspeech-high' via Sherpa-ONNX (owner-approved narrator voice) speed 0.92, fx 'narration' (tools/audio/generate_voice.py)",
 			"speaker": "narrator",
-			"text": "Every door here is logged. Your badge says who you are, and the system decides where you may go."
+			"text": "You are the ward's new psychiatrist. It is your first shift, and the ward will not wait for you to settle in."
 		},
 		{
-			"file": "audio/voice/ch1/ch1_pro_03_desk.ogg",
+			"file": "audio/voice/ch1/ch1_pro2_03_file.ogg",
 			"category": "narration",
-			"duration_seconds": 3.827,
+			"duration_seconds": 7.098,
 			"ids": [
-				"ch1_pro_03_desk"
+				"ch1_pro2_03_file"
 			],
 			"integration_status": "integrated",
 			"license": "LJ Speech dataset: public domain (upstream MODEL_CARD); Piper vits-piper-en_US-ljspeech-high model source attribution retained; Sherpa-ONNX runtime Apache-2.0. The owner-approved recap narrator voice; no voice cloning.",
 			"location": "prologue",
 			"review_status": "pending_listening_review",
-			"sha256": "6dae29a998019a3073b3e2d197a3708a13af38d27df879e8e23d941bff3c4d0a",
+			"sha256": "b8de57dd4f10920ac3cd1bf286fa1993418e3daddcb3a80af4e85f9205cc5a94",
 			"source": "Piper 'en_US-ljspeech-high' via Sherpa-ONNX (owner-approved narrator voice) speed 0.92, fx 'narration' (tools/audio/generate_voice.py)",
 			"speaker": "narrator",
-			"text": "A desk, a terminal, and a caseload you have not met yet."
+			"text": "A patient arrived by transfer this week. His file came with him. Whether it tells the whole truth is another question."
 		},
 		{
-			"file": "audio/voice/ch1/ch1_pro_04_corridor.ogg",
+			"file": "audio/voice/ch1/ch1_pro2_04_archive.ogg",
 			"category": "narration",
-			"duration_seconds": 8.571,
+			"duration_seconds": 6.863,
 			"ids": [
-				"ch1_pro_04_corridor"
+				"ch1_pro2_04_archive"
 			],
 			"integration_status": "integrated",
 			"license": "LJ Speech dataset: public domain (upstream MODEL_CARD); Piper vits-piper-en_US-ljspeech-high model source attribution retained; Sherpa-ONNX runtime Apache-2.0. The owner-approved recap narrator voice; no voice cloning.",
 			"location": "prologue",
 			"review_status": "pending_listening_review",
-			"sha256": "584dedcab18f4bd3554e00b2a64907819342a0f654244f6df7d09796736a59b8",
+			"sha256": "8bb55b4ea5978a19f0161c4120f945e1e11efb006e337e3d0ad767d20de272b5",
 			"source": "Piper 'en_US-ljspeech-high' via Sherpa-ONNX (owner-approved narrator voice) speed 0.92, fx 'narration' (tools/audio/generate_voice.py)",
 			"speaker": "narrator",
-			"text": "The patients on this ward were sent by the courts. Your job is to see each of them clearly, and to record only what you observe."
+			"text": "Down in the records archive, the older paperwork does not quite agree with his. Nobody has compared them yet."
 		},
 		{
-			"file": "audio/voice/ch1/ch1_pro_05_start.ogg",
+			"file": "audio/voice/ch1/ch1_pro2_05_door.ogg",
 			"category": "narration",
-			"duration_seconds": 4.18,
+			"duration_seconds": 8.334,
 			"ids": [
-				"ch1_pro_05_start"
+				"ch1_pro2_05_door"
 			],
 			"integration_status": "integrated",
 			"license": "LJ Speech dataset: public domain (upstream MODEL_CARD); Piper vits-piper-en_US-ljspeech-high model source attribution retained; Sherpa-ONNX runtime Apache-2.0. The owner-approved recap narrator voice; no voice cloning.",
 			"location": "prologue",
 			"review_status": "pending_listening_review",
-			"sha256": "08614f04b116fc27113eef906e4ae6bec6938aacaea27a64ace33806bfebeb68",
+			"sha256": "b3e97868a1e618c99c7dbb72949f4f0e0fb43ee7ac4f06641241e20ce96d4341",
 			"source": "Piper 'en_US-ljspeech-high' via Sherpa-ONNX (owner-approved narrator voice) speed 0.92, fx 'narration' (tools/audio/generate_voice.py)",
 			"speaker": "narrator",
-			"text": "The charge nurse is expecting you at the nursing station. Start there."
+			"text": "At the end of the old wing is a door marked W0-B. It is not on any rota, and it is not your concern. Not yet."
+		},
+		{
+			"file": "audio/voice/ch1/ch1_pro2_06_station.ogg",
+			"category": "narration",
+			"duration_seconds": 9.826,
+			"ids": [
+				"ch1_pro2_06_station"
+			],
+			"integration_status": "integrated",
+			"license": "LJ Speech dataset: public domain (upstream MODEL_CARD); Piper vits-piper-en_US-ljspeech-high model source attribution retained; Sherpa-ONNX runtime Apache-2.0. The owner-approved recap narrator voice; no voice cloning.",
+			"location": "prologue",
+			"review_status": "pending_listening_review",
+			"sha256": "a2348b79c777701be473dc157025b134229c9f9780efb0e48868e035b8e36dfe",
+			"source": "Piper 'en_US-ljspeech-high' via Sherpa-ONNX (owner-approved narrator voice) speed 0.92, fx 'narration' (tools/audio/generate_voice.py)",
+			"speaker": "narrator",
+			"text": "Your job is to see each patient clearly, and to write down only what is true. Charge Nurse Naomi Bennett is waiting for you at the station."
 		},
 		{
 			"file": "audio/voice/ch1/ch1_v_0380f52e7c.ogg",
@@ -2027,6 +2043,38 @@
 			"speaker": "player",
 			"text": "Let's leave the examination there for now and go back to a few general questions.",
 			"variant": "female"
+		},
+		{
+			"file": "audio/voice/ch2/ch2_open_01.ogg",
+			"category": "narration",
+			"duration_seconds": 6.868,
+			"ids": [
+				"ch2_open_01"
+			],
+			"integration_status": "integrated",
+			"license": "LJ Speech dataset: public domain (upstream MODEL_CARD); Piper vits-piper-en_US-ljspeech-high model source attribution retained; Sherpa-ONNX runtime Apache-2.0. The owner-approved recap narrator voice; no voice cloning.",
+			"location": "chapter_opening",
+			"review_status": "pending_listening_review",
+			"sha256": "14d6030aed4df032a0c1c7f1cd0a137bdbdd28085e0f25dcb54e6378d103b178",
+			"source": "Piper 'en_US-ljspeech-high' via Sherpa-ONNX (owner-approved narrator voice) speed 0.92, fx 'narration' (tools/audio/generate_voice.py)",
+			"speaker": "narrator",
+			"text": "Your first shift ended with a transfer request nobody would own, logged under a credential that should no longer work."
+		},
+		{
+			"file": "audio/voice/ch2/ch2_open_02.ogg",
+			"category": "narration",
+			"duration_seconds": 8.326,
+			"ids": [
+				"ch2_open_02"
+			],
+			"integration_status": "integrated",
+			"license": "LJ Speech dataset: public domain (upstream MODEL_CARD); Piper vits-piper-en_US-ljspeech-high model source attribution retained; Sherpa-ONNX runtime Apache-2.0. The owner-approved recap narrator voice; no voice cloning.",
+			"location": "chapter_opening",
+			"review_status": "pending_listening_review",
+			"sha256": "54e9c5d96869b1bbd641ca09eeb732d89f8b08afd59e8d765ecdc314259189ba",
+			"source": "Piper 'en_US-ljspeech-high' via Sherpa-ONNX (owner-approved narrator voice) speed 0.92, fx 'narration' (tools/audio/generate_voice.py)",
+			"speaker": "narrator",
+			"text": "Today the patients still need you. But somewhere in the hospital's records, a stretch of night has gone missing, and someone has to ask why."
 		},
 		{
 			"file": "audio/voice/ch2/ch2_v_0112ade4ec.ogg",
@@ -6385,6 +6433,38 @@
 			"variant": "female"
 		},
 		{
+			"file": "audio/voice/ch3/ch3_open_01.ogg",
+			"category": "narration",
+			"duration_seconds": 8.742,
+			"ids": [
+				"ch3_open_01"
+			],
+			"integration_status": "integrated",
+			"license": "LJ Speech dataset: public domain (upstream MODEL_CARD); Piper vits-piper-en_US-ljspeech-high model source attribution retained; Sherpa-ONNX runtime Apache-2.0. The owner-approved recap narrator voice; no voice cloning.",
+			"location": "chapter_opening",
+			"review_status": "pending_listening_review",
+			"sha256": "18e5dd28bcfe167b22ebc30965c5b8b651d42003236abb91cbf42ca042840d7b",
+			"source": "Piper 'en_US-ljspeech-high' via Sherpa-ONNX (owner-approved narrator voice) speed 0.92, fx 'narration' (tools/audio/generate_voice.py)",
+			"speaker": "narrator",
+			"text": "The questions from the missing hours keep pointing down, toward a wing that was sealed long before your time. The old plans call it Ward Zero."
+		},
+		{
+			"file": "audio/voice/ch3/ch3_open_02.ogg",
+			"category": "narration",
+			"duration_seconds": 8.222,
+			"ids": [
+				"ch3_open_02"
+			],
+			"integration_status": "integrated",
+			"license": "LJ Speech dataset: public domain (upstream MODEL_CARD); Piper vits-piper-en_US-ljspeech-high model source attribution retained; Sherpa-ONNX runtime Apache-2.0. The owner-approved recap narrator voice; no voice cloning.",
+			"location": "chapter_opening",
+			"review_status": "pending_listening_review",
+			"sha256": "ce8ae033f6ff41c2b7fe3efa212c2a5f4b729748c407052cd169509c129babac",
+			"source": "Piper 'en_US-ljspeech-high' via Sherpa-ONNX (owner-approved narrator voice) speed 0.92, fx 'narration' (tools/audio/generate_voice.py)",
+			"speaker": "narrator",
+			"text": "Security Director Marcus Hale has approved one inspection, with escorts, a mapped route and a way back. You are going with them."
+		},
+		{
 			"file": "audio/voice/ch3/ch3_v_01ed2d480f.ogg",
 			"category": "dialogue",
 			"duration_seconds": 3.369,
@@ -8597,6 +8677,38 @@
 			"variant": "female"
 		},
 		{
+			"file": "audio/voice/ch4/ch4_open_01.ogg",
+			"category": "narration",
+			"duration_seconds": 7.42,
+			"ids": [
+				"ch4_open_01"
+			],
+			"integration_status": "integrated",
+			"license": "LJ Speech dataset: public domain (upstream MODEL_CARD); Piper vits-piper-en_US-ljspeech-high model source attribution retained; Sherpa-ONNX runtime Apache-2.0. The owner-approved recap narrator voice; no voice cloning.",
+			"location": "chapter_opening",
+			"review_status": "pending_listening_review",
+			"sha256": "a0b8d52f89ee546fa11693ef4da878b59a4af6e6cf58ca7c9b2ff4af52ca0560",
+			"source": "Piper 'en_US-ljspeech-high' via Sherpa-ONNX (owner-approved narrator voice) speed 0.92, fx 'narration' (tools/audio/generate_voice.py)",
+			"speaker": "narrator",
+			"text": "Below the hospital, the team found rooms that did not match their own plans, and a way back that looked a little too familiar."
+		},
+		{
+			"file": "audio/voice/ch4/ch4_open_02.ogg",
+			"category": "narration",
+			"duration_seconds": 6.92,
+			"ids": [
+				"ch4_open_02"
+			],
+			"integration_status": "integrated",
+			"license": "LJ Speech dataset: public domain (upstream MODEL_CARD); Piper vits-piper-en_US-ljspeech-high model source attribution retained; Sherpa-ONNX runtime Apache-2.0. The owner-approved recap narrator voice; no voice cloning.",
+			"location": "chapter_opening",
+			"review_status": "pending_listening_review",
+			"sha256": "10b02f5380e1d888e7580b16c18cebe31c40d8dd5ef69b1d025e5b4270f87f40",
+			"source": "Piper 'en_US-ljspeech-high' via Sherpa-ONNX (owner-approved narrator voice) speed 0.92, fx 'narration' (tools/audio/generate_voice.py)",
+			"speaker": "narrator",
+			"text": "Now Ashcroft wants it written down. What goes into the official record will decide what anyone is allowed to believe."
+		},
+		{
 			"file": "audio/voice/ch4/ch4_v_005d948389.ogg",
 			"category": "narration",
 			"duration_seconds": 5.518,
@@ -10505,6 +10617,38 @@
 			"speaker": "player",
 			"text": "I'd also like to talk about how the insomnia has been affecting you.",
 			"variant": "female"
+		},
+		{
+			"file": "audio/voice/ch5/ch5_open_01.ogg",
+			"category": "narration",
+			"duration_seconds": 6.566,
+			"ids": [
+				"ch5_open_01"
+			],
+			"integration_status": "integrated",
+			"license": "LJ Speech dataset: public domain (upstream MODEL_CARD); Piper vits-piper-en_US-ljspeech-high model source attribution retained; Sherpa-ONNX runtime Apache-2.0. The owner-approved recap narrator voice; no voice cloning.",
+			"location": "chapter_opening",
+			"review_status": "pending_listening_review",
+			"sha256": "68e14937046a41754e7043f947bdbc279f7c2266cdb7c1798dd38dad025e93bb",
+			"source": "Piper 'en_US-ljspeech-high' via Sherpa-ONNX (owner-approved narrator voice) speed 0.92, fx 'narration' (tools/audio/generate_voice.py)",
+			"speaker": "narrator",
+			"text": "The official record kept every contradiction, including a corridor that would not end where the plans said it should."
+		},
+		{
+			"file": "audio/voice/ch5/ch5_open_02.ogg",
+			"category": "narration",
+			"duration_seconds": 7.006,
+			"ids": [
+				"ch5_open_02"
+			],
+			"integration_status": "integrated",
+			"license": "LJ Speech dataset: public domain (upstream MODEL_CARD); Piper vits-piper-en_US-ljspeech-high model source attribution retained; Sherpa-ONNX runtime Apache-2.0. The owner-approved recap narrator voice; no voice cloning.",
+			"location": "chapter_opening",
+			"review_status": "pending_listening_review",
+			"sha256": "33594e88cb7223f17a3279a7aba533858827a83bca2e3a96635d0273d98294e4",
+			"source": "Piper 'en_US-ljspeech-high' via Sherpa-ONNX (owner-approved narrator voice) speed 0.92, fx 'narration' (tools/audio/generate_voice.py)",
+			"speaker": "narrator",
+			"text": "One more inspection has been authorized. After it, you will have to decide what Ashcroft does with what it knows."
 		},
 		{
 			"file": "audio/voice/ch5/ch5_v_02ed017586.ogg",

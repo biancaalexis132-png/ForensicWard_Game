@@ -2,8 +2,8 @@
 	"schema_version": "0.1",
 	"chapter": "ch1",
 	"provisional": false,
-	"_note": "Narration for the prologue cs_ch01_prologue (plays once on New Game). Arrival only: it does not repeat the Chapter 1 recap, name any patient, or mention Ward Zero or anything unexplained. Owner approved 2026-10-21. Line IDs are stable: never reuse an ID for different wording.",
-	"clinical_review_status": "APPROVED",
+	"_note": "Narration for the New Game prologue cs_ch01_prologue, over the owner's painted Chapter 1 illustrations. Sets up who the player is, where they are and what is at stake, without revealing what Chapter 1 uncovers: no diagnosis, no Ward Zero, nothing unexplained shown as fact. Rewritten 2026-12-25 at the owner's request (the game opened with no story); the owner approved the wording on 2026-12-25 (\"yes approve\", project thread \"Open the game with story cutscenes\"). The 2026-10-21 lines ch1_pro_01..05 are retired, and their IDs are never reused. Line IDs are stable: never reuse an ID for different wording.",
+	"clinical_review_status": "NOT_CLINICAL",
 	"speakers": {
 		"narrator": ""
 	},
@@ -13,11 +13,36 @@
 			"beat": "New Game prologue: arriving at Ashcroft for the first shift",
 			"location": "prologue",
 			"lines": [
-				{"id": "ch1_pro_01_arrival", "speaker": "narrator", "text": "Ashcroft State Forensic Hospital. Today is your first shift as the ward's new psychiatrist."},
-				{"id": "ch1_pro_02_badge", "speaker": "narrator", "text": "Every door here is logged. Your badge says who you are, and the system decides where you may go."},
-				{"id": "ch1_pro_03_desk", "speaker": "narrator", "text": "A desk, a terminal, and a caseload you have not met yet."},
-				{"id": "ch1_pro_04_corridor", "speaker": "narrator", "text": "The patients on this ward were sent by the courts. Your job is to see each of them clearly, and to record only what you observe."},
-				{"id": "ch1_pro_05_start", "speaker": "narrator", "text": "The charge nurse is expecting you at the nursing station. Start there."}
+				{
+					"id": "ch1_pro2_01_checkpoint",
+					"speaker": "narrator",
+					"text": "Ashcroft State Forensic Hospital. Every patient here was sent by a court, and every door you pass through is logged."
+				},
+				{
+					"id": "ch1_pro2_02_corridor",
+					"speaker": "narrator",
+					"text": "You are the ward's new psychiatrist. It is your first shift, and the ward will not wait for you to settle in."
+				},
+				{
+					"id": "ch1_pro2_03_file",
+					"speaker": "narrator",
+					"text": "A patient arrived by transfer this week. His file came with him. Whether it tells the whole truth is another question."
+				},
+				{
+					"id": "ch1_pro2_04_archive",
+					"speaker": "narrator",
+					"text": "Down in the records archive, the older paperwork does not quite agree with his. Nobody has compared them yet."
+				},
+				{
+					"id": "ch1_pro2_05_door",
+					"speaker": "narrator",
+					"text": "At the end of the old wing is a door marked W0-B. It is not on any rota, and it is not your concern. Not yet."
+				},
+				{
+					"id": "ch1_pro2_06_station",
+					"speaker": "narrator",
+					"text": "Your job is to see each patient clearly, and to write down only what is true. Charge Nurse Naomi Bennett is waiting for you at the station."
+				}
 			]
 		}
 	]

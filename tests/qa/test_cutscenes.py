@@ -33,7 +33,7 @@ def load(path):
 OWNER_APPROVED_CAMPAIGN = {
     **{f"cs_ch0{n}_title": "chapter_start" for n in (2, 3, 4, 5)},
     **{f"cs_ch0{n}_static_gn": "chapter_complete" for n in (1, 2, 3, 4, 5)},
-    "cs_ch01_prologue": "new_game",  # Owner approved 2026-10-21.
+    "cs_ch01_prologue": "new_game",  # Owner approved 2026-10-21; repainted at the owner's request 2026-12-25.
 }
 
 
@@ -112,8 +112,10 @@ class CutsceneContractTests(unittest.TestCase):
                             self.assertTrue((ROOT / source).is_file(), source)
 
     def test_static_graphic_novel_covers_every_chapter(self):
-        # Owner-approved static art (2026-10-19): one chapter recap per chapter,
-        # every package panel in order, single unmodified layer, no dialogue.
+        # Owner-approved static art (2026-10-19), placed on 2026-12-25 so nothing plays
+        # twice: each chapter's painted title panel opens Chapters 2-5 (cs_ch0N_title),
+        # the New Game prologue covers Chapter 1's arrival, and the recap shows the rest
+        # of the package's panels in order. Single unmodified layer, no dialogue in recaps.
         for number, chapter in enumerate(self.chapters, start=1):
             path = CUTSCENES / f"cs_ch{number:02d}_static_gn.json"
             if not path.is_file():
@@ -124,10 +126,26 @@ class CutsceneContractTests(unittest.TestCase):
                 self.assertEqual(data["chapter_id"], chapter)
                 self.assertEqual(manifest["review_status"], "OWNER_APPROVED_ART_REVIEW_ONLY_PLACEMENT")
                 expected = [f"res://{a['path']}" for a in manifest["assets"]]
-                self.assertEqual([p["layers"][0]["texture"] for p in data["panels"]], expected)
+                start = 3 if number == 1 else 1
+                self.assertEqual([p["layers"][0]["texture"] for p in data["panels"]], expected[start:])
                 for panel in data["panels"]:
                     self.assertEqual(len(panel["layers"]), 1, "no overlay painted on owner art")
                     self.assertIsNone(panel["line_id"])
+                if number > 1:
+                    opening = load(CUTSCENES / f"cs_ch{number:02d}_title.json")
+                    self.assertEqual({p["layers"][0]["texture"] for p in opening["panels"]}, {expected[0]})
+
+    def test_prologue_uses_painted_chapter1_art(self):
+        data = load(CUTSCENES / "cs_ch01_prologue.json")
+        manifest = load(ROOT / "assets/cutscenes/static_gn_v1/ch01_alt/manifest.json")
+        allowed = {f"res://{a['path']}" for a in manifest["assets"]}
+        recap = {p["layers"][0]["texture"] for p in load(CUTSCENES / "cs_ch01_static_gn.json")["panels"]}
+        for panel in data["panels"]:
+            with self.subTest(panel=panel["id"]):
+                self.assertEqual(len(panel["layers"]), 1)
+                self.assertIn(panel["layers"][0]["texture"], allowed)
+                self.assertNotIn(panel["layers"][0]["texture"], recap)
+                self.assertIn(panel["line_id"], self.lines, "every panel is narrated and subtitled")
 
     def test_pilot_shape(self):
         data = load(CUTSCENES / "cs_ch01_first_shift_pilot.json")

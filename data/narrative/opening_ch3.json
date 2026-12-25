@@ -1,0 +1,29 @@
+{
+	"schema_version": "0.1",
+	"chapter": "ch3",
+	"provisional": false,
+	"_note": "Narration for the opening of Chapter 3 (Beneath the Hospital), cs_ch03_title, over the owner's painted chapter title panel. Recalls what the player has already seen and sets the chapter's stakes, revealing nothing the chapter has not played yet. Written 2026-12-25 at the owner's request for a stronger story; the owner approved the wording on 2026-12-25 (\"yes approve\", project thread \"Open the game with story cutscenes\"). Line IDs are stable: never reuse an ID for different wording.",
+	"clinical_review_status": "NOT_CLINICAL",
+	"speakers": {
+		"narrator": ""
+	},
+	"scenes": [
+		{
+			"id": "ch3_opening",
+			"beat": "Chapter 3 opening: the story so far and what is at stake",
+			"location": "chapter_opening",
+			"lines": [
+				{
+					"id": "ch3_open_01",
+					"speaker": "narrator",
+					"text": "The questions from the missing hours keep pointing down, toward a wing that was sealed long before your time. The old plans call it Ward Zero."
+				},
+				{
+					"id": "ch3_open_02",
+					"speaker": "narrator",
+					"text": "Security Director Marcus Hale has approved one inspection, with escorts, a mapped route and a way back. You are going with them."
+				}
+			]
+		}
+	]
+}

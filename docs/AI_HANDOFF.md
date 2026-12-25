@@ -20,6 +20,7 @@ One row per branch that someone is working on. Claim the folders or files you wi
 
 | Workstream | Branch | Agent / session | Latest verified commit | Claimed files | State |
 |---|---|---|---|---|---|
+| Story cutscenes: painted, narrated New Game opening and chapter openings | `claude/story-cutscenes` (draft PR to `main`) | Claude Code (cloud) | `f3ba909` | `data/cutscenes/cs_ch01_prologue.json`, `cs_ch0[2-5]_title.json`, `cs_ch0[1-5]_static_gn.json`, `data/narrative/{prologue_ch1,opening_ch2..5}.json`, `assets/cutscenes/static_gn_v1/ch01_alt/`, new clips in `audio/voice/ch1..5/`, `audio/voice/voice_lines.json`, `audio/manifest.json`, `tools/cutscenes/import_static_graphic_novel.py`, `test_cutscene.gd`, `test_narration.gd`, `test_presentation.gd`, `tests/qa/test_cutscenes.py` | Approved by Bi 2026-12-25; ready for Bi to merge (#158) |
 | Live Naomi handover | `codex/live-naomi-handover` (#154) | Codex | `fb1919e` | `scripts/ui/InfoPanel.gd`, `scripts/tests/test_playtest_voice.gd` | CI passed, Mac visual and audio review pending |
 | Staff remember earlier choices | `claude/staff-remember-choices` (draft PR to `main`) | Claude Code (cloud) | see Log | `data/acknowledgements.json`, `scripts/narrative/Acknowledgements.gd`, `test_acknowledgements.gd`; 5 lines in `Character.gd` | Lines approved by Bi 2026-11-05 |
 | Elias meds and labs (approved by Bi 2026-11-05) | `claude/meds-labs-approved` (draft PR to `main`; #134 merged) | Claude Code (cloud) | see PR | `data/clinical_workups/*`, `scripts/clinical/ClinicalWorkup.gd`, `ClinicalOrders.result_for`, `scripts/tests/test_clinical_workup.gd` | Draft; locked in every build until approved. The "Flesh out the Elias encounter" session owns the encounter UI and `data/elias_encounter.json` |
@@ -689,6 +690,22 @@ Copy this block to the top of the log and fill every field. Write "none" rather 
 ```
 
 ## Log
+
+### 2026-12-25 03:20 UTC — Claude Code — #158 approved
+
+- Bi: "yes approve" (project thread "Open the game with story cutscenes", 03:17 UTC), answering whether the 14 narration lines and the fixed female protagonist in the art are fine. Notes updated; PR #158 marked ready for review. Bi merges. Next round in this thread: painted, subtitled story beats inside Chapter 1.
+
+### 2026-12-25 later — Claude Code — #158 CI fix
+
+- Hosted CI on `147c069` logged one `ERROR: Parameter "t" is null` (dummy `texture_2d_initialize`) while patient models loaded after New Game; tests were 484/0. `805f77e` makes `TitleScreen` keep the threaded preloads it stops waiting for (timeout or restart) and collect them on close. Hosted `validate` passed on `805f77e`; PR #158 is mergeable. Waiting on Bi's review of the wording.
+
+### 2026-12-25 — Claude Code — painted, narrated New Game opening and chapter openings
+
+- Bi: "the game starting now has like no story ... start with the cut scenes ... we made them with images and we can just add subtitles". Branch `claude/story-cutscenes` from `main` `555a6fc`; latest verified commit `f3ba909`.
+- New Game prologue: six of Bi's painted alternate Chapter 1 illustrations (`assets/cutscenes/static_gn_v1/ch01_alt/`, byte-identical) with six new narrated, subtitled lines `ch1_pro2_01..06`, replacing five greybox renders. Chapters 2–5 open on their painted title panel with two narrated lines each (`data/narrative/opening_chN.json`). Recaps trimmed (Ch1 from panel 04, Ch2–5 from panel 02) so nothing plays twice. Narration is `NOT_CLINICAL`; wording awaits Bi. Details and rollback: `docs/CUTSCENES.md`, `docs/handoffs/2026-12-25_claude_story_cutscenes.md`.
+- Tests (Godot 4.7 stable Linux, headless): `python3 tests/qa/run.py` ran Python tests OK, pharmacology 0 failures, QA 19/0/0, GLB 211/0, then gameplay 481/3; the 3 were `test_narration` tests indexing the old recap panels, fixed and rerun (`FW_TEST_FILTER=test_narration` 11/0, `test_cutscene` 21/0, `test_presentation` 7/0, `test_title_screen` 4/0). Remaining stages run by hand: boot OK, audio 1778/0 (after a reimport for one re-voiced clip), CH1_SEQUENCE_DONE. No single end-to-end exit 0 is claimed. Mac not run.
+- Local-only: Piper model in `tools/audio/models/` and `sherpa-onnx==1.13.8` (not in `requirements.txt`).
+- Next: (1) Bi reviews the wording and preview (`/mnt/project-files/story_cutscenes/`); (2) edit lines in `data/narrative/*` and re-voice with `tools/audio/generate_voice.py <ids>` then `build_manifest.py`; (3) Mac look and listen.
 
 ### 2026-12-20 — Codex — Chapter 1 live handover (#154)
 
