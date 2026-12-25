@@ -187,6 +187,17 @@
 					"flag": "ch3_route_marker_repeated"
 				}
 			]
+		},
+		{
+			"id": "beat_ch3_phone_time",
+			"when": {
+				"flag": "ch3_debrief_done"
+			},
+			"actions": [
+				{
+					"notify": "Your phone finds signal again and buzzes with the backlog. The time on it doesn't match the ward. There's a wall clock in Interview Room A."
+				}
+			]
 		}
 	],
 	"staff_lines": [
@@ -203,6 +214,13 @@
 				"flag": "ch3_back_to_care"
 			},
 			"text": "Your notifications are in the EHR. The survey can wait for a safe handoff."
+		},
+		{
+			"staff_id": "staff_hale",
+			"when": {
+				"flag": "ch3_time_logged"
+			},
+			"text": "Got your time note. It's filed with the inspection, not with any theory."
 		},
 		{
 			"staff_id": "staff_hale",
@@ -890,6 +908,50 @@
 				"flag": "chapter_complete"
 			},
 			"completed_body": "Photograph logged for authorized review with its unknowns."
+		},
+		{
+			"id": "interaction_ch3_phone_time",
+			"interactable_id": "IR_Clock",
+			"title": "Interview room clock",
+			"body": "Your phone is eleven minutes behind the wall clock. It matched the ward this morning, when you signed Hale's briefing sheet.\n\nEleven minutes, gone somewhere between the hatch and the way back.",
+			"when": {
+				"flag": "ch3_debrief_done"
+			},
+			"options": [
+				{
+					"id": "log",
+					"label": "Write both times down for Hale, with no explanation",
+					"flag": "ch3_time_logged",
+					"response": "You note the two readings side by side, when you last checked, and where you had been. No theory, just the numbers. It goes in Hale's tray under your name."
+				},
+				{
+					"id": "check",
+					"label": "Check it against the EHR log first",
+					"flag": "ch3_time_checked",
+					"response": "The EHR session log agrees with the wall clock. So does the nursing station. Only your phone is out, by eleven minutes you can't account for. You keep a note of it for yourself."
+				},
+				{
+					"id": "reset",
+					"label": "Reset the phone and get back to work",
+					"flag": "ch3_time_reset",
+					"response": "Basement signal, probably. You set it right, and the eleven minutes are gone as if they had never been missing."
+				}
+			],
+			"unavailable_body": "The wall clock ticks above the interview room door.",
+			"expires_when": {
+				"any": [
+					{
+						"flag": "ch3_time_logged"
+					},
+					{
+						"flag": "ch3_time_checked"
+					},
+					{
+						"flag": "ch3_time_reset"
+					}
+				]
+			},
+			"completed_body": "The wall clock ticks on. You already know what your phone said."
 		}
 	],
 	"sign_out": {

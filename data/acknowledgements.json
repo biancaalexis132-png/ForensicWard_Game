@@ -157,6 +157,20 @@
 			"approved": true
 		},
 		{
+			"id": "ack_ch3_time_logged",
+			"review_ref": "T3",
+			"chapter": "ch4",
+			"staff_id": "staff_hale",
+			"when": {
+				"chapter_flag": {
+					"chapter": "ch3",
+					"flag": "ch3_time_logged"
+				}
+			},
+			"text": "Facilities' logger clocks came back behind after the corridor inspection. Your phone note is filed beside them, under your name. Nobody's explaining it yet.",
+			"approved": true
+		},
+		{
 			"id": "ack_ch4_disagreement_dissent",
 			"review_ref": "C1",
 			"chapter": "ch5",
