@@ -27,6 +27,11 @@
 					"text": "Your notifications are in the EHR. The survey can wait for a safe handoff."
 				},
 				{
+					"id": "ch3_v_40cef5f158",
+					"speaker": "staff_hale",
+					"text": "Got your time note. It's filed with the inspection, not with any theory."
+				},
+				{
 					"id": "ch3_v_d1dc17de40",
 					"speaker": "staff_hale",
 					"text": "Further access is suspended until Facilities signs off. That includes you, Doctor."
@@ -645,6 +650,41 @@
 					"id": "ch3_v_4396096a84",
 					"speaker": "player",
 					"text": "We knew the drawings might be wrong. That didn't explain why I kept wanting to look again."
+				},
+				{
+					"id": "ch3_v_5ad64b1e03",
+					"speaker": "narrator",
+					"text": "Your phone is eleven minutes behind the wall clock. It matched the ward this morning, when you signed Hale's briefing sheet."
+				},
+				{
+					"id": "ch3_v_39efd8ea62",
+					"speaker": "narrator",
+					"text": "Eleven minutes, gone somewhere between the hatch and the way back."
+				},
+				{
+					"id": "ch3_v_5cc55157af",
+					"speaker": "narrator",
+					"text": "The wall clock ticks above the interview room door."
+				},
+				{
+					"id": "ch3_v_6972d22d25",
+					"speaker": "narrator",
+					"text": "The wall clock ticks on. You already know what your phone said."
+				},
+				{
+					"id": "ch3_v_49dc681b53",
+					"speaker": "narrator",
+					"text": "You note the two readings side by side, when you last checked, and where you had been. No theory, just the numbers. It goes in Hale's tray under your name."
+				},
+				{
+					"id": "ch3_v_4ad642167e",
+					"speaker": "narrator",
+					"text": "The EHR session log agrees with the wall clock. So does the nursing station. Only your phone is out, by eleven minutes you can't account for. You keep a note of it for yourself."
+				},
+				{
+					"id": "ch3_v_9e2c672267",
+					"speaker": "narrator",
+					"text": "Basement signal, probably. You set it right, and the eleven minutes are gone as if they had never been missing."
 				},
 				{
 					"id": "ch3_v_19e4776c81",

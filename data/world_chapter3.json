@@ -56,6 +56,11 @@
 			"title": "Clock out (end of shift)"
 		},
 		{
+			"node": "IR_Clock",
+			"type": "story_terminal",
+			"title": "Interview room clock"
+		},
+		{
 			"node": "SW_FuseBoard",
 			"type": "story_terminal",
 			"title": "Stairwell fuse board (inspection log)",

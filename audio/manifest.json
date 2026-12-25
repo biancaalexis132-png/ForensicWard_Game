@@ -6817,6 +6817,22 @@
 			"text": "Facilities have your latch request on their board. They grumbled, which means they read it."
 		},
 		{
+			"file": "audio/voice/ch3/ch3_v_39efd8ea62.ogg",
+			"category": "narration",
+			"duration_seconds": 3.793,
+			"ids": [
+				"ch3_v_39efd8ea62"
+			],
+			"integration_status": "integrated",
+			"license": "LJ Speech dataset: public domain (upstream MODEL_CARD); Piper vits-piper-en_US-ljspeech-high model source attribution retained; Sherpa-ONNX runtime Apache-2.0. The owner-approved recap narrator voice; no voice cloning.",
+			"location": "CH3 in-game panels and interviews",
+			"review_status": "pending_listening_review",
+			"sha256": "0ca26aae32abe0bf68cfd743022b5a6d2125cef0c6b00004914b0e685b6da853",
+			"source": "Piper 'en_US-ljspeech-high' via Sherpa-ONNX (owner-approved narrator voice) speed 0.92, fx 'narration' (tools/audio/generate_voice.py)",
+			"speaker": "narrator",
+			"text": "Eleven minutes, gone somewhere between the hatch and the way back."
+		},
+		{
 			"file": "audio/voice/ch3/ch3_v_3feaccd3eb.ogg",
 			"category": "narration",
 			"duration_seconds": 4.987,
@@ -6833,6 +6849,22 @@
 			"text": "Dispatch: Receiving. Stand by while Facilities checks the access plan."
 		},
 		{
+			"file": "audio/voice/ch3/ch3_v_40cef5f158.ogg",
+			"category": "dialogue",
+			"duration_seconds": 4.465,
+			"ids": [
+				"ch3_v_40cef5f158"
+			],
+			"integration_status": "integrated",
+			"license": "Generated offline with Kokoro-82M v1.0 (Apache-2.0) via kokoro-onnx (MIT); phonemized at generation time by espeak-ng (GPL-3.0, bundled by espeakng-loader), which is not distributed with the game. Stock synthetic voice, not cloned from a real person.",
+			"location": "CH3 in-game panels and interviews",
+			"review_status": "pending_listening_review",
+			"sha256": "467b8e9ffdcb17a0ddc161dd41727832ce3179386c6e3679b71dc66dcdec2e9c",
+			"source": "Kokoro TTS voice 'am_onyx' speed 0.94, fx 'dialogue' (tools/audio/generate_voice.py)",
+			"speaker": "staff_hale",
+			"text": "Got your time note. It's filed with the inspection, not with any theory."
+		},
+		{
 			"file": "audio/voice/ch3/ch3_v_4396096a84.ogg",
 			"category": "dialogue",
 			"duration_seconds": 4.448,
@@ -6847,6 +6879,38 @@
 			"source": "Kokoro TTS voice 'am_liam' speed 1.0, fx 'dialogue' (tools/audio/generate_voice.py)",
 			"speaker": "player",
 			"text": "We knew the drawings might be wrong. That didn't explain why I kept wanting to look again."
+		},
+		{
+			"file": "audio/voice/ch3/ch3_v_49dc681b53.ogg",
+			"category": "narration",
+			"duration_seconds": 9.835,
+			"ids": [
+				"ch3_v_49dc681b53"
+			],
+			"integration_status": "integrated",
+			"license": "LJ Speech dataset: public domain (upstream MODEL_CARD); Piper vits-piper-en_US-ljspeech-high model source attribution retained; Sherpa-ONNX runtime Apache-2.0. The owner-approved recap narrator voice; no voice cloning.",
+			"location": "CH3 in-game panels and interviews",
+			"review_status": "pending_listening_review",
+			"sha256": "7b478a41d72a612810807325b713f2f7065265aa3a7c4e884b26521587eb2dab",
+			"source": "Piper 'en_US-ljspeech-high' via Sherpa-ONNX (owner-approved narrator voice) speed 0.92, fx 'narration' (tools/audio/generate_voice.py)",
+			"speaker": "narrator",
+			"text": "You note the two readings side by side, when you last checked, and where you had been. No theory, just the numbers. It goes in Hale's tray under your name."
+		},
+		{
+			"file": "audio/voice/ch3/ch3_v_4ad642167e.ogg",
+			"category": "narration",
+			"duration_seconds": 11.602,
+			"ids": [
+				"ch3_v_4ad642167e"
+			],
+			"integration_status": "integrated",
+			"license": "LJ Speech dataset: public domain (upstream MODEL_CARD); Piper vits-piper-en_US-ljspeech-high model source attribution retained; Sherpa-ONNX runtime Apache-2.0. The owner-approved recap narrator voice; no voice cloning.",
+			"location": "CH3 in-game panels and interviews",
+			"review_status": "pending_listening_review",
+			"sha256": "f25e51ede650b541fdc35a8bad1e552f31cb179eee753e93cb4120e36bcee540",
+			"source": "Piper 'en_US-ljspeech-high' via Sherpa-ONNX (owner-approved narrator voice) speed 0.92, fx 'narration' (tools/audio/generate_voice.py)",
+			"speaker": "narrator",
+			"text": "The EHR session log agrees with the wall clock. So does the nursing station. Only your phone is out, by eleven minutes you can't account for. You keep a note of it for yourself."
 		},
 		{
 			"file": "audio/voice/ch3/ch3_v_4b4f235feb.ogg",
@@ -7025,6 +7089,22 @@
 			"text": "Route check: ambiguity recorded as it occurred; one continuous return route confirmed with control."
 		},
 		{
+			"file": "audio/voice/ch3/ch3_v_5ad64b1e03.ogg",
+			"category": "narration",
+			"duration_seconds": 7.179,
+			"ids": [
+				"ch3_v_5ad64b1e03"
+			],
+			"integration_status": "integrated",
+			"license": "LJ Speech dataset: public domain (upstream MODEL_CARD); Piper vits-piper-en_US-ljspeech-high model source attribution retained; Sherpa-ONNX runtime Apache-2.0. The owner-approved recap narrator voice; no voice cloning.",
+			"location": "CH3 in-game panels and interviews",
+			"review_status": "pending_listening_review",
+			"sha256": "647c165a423a48b75a597f0ffc4d00828e62c1f33cf2ca8729c54de923c9f5dc",
+			"source": "Piper 'en_US-ljspeech-high' via Sherpa-ONNX (owner-approved narrator voice) speed 0.92, fx 'narration' (tools/audio/generate_voice.py)",
+			"speaker": "narrator",
+			"text": "Your phone is eleven minutes behind the wall clock. It matched the ward this morning, when you signed Hale's briefing sheet."
+		},
+		{
 			"file": "audio/voice/ch3/ch3_v_5c96b49ab9.ogg",
 			"category": "dialogue",
 			"duration_seconds": 4.274,
@@ -7057,6 +7137,22 @@
 			"text": "I'll add it to the survey request with measured reference points. Until then it's a drawing discrepancy."
 		},
 		{
+			"file": "audio/voice/ch3/ch3_v_5cc55157af.ogg",
+			"category": "narration",
+			"duration_seconds": 2.984,
+			"ids": [
+				"ch3_v_5cc55157af"
+			],
+			"integration_status": "integrated",
+			"license": "LJ Speech dataset: public domain (upstream MODEL_CARD); Piper vits-piper-en_US-ljspeech-high model source attribution retained; Sherpa-ONNX runtime Apache-2.0. The owner-approved recap narrator voice; no voice cloning.",
+			"location": "CH3 in-game panels and interviews",
+			"review_status": "pending_listening_review",
+			"sha256": "55e83caa6da2058e6a114aa1f999bfd43d6caccd1f8ec3dc67d547e6db957299",
+			"source": "Piper 'en_US-ljspeech-high' via Sherpa-ONNX (owner-approved narrator voice) speed 0.92, fx 'narration' (tools/audio/generate_voice.py)",
+			"speaker": "narrator",
+			"text": "The wall clock ticks above the interview room door."
+		},
+		{
 			"file": "audio/voice/ch3/ch3_v_63fc907f5f.ogg",
 			"category": "narration",
 			"duration_seconds": 5.538,
@@ -7071,6 +7167,22 @@
 			"source": "Piper 'en_US-ljspeech-high' via Sherpa-ONNX (owner-approved narrator voice) speed 0.92, fx 'narration' (tools/audio/generate_voice.py)",
 			"speaker": "narrator",
 			"text": "Clinical work resumes. The inspection stays with Security and Facilities."
+		},
+		{
+			"file": "audio/voice/ch3/ch3_v_6972d22d25.ogg",
+			"category": "narration",
+			"duration_seconds": 3.823,
+			"ids": [
+				"ch3_v_6972d22d25"
+			],
+			"integration_status": "integrated",
+			"license": "LJ Speech dataset: public domain (upstream MODEL_CARD); Piper vits-piper-en_US-ljspeech-high model source attribution retained; Sherpa-ONNX runtime Apache-2.0. The owner-approved recap narrator voice; no voice cloning.",
+			"location": "CH3 in-game panels and interviews",
+			"review_status": "pending_listening_review",
+			"sha256": "175a2424b0975949f436f3c7cdda329abad0f4f01edc0123178fb5585ab5b14d",
+			"source": "Piper 'en_US-ljspeech-high' via Sherpa-ONNX (owner-approved narrator voice) speed 0.92, fx 'narration' (tools/audio/generate_voice.py)",
+			"speaker": "narrator",
+			"text": "The wall clock ticks on. You already know what your phone said."
 		},
 		{
 			"file": "audio/voice/ch3/ch3_v_6997c439df.ogg",
@@ -7567,6 +7679,22 @@
 			"source": "Kokoro TTS voice 'am_onyx' speed 0.94, fx 'dialogue' (tools/audio/generate_voice.py)",
 			"speaker": "staff_hale",
 			"text": "Stay with the team, keep to the marked route, and we all come back the way we went in."
+		},
+		{
+			"file": "audio/voice/ch3/ch3_v_9e2c672267.ogg",
+			"category": "narration",
+			"duration_seconds": 6.328,
+			"ids": [
+				"ch3_v_9e2c672267"
+			],
+			"integration_status": "integrated",
+			"license": "LJ Speech dataset: public domain (upstream MODEL_CARD); Piper vits-piper-en_US-ljspeech-high model source attribution retained; Sherpa-ONNX runtime Apache-2.0. The owner-approved recap narrator voice; no voice cloning.",
+			"location": "CH3 in-game panels and interviews",
+			"review_status": "pending_listening_review",
+			"sha256": "f4d8ca8b32b20ca1e9686942a76d9e47f29d4da6a212a31c566c4b1d0437a4eb",
+			"source": "Piper 'en_US-ljspeech-high' via Sherpa-ONNX (owner-approved narrator voice) speed 0.92, fx 'narration' (tools/audio/generate_voice.py)",
+			"speaker": "narrator",
+			"text": "Basement signal, probably. You set it right, and the eleven minutes are gone as if they had never been missing."
 		},
 		{
 			"file": "audio/voice/ch3/ch3_v_9e53217f66.ogg",
