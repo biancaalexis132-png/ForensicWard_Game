@@ -2,7 +2,7 @@
 	"schema_version": "0.1",
 	"chapter": "ch5",
 	"provisional": false,
-	"_note": "Narration for Chapter 5's story scenes (cutscenes with trigger story_beat): cs_ch05_scene_room, cs_ch05_scene_care. Each recalls only what the player has just seen or been told in that chapter, keeps patient care separate from the records inquiry, and states no diagnosis or unexplained event as fact. Written 2026-12-25 to continue the owner's \"make even better\" request; the wording awaits the owner's review. Line IDs are stable: never reuse an ID for different wording.",
+	"_note": "Narration for Chapter 5's story scenes (cutscenes with trigger story_beat): cs_ch05_scene_room, cs_ch05_scene_care. Each recalls only what the player has just seen or been told in that chapter, keeps patient care separate from the records inquiry, and states no diagnosis or unexplained event as fact. Written 2026-12-25 to continue the owner's \"make even better\" request; the owner approved the wording (\"i approve continue\", 2026-12-25 20:19 UTC). Line IDs are stable: never reuse an ID for different wording.",
 	"clinical_review_status": "NOT_CLINICAL",
 	"speakers": {
 		"narrator": ""

@@ -175,4 +175,4 @@ Bi asked for the game to be "even better" after approving the opening. Between t
   - Ch4: `cs_ch04_scene_paper` after the outside review (`beat_ch4_personal_call`), panel 07; `cs_ch04_scene_brief` after Hale's loop briefing (new `beat_ch4_loop_briefed`), panel 02; `cs_ch04_scene_repeat` after the repeated panel (`beat_ch4_repetition_observed`), panel 06. The reveal panel plays only after its reveal.
   - Ch5: `cs_ch05_scene_room` when the two recordings of the door are logged (new `beat_ch5_room_two_states`), panel 02; `cs_ch05_scene_care` when Bennett calls the player back to ward work (new `beat_ch5_care_called`), panel 05.
   - Chapter 2 panel 05 (two logs carrying a patient's name and seclusion entries) is deliberately not used next to the "missing hours" line, so no patient's behaviour is paired with the unexplained interval. Reserved reveal cues (`mus_temporal_fracture` and the like) stay out of these scenes.
-  - Previews: `/mnt/project-files/story_cutscenes/chapters2to5_story_scenes_*`.
+  - Bi approved the 20 lines on 2026-12-25 ("i approve continue"). Previews: `/mnt/project-files/story_cutscenes/chapters2to5_story_scenes_*`.

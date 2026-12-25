@@ -12,7 +12,7 @@
 - Objective: carry Bi's "make even better" on from Chapter 1 to Chapters 2–5 (coordinator's go-ahead; Bi reviews the wording).
 - Branch `claude/story-scenes-ch2-5` (draft PR to `claude/story-scenes-ch1`, #161). Data, audio and tests only; no engine change.
 - Done: ten painted, narrated scenes at plot turns, 20 voiced, subtitled lines, seven flag-only beats, tests extended. Full QA stages pass (see `docs/AI_HANDOFF.md` Log).
-- Pending Bi: wording of the 20 lines (and the 6 in #161); merge #158, then #161, then this PR. Mac look and listen.
+- Bi approved the 20 lines and asked for the finished work to be merged (2026-12-25 20:19 UTC). Mac look and listen pending.
 - Next exact step: apply wording changes, re-voice (`/tmp/venv-audio/bin/python tools/audio/generate_voice.py <ids>`, then `build_manifest.py` with the same venv after a Godot `--editor --import`), rerun `test_story_scenes`, `test_cutscene`, the audio test.
 - Constraints: scenes follow story turns, never clinical actions; no patient's behaviour paired with an unexplained event (Ch2 panel 05 kept out); reserved reveal cues stay out; owner art unchanged. Last updated 2026-12-25.
 
