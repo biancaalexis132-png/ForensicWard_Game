@@ -26,20 +26,42 @@ const RULES: Array[Dictionary] = [
 	{"mesh": "NoticeBoard", "material": "M_Acoustic_Fabric", "art": "notice_board_ward", "over_mesh": true},
 ]
 
+## The art is modern ward signage, so the closed historic wing and Ward Zero
+## keep their own bare boards and frames.
+const PERIOD_ZONES: Array[String] = ["zone_historic_sublevel", "zone_ward_zero"]
+## A prop whose name contains one of these stays as modelled (a terminal that
+## is switched off shows no lock screen).
+const SKIP_PROP_MARKERS: Array[String] = ["_Offline"]
+
 static var _materials: Dictionary = {}
 
 
 ## Lays the art over every matching surface under root. Safe to call twice.
-static func apply(root: Node) -> int:
+## zone_id, when given, leaves the period zones untouched.
+static func apply(root: Node, zone_id: String = "") -> int:
+	if zone_id in PERIOD_ZONES:
+		return 0
 	var added: int = 0
 	for mesh: MeshInstance3D in root.find_children("*", "MeshInstance3D", true, false):
 		if mesh.mesh == null or String(mesh.name).begins_with(NODE_PREFIX) or mesh.has_node(NODE_PREFIX + "0"):
+			continue
+		if _skipped(mesh, root):
 			continue
 		var rule: Dictionary = _rule_for(mesh)
 		if rule.is_empty():
 			continue
 		added += _cover(mesh, rule)
 	return added
+
+
+static func _skipped(mesh: Node, root: Node) -> bool:
+	var node: Node = mesh.get_parent()
+	while node != null and node != root:
+		for marker: String in SKIP_PROP_MARKERS:
+			if String(node.name).contains(marker):
+				return true
+		node = node.get_parent()
+	return false
 
 
 static func _rule_for(mesh: MeshInstance3D) -> Dictionary:
