@@ -4400,6 +4400,14 @@
 		"fx": "narration",
 		"source_hash": "c4ac4f89fa18f49d3fc1f322aafcdb154b3c9897"
 	},
+	"ch4_v_dfe7e197d8": {
+		"path": "audio/voice/ch4/ch4_v_dfe7e197d8.ogg",
+		"speaker": "staff_hale",
+		"voice": "am_onyx",
+		"speed": 0.94,
+		"fx": "dialogue",
+		"source_hash": "7f1057fa042efa0dfa68a41d75d6f1d487365526"
+	},
 	"ch4_v_e1f7218853": {
 		"path": "audio/voice/ch4/ch4_v_e1f7218853.ogg",
 		"speaker": "narrator",

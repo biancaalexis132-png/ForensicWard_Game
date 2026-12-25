@@ -168,7 +168,7 @@
 				}
 			},
 			"text": "Facilities' logger clocks came back behind after the corridor inspection. Your phone note is filed beside them, under your name. Nobody's explaining it yet.",
-			"approved": false
+			"approved": true
 		},
 		{
 			"id": "ack_ch4_disagreement_dissent",

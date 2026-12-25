@@ -3,7 +3,7 @@ extends TestCase
 ## minutes behind the ward. At the interview room clock they choose to log it
 ## for Hale, check it against the EHR, or reset it. Every choice closes the
 ## moment; only logging it gives Hale a line now and an acknowledgement in
-## Chapter 4 (pending Bi's approval, so gated).
+## Chapter 4.
 
 const MAIN_SCENE: String = "res://scenes/main/Main.tscn"
 const CLOCK: String = "IR_Clock"
@@ -105,16 +105,14 @@ func test_resetting_the_phone_closes_it() -> void:
 	await _closes_without_hale("Reset the phone", "ch3_time_reset")
 
 
-func test_hale_remembers_in_chapter_four_once_approved() -> void:
+func test_hale_remembers_in_chapter_four() -> void:
 	var line: Dictionary = {}
 	for entry: Dictionary in Acknowledgements.lines():
 		if entry["id"] == "ack_ch3_time_logged":
 			line = entry
 	check(not line.is_empty(), "the acknowledgement exists")
-	check(not bool(line.get("approved", true)), "gated until Bi approves")
-	var approved: Dictionary = line.duplicate(true)
-	approved["approved"] = true
-	Acknowledgements.override([approved])
+	check(bool(line.get("approved", false)), "approved by Bi")
+	Acknowledgements.override([line])
 	await _to_chapter3()
 	_director().set_flag("ch3_time_logged")
 	check(_director().start_chapter("ch4"), "chapter 4")

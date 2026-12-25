@@ -10069,6 +10069,22 @@
 			"text": "A corridor alcove. An old radiator under a damaged wall panel."
 		},
 		{
+			"file": "audio/voice/ch4/ch4_v_dfe7e197d8.ogg",
+			"category": "dialogue",
+			"duration_seconds": 8.894,
+			"ids": [
+				"ch4_v_dfe7e197d8"
+			],
+			"integration_status": "integrated",
+			"license": "Generated offline with Kokoro-82M v1.0 (Apache-2.0) via kokoro-onnx (MIT); phonemized at generation time by espeak-ng (GPL-3.0, bundled by espeakng-loader), which is not distributed with the game. Stock synthetic voice, not cloned from a real person.",
+			"location": "CH4 in-game panels and interviews",
+			"review_status": "pending_listening_review",
+			"sha256": "c6babb33a6d124ceaa7673689d71b3d0c01c9a1eb1b829e717a8642adab2820e",
+			"source": "Kokoro TTS voice 'am_onyx' speed 0.94, fx 'dialogue' (tools/audio/generate_voice.py)",
+			"speaker": "staff_hale",
+			"text": "Facilities' logger clocks came back behind after the corridor inspection. Your phone note is filed beside them, under your name. Nobody's explaining it yet."
+		},
+		{
 			"file": "audio/voice/ch4/ch4_v_e1f7218853.ogg",
 			"category": "narration",
 			"duration_seconds": 1.195,

@@ -6,7 +6,7 @@
 
 **Why:** until now, nearly every Chapter 2 to 5 choice has one right answer and the rest are refused. Here all three choices are valid. Each one shows a different kind of doctor, and the one you pick comes back later. It's also the first small, objective sign that Ward Zero affects time: a phone against a wall clock and the EHR log, never a person's symptoms. It stays deliberately unexplained, in line with the engineer's "we're not there" in the same chapter.
 
-## Lines (all new, PENDING your review)
+## Lines (all new; APPROVED by Bi, 2026-12-25 20:19 UTC)
 
 | # | Where | Text |
 |---|---|---|
@@ -22,6 +22,6 @@
 
 **Story point to check:** line 9 says Facilities' own instruments also lost time. That's a step up in the mystery for Chapter 4. If you'd rather keep Chapter 4 more ambiguous, I can change it to "Facilities wants to compare your note with their logger clocks."
 
-Line 9 is switched off in the game until you approve it. Lines 1 to 8 are voiced already, so the checks pass, and I'll re-record any line you change.
+All 9 lines are switched on and voiced.
 
-To reply, say "approve", or give the line numbers to change.
+**Outcome:** Bi replied "i approve continue" on 2026-12-25 at 20:19 UTC. All 9 lines are approved as written, including line 9 (Facilities' logger clocks).

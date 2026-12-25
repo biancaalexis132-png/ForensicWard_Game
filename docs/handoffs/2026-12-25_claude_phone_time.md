@@ -9,7 +9,7 @@ Branch `claude/ward-zero-clock`, from main `555a6fc`. Owner request: "approved n
   - beat `beat_ch3_phone_time` (when `ch3_debrief_done`) with a notification;
   - interaction `interaction_ch3_phone_time` with three valid options, setting `ch3_time_logged`, `ch3_time_checked` or `ch3_time_reset`;
   - a Hale staff line for `ch3_time_logged`, placed before his `ch3_returned` line.
-- `data/acknowledgements.json`: `ack_ch3_time_logged` (Chapter 4, Hale), `approved: false` until Bi approves it.
+- `data/acknowledgements.json`: `ack_ch3_time_logged` (Chapter 4, Hale), approved by Bi (2026-12-25 20:19 UTC).
 - Voice: 8 new Chapter 3 clips recorded with the repo pipeline (`extract_voice_lines.py`, `generate_voice.py`, `build_manifest.py`). Only this change's lines were added. The extractor also proposes clips for existing Chapter 1 background staff (Adler, two nurses, housekeeping) that have no voice profile; I left those out because they're another workstream's.
 - New `scripts/tests/test_ch3_phone_time.gd` (6 tests).
 
@@ -22,4 +22,4 @@ No objectives change, so this is optional and never blocks progress. No clues, t
 
 ## Review
 
-The sheet is `docs/handoffs/2026-12-25_claude_phone_time_review.md`, 9 lines, pending Bi.
+The sheet is `docs/handoffs/2026-12-25_claude_phone_time_review.md`, 9 lines, approved by Bi on 2026-12-25 at 20:19 UTC.
