@@ -97,17 +97,6 @@
 			]
 		},
 		{
-			"id": "beat_b5_records",
-			"when": {
-				"hypothesis_supported": "hyp_identity_reuse"
-			},
-			"actions": [
-				{
-					"flag": "records_question_linked"
-				}
-			]
-		},
-		{
 			"id": "beat_b6_intercom",
 			"when": {
 				"all": [
@@ -154,6 +143,17 @@
 						"group": "interviewA_observation_shutter",
 						"state": "closed"
 					}
+				}
+			]
+		},
+		{
+			"id": "beat_b5_records",
+			"when": {
+				"hypothesis_supported": "hyp_identity_reuse"
+			},
+			"actions": [
+				{
+					"flag": "records_question_linked"
 				}
 			]
 		}
