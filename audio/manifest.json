@@ -4765,6 +4765,22 @@
 			"text": "Closed, then ajar, nobody watching in between. That's what goes in the log."
 		},
 		{
+			"file": "audio/voice/ch2/ch2_v_af0f44baf6.ogg",
+			"category": "dialogue",
+			"duration_seconds": 9.344,
+			"ids": [
+				"ch2_v_af0f44baf6"
+			],
+			"integration_status": "integrated",
+			"license": "Generated offline with Kokoro-82M v1.0 (Apache-2.0) via kokoro-onnx (MIT); phonemized at generation time by espeak-ng (GPL-3.0, bundled by espeakng-loader), which is not distributed with the game. Stock synthetic voice, not cloned from a real person.",
+			"location": "CH2 in-game panels and interviews",
+			"review_status": "pending_listening_review",
+			"sha256": "5e44b4d1f1455770cda139dbe33e1c9fae9dd0fad7d8895111f9c02e2f504423",
+			"source": "Kokoro TTS voice 'af_sarah' speed 1.0, fx 'dialogue' (tools/audio/generate_voice.py)",
+			"speaker": "staff_bennett",
+			"text": "Before handover: Elias's sister rang back. He's agreed to a supervised visit, and the team is arranging it. Your message is how she reached the right people."
+		},
+		{
 			"file": "audio/voice/ch2/ch2_v_b1e70fc30a.ogg",
 			"category": "narration",
 			"duration_seconds": 1.834,
@@ -4843,6 +4859,22 @@
 			"source": "Piper 'en_US-ljspeech-high' via Sherpa-ONNX (owner-approved narrator voice) speed 0.92, fx 'narration' (tools/audio/generate_voice.py)",
 			"speaker": "narrator",
 			"text": "Record the comparison as unresolved in Records before requesting source material."
+		},
+		{
+			"file": "audio/voice/ch2/ch2_v_b39fa1972b.ogg",
+			"category": "dialogue",
+			"duration_seconds": 9.237,
+			"ids": [
+				"ch2_v_b39fa1972b"
+			],
+			"integration_status": "integrated",
+			"license": "Generated offline with Kokoro-82M v1.0 (Apache-2.0) via kokoro-onnx (MIT); phonemized at generation time by espeak-ng (GPL-3.0, bundled by espeakng-loader), which is not distributed with the game. Stock synthetic voice, not cloned from a real person.",
+			"location": "CH2 in-game panels and interviews",
+			"review_status": "pending_listening_review",
+			"sha256": "ea369c48649fdb79de6e7f6c7b5d271ac2dac0dce4aea383a02c18ba84af5cde",
+			"source": "Kokoro TTS voice 'af_sarah' speed 1.0, fx 'dialogue' (tools/audio/generate_voice.py)",
+			"speaker": "staff_bennett",
+			"text": "Before handover: a woman rang asking for Elias again. Switchboard didn't know who to put her through to. If she calls back, I'll make sure the team gets her number."
 		},
 		{
 			"file": "audio/voice/ch2/ch2_v_b3b08c81fc.ogg",

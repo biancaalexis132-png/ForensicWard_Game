@@ -24,9 +24,9 @@
 
 **Outcome:** Bi replied "approved" on 2026-12-25 at 04:42 UTC. All 9 lines and the confidentiality rule are approved as written.
 
-## Follow-up in Chapter 2 (new, PENDING your review)
+## Follow-up in Chapter 2 (APPROVED by Bi, 2026-12-25 20:19 UTC)
 
-These lines are switched off in the game until you approve them. Naomi says one of them the first time you talk to her in Chapter 2, depending on how the call ended.
+Naomi says one of them the first time you talk to her in Chapter 2, depending on how the call ended.
 
 | # | When | Naomi |
 |---|---|---|
@@ -35,4 +35,4 @@ These lines are switched off in the game until you approve them. Naomi says one 
 
 **Clinical point to check:** line 10 assumes Elias, who doesn't speak, can agree to a supervised visit in his own way.
 
-To reply, say "approve 10 and 11", or say what to change.
+**Outcome:** Bi replied "i approve continue" on 2026-12-25 at 20:19 UTC. Lines 10 and 11 are switched on and voiced.

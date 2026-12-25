@@ -252,7 +252,7 @@
 				}
 			},
 			"text": "Before handover: Elias's sister rang back. He's agreed to a supervised visit, and the team is arranging it. Your message is how she reached the right people.",
-			"approved": false
+			"approved": true
 		},
 		{
 			"id": "ack_ch1_phone_call_back",
@@ -266,7 +266,7 @@
 				}
 			},
 			"text": "Before handover: a woman rang asking for Elias again. Switchboard didn't know who to put her through to. If she calls back, I'll make sure the team gets her number.",
-			"approved": false
+			"approved": true
 		}
 	]
 }
