@@ -128,7 +128,14 @@ func blocked_message(chapter_id: String) -> String:
 	for id: String in open_case_ids(chapter_id):
 		names.append(_cases[id]["patient"]["name"])
 	return "Ward round first: %s still need%s an accepted plan. See them on the ward, then EHR, Ward round." % [
-			" and ".join(names), "s" if names.size() == 1 else ""]
+			_join_names(names), "s" if names.size() == 1 else ""]
+
+
+## "A", "A and B", "A, B and C".
+static func _join_names(names: Array[String]) -> String:
+	if names.size() <= 2:
+		return " and ".join(names)
+	return ", ".join(names.slice(0, names.size() - 1)) + " and " + names[-1]
 
 
 func status(case_id: String) -> String:
