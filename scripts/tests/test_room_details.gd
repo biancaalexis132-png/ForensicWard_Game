@@ -36,8 +36,12 @@ func test_every_listed_prop_exists_in_the_clinical_wing() -> void:
 	await runner.get_tree().process_frame
 	check(RoomDetails.entries("zone_clinical_wing").size() >= 12, "the clinical wing lists its details")
 	var ids: Array = _details().map(func(d: RoomDetails) -> String: return str(d.entry["id"]))
+	var world: AuthoredWorld = _main.get_node("World") as AuthoredWorld
 	for item: Dictionary in RoomDetails.entries("zone_clinical_wing"):
-		check(item["id"] in ids, "%s is lookable (node %s)" % [item["id"], item["node"]])
+		# A prop the chapter already makes usable keeps its own interaction, and
+		# RoomDetails leaves it alone by design (for example a story terminal).
+		var usable: bool = world.get_interactable(item["node"]) != null
+		check(item["id"] in ids or usable, "%s is lookable or already usable (node %s)" % [item["id"], item["node"]])
 
 
 func test_usable_props_are_left_alone() -> void:
