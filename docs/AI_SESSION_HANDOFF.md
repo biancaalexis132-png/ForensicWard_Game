@@ -1,10 +1,28 @@
 # AI session handoff
 
+## Claude Code combined Chapter 1 playthrough — 2026-12-25
+
+- Objective: Bi's "make it even better": check how the open PRs feel together and fix pacing.
+- Done: PR 166 `claude/ch1-pacing` (intercom timing, ward-round guidance, notice grammar); PR 161 test conflict with 164 removed. Gameplay thread fixed the NS_Phone clash (160/164) and 164's missing clips.
+- Tool: a throwaway scripted player (not committed) logged every screen, line, scene and beat with timestamps; it uses `Interactable.interact`, `InterviewScreen.ask_choice`, `PatientManager.save_note/perform_action`, `EvidenceBoard` link/argue and the handover board.
+- Next: Bi reviews 162 and 166. Possible next: a voiced Naomi line pointing at the ward round (needs Bi). Last updated 2026-12-25.
+
+## Claude Code Chapter 2–5 story scenes — 2026-12-25
+
+- Objective: carry Bi's "make even better" on from Chapter 1 to Chapters 2–5 (coordinator's go-ahead; Bi reviews the wording).
+- Branch `claude/story-scenes-ch2-5` (draft PR to `claude/story-scenes-ch1`, #161). Data, audio and tests only; no engine change.
+- Done: ten painted, narrated scenes at plot turns, 20 voiced, subtitled lines, seven flag-only beats, tests extended. Full QA stages pass (see `docs/AI_HANDOFF.md` Log).
+- Bi approved the 20 lines and asked for the finished work to be merged (2026-12-25 20:19 UTC). Mac look and listen pending.
+- Next exact step: apply wording changes, re-voice (`/tmp/venv-audio/bin/python tools/audio/generate_voice.py <ids>`, then `build_manifest.py` with the same venv after a Godot `--editor --import`), rerun `test_story_scenes`, `test_cutscene`, the audio test.
+- Constraints: scenes follow story turns, never clinical actions; no patient's behaviour paired with an unexplained event (Ch2 panel 05 kept out); reserved reveal cues stay out; owner art unchanged. Last updated 2026-12-25.
+
 ## Claude Code Chapter 1 story scenes — 2026-12-25
 
 - Objective: Bi's "make even better" after approving the painted opening: keep the story's pull inside the chapters, starting with Chapter 1.
 - Branch `claude/story-scenes-ch1` (draft PR to `claude/story-cutscenes`, #158), latest verified commit `6d6e602`.
 - Done: `story_beat` trigger, `StoryScenes` queue, three Chapter 1 scenes with 6 voiced, subtitled lines, tests. Full QA stages pass (see `docs/AI_HANDOFF.md` Log).
+- Pending Bi: wording of the 6 lines; merge #158 first, then this PR (retarget to `main`). Mac look and listen.
+- Next exact step: apply wording changes and re-voice (`tools/audio/generate_voice.py <ids>`, `build_manifest.py`); rerun `test_story_scenes`, audio test. Chapters 2–5 scenes are in the PR stacked on this one.
 - Bi approved the 6 lines (2026-12-25 04:14 UTC). Pending Bi: merge #158 first, then this PR (retarget to `main`). Mac look and listen.
 - Next exact step: apply wording changes and re-voice (`tools/audio/generate_voice.py <ids>`, `build_manifest.py`); rerun `test_story_scenes`, audio test. Then Chapters 2–5 scenes if asked.
 - Constraints: scenes follow story turns, never clinical actions (Bi found the split-screen after orders abrupt); owner art unchanged; no reveal before its scene. Last updated 2026-12-25.

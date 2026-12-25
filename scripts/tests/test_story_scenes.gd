@@ -7,6 +7,16 @@ const SCENES: Dictionary = {
 	"cs_ch01_scene_handover": "beat_b2_handover",
 	"cs_ch01_scene_records": "beat_b5_records",
 	"cs_ch01_scene_night": "beat_b6_intercom",
+	"cs_ch02_scene_mara": "beat_ch2_mara_referred",
+	"cs_ch02_scene_lobby": "beat_ch2_lobby_ajar",
+	"cs_ch02_scene_hours": "beat_ch2_hours_unaccounted",
+	"cs_ch03_scene_threshold": "beat_ch3_open_threshold",
+	"cs_ch03_scene_route": "beat_ch3_route_repeat",
+	"cs_ch04_scene_paper": "beat_ch4_personal_call",
+	"cs_ch04_scene_brief": "beat_ch4_loop_briefed",
+	"cs_ch04_scene_repeat": "beat_ch4_repetition_observed",
+	"cs_ch05_scene_room": "beat_ch5_room_two_states",
+	"cs_ch05_scene_care": "beat_ch5_care_called",
 }
 
 var _main: Node3D = null
@@ -37,13 +47,14 @@ func _cutscene() -> CutsceneDirector:
 	return _main.get_node("CutsceneDirector") as CutsceneDirector
 
 
-func test_chapter1_scenes_are_valid_narrated_and_follow_real_beats() -> void:
-	var beats: Array = (ContentRegistry.get_story("ch1").get("beats", []) as Array).map(func(b: Dictionary) -> String: return str(b["id"]))
+func test_scenes_are_valid_narrated_and_follow_real_beats() -> void:
 	for id: String in SCENES:
 		var errors: Array[String] = []
 		var data: Dictionary = CutsceneRegistry.get_cutscene(id, errors)
 		check_eq(errors, [] as Array[String], id + " validates")
-		check_eq(CutsceneRegistry.story_beat_cutscene("ch1", SCENES[id]), id, id + " is found for its beat")
+		var chapter: String = str(data.get("chapter_id", ""))
+		var beats: Array = (ContentRegistry.get_story(chapter).get("beats", []) as Array).map(func(b: Dictionary) -> String: return str(b["id"]))
+		check_eq(CutsceneRegistry.story_beat_cutscene(chapter, SCENES[id]), id, id + " is found for its beat")
 		check(SCENES[id] in beats, id + " follows a beat that exists")
 		for panel: Dictionary in data["panels"]:
 			check_eq((panel["layers"] as Array).size(), 1, id + " paints nothing over the owner's art")

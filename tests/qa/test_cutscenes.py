@@ -38,6 +38,17 @@ OWNER_APPROVED_CAMPAIGN = {
     "cs_ch01_scene_handover": {"kind": "story_beat", "beat_id": "beat_b2_handover"},
     "cs_ch01_scene_records": {"kind": "story_beat", "beat_id": "beat_b5_records"},
     "cs_ch01_scene_night": {"kind": "story_beat", "beat_id": "beat_b6_intercom"},
+    # Chapter 2-5 story scenes (2026-12-25), continuing the same request.
+    "cs_ch02_scene_mara": {"kind": "story_beat", "beat_id": "beat_ch2_mara_referred"},
+    "cs_ch02_scene_lobby": {"kind": "story_beat", "beat_id": "beat_ch2_lobby_ajar"},
+    "cs_ch02_scene_hours": {"kind": "story_beat", "beat_id": "beat_ch2_hours_unaccounted"},
+    "cs_ch03_scene_threshold": {"kind": "story_beat", "beat_id": "beat_ch3_open_threshold"},
+    "cs_ch03_scene_route": {"kind": "story_beat", "beat_id": "beat_ch3_route_repeat"},
+    "cs_ch04_scene_paper": {"kind": "story_beat", "beat_id": "beat_ch4_personal_call"},
+    "cs_ch04_scene_brief": {"kind": "story_beat", "beat_id": "beat_ch4_loop_briefed"},
+    "cs_ch04_scene_repeat": {"kind": "story_beat", "beat_id": "beat_ch4_repetition_observed"},
+    "cs_ch05_scene_room": {"kind": "story_beat", "beat_id": "beat_ch5_room_two_states"},
+    "cs_ch05_scene_care": {"kind": "story_beat", "beat_id": "beat_ch5_care_called"},
 }
 
 
