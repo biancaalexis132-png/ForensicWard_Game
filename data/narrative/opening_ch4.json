@@ -1,0 +1,29 @@
+{
+	"schema_version": "0.1",
+	"chapter": "ch4",
+	"provisional": false,
+	"_note": "Narration for the opening of Chapter 4 (The Official Record), cs_ch04_title, over the owner's painted chapter title panel. Recalls what the player has already seen and sets the chapter's stakes, revealing nothing the chapter has not played yet. Written 2026-12-25 at the owner's request for a stronger story; the wording awaits the owner's review. Line IDs are stable: never reuse an ID for different wording.",
+	"clinical_review_status": "NOT_CLINICAL",
+	"speakers": {
+		"narrator": ""
+	},
+	"scenes": [
+		{
+			"id": "ch4_opening",
+			"beat": "Chapter 4 opening: the story so far and what is at stake",
+			"location": "chapter_opening",
+			"lines": [
+				{
+					"id": "ch4_open_01",
+					"speaker": "narrator",
+					"text": "Below the hospital, the team found rooms that did not match their own plans, and a way back that looked a little too familiar."
+				},
+				{
+					"id": "ch4_open_02",
+					"speaker": "narrator",
+					"text": "Now Ashcroft wants it written down. What goes into the official record will decide what anyone is allowed to believe."
+				}
+			]
+		}
+	]
+}

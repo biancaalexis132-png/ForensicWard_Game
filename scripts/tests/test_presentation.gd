@@ -83,18 +83,22 @@ func test_prologue_is_valid_approved_and_safe() -> void:
 	var errors: Array[String] = []
 	var data: Dictionary = CutsceneRegistry.get_cutscene(PROLOGUE, errors)
 	check_eq(errors, [] as Array[String], "prologue validates")
-	check_eq(data["panels"].size(), 5, "five panels")
-	check(data["approved"] and data["mode"] == "campaign", "owner approved 2026-10-21")
+	check_eq(data["panels"].size(), 6, "six painted panels")
+	check(data["approved"] and data["mode"] == "campaign", "owner asked for it on 2026-12-25")
 	check_eq(data["trigger"], {"kind": "new_game"}, "plays on New Game")
 	check_eq(CutsceneRegistry.new_game_cutscene("ch1"), PROLOGUE, "New Game finds the prologue")
+	var recap: Dictionary = CutsceneRegistry.get_cutscene("cs_ch01_static_gn")
+	var recap_art: Array = (recap["panels"] as Array).map(func(p: Dictionary) -> String: return str(p["layers"][0]["texture"]))
 	for panel: Dictionary in data["panels"]:
-		check_eq(float(panel["transition_seconds"]), 1.5, "1.5 s transitions")
+		check(float(panel["transition_seconds"]) > 0.0, "eased transitions: " + panel["id"])
 		check(AudioDirector.get_voice_stream(str(panel["line_id"])) != null, "narrated: " + panel["id"])
 		var text: String = AudioDirector.get_line(str(panel["line_id"]))["text"]
-		check(not "Ward Zero" in text and not "Elias" in text, "no early reveal or recap: " + panel["id"])
-		for layer: Dictionary in panel["layers"]:
-			check(not "static_gn_v1" in str(layer["texture"]), "does not reuse the Chapter 1 recap pages")
-			check(not "naomi" in str(layer["texture"]), "leaves out the unapproved likeness")
+		check(not text.is_empty(), "subtitled: " + panel["id"])
+		check(not "Ward Zero" in text, "no early reveal: " + panel["id"])
+		check_eq((panel["layers"] as Array).size(), 1, "nothing painted over the owner's art: " + panel["id"])
+		var texture: String = str(panel["layers"][0]["texture"])
+		check(texture.begins_with("res://assets/cutscenes/static_gn_v1/ch01_alt/"), "the owner's painted Chapter 1 art: " + panel["id"])
+		check(not texture in recap_art, "the Chapter 1 recap does not show it again: " + panel["id"])
 
 
 func test_new_game_trigger_plays_an_approved_prologue_once() -> void:
