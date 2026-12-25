@@ -127,7 +127,7 @@ func test_validation_rejects_invented_or_unsafe_content() -> void:
 		"panels carry no literal text": func(d: Dictionary) -> void: d["panels"][0]["caption"] = "Welcome to Ward Zero",
 		"caption_ref 'ward_zero.name' does not name approved campaign text": func(d: Dictionary) -> void: d["panels"][0]["caption_ref"] = "ward_zero.name",
 		"missing texture res://assets/cutscenes/ch01_pilot/nope.png": func(d: Dictionary) -> void: d["panels"][0]["layers"][0]["texture"] = "res://assets/cutscenes/ch01_pilot/nope.png",
-		"trigger.kind must be one of": func(d: Dictionary) -> void: d["trigger"] = {"kind": "story_beat", "beat_id": "ch1_start"},
+		"trigger.kind must be one of": func(d: Dictionary) -> void: d["trigger"] = {"kind": "on_door_open", "beat_id": "ch1_start"},
 		"mode must be one of": func(d: Dictionary) -> void: d["mode"] = "cinematic",
 		"mode campaign goes with trigger chapter_start": func(d: Dictionary) -> void: d["mode"] = "campaign",
 		"a campaign cutscene must be approved by the owner": func(d: Dictionary) -> void:

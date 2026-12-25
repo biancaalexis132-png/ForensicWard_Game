@@ -156,3 +156,16 @@ Bi, 2026-12-25: "the game starting now has like no story ... start with the cut 
 - Story narration only, marked `NOT_CLINICAL`. Bi approved the 14 lines and the fixed protagonist in the art on 2026-12-25 ("yes approve"). Previews are in `/mnt/project-files/story_cutscenes/`. Mac look and listen still pending.
 
 Rollback: revert the branch's commit. To keep the art but restore the old prologue, restore `data/cutscenes/cs_ch01_prologue.json`, `data/narrative/prologue_ch1.json` and `audio/voice/ch1/ch1_pro_0*.ogg` from `main`.
+
+## Chapter story scenes (2026-12-25, at the owner's request)
+
+Bi asked for the game to be "even better" after approving the opening. Between the opening and the recap, Chapter 1's plot turns now get a short painted, subtitled scene:
+
+- New trigger kind **`story_beat`** (`trigger: {"kind": "story_beat", "beat_id": "<beat in story_chapterN.json>"}`), campaign and owner-approved like the others. `CutsceneRegistry.story_beat_cutscene(chapter, beat)` finds it.
+- **`StoryScenes`** (`scripts/cutscene/StoryScenes.gd`, a child of Main) listens to `EventBus.story_beat_fired`, queues the scene, and starts it only when no screen, pause menu, title or zone transition is up (`Main.is_presentation_busy()`) and no dialogue line is playing, after 1.2 s of clear screen. The queue is saved under `story_scenes`, so a scene that was due when the game was saved still plays. Scenes write no story, clinical or evidence state. Main shows them as presentation state `STORY_SCENE`.
+- Chapter 1 scenes, each the painted Chapter 1 panel held over two narrated lines from `data/narrative/scenes_ch1.json`:
+  - `cs_ch01_scene_handover` after Naomi's handover (`beat_b2_handover`), panel 05 (Elias through the window).
+  - `cs_ch01_scene_records` when the transfer summary and the archive roster are linked on the evidence board (new `beat_b5_records`, which only sets the flag `records_question_linked`), panel 04 (the transfer file).
+  - `cs_ch01_scene_night` when the night-shift transfer request appears (`beat_b6_intercom`), panel 06 (the W0-B door).
+- The Chapter 1 recap still shows these panels, as a recap. Lesson from the withdrawn split-screen milestone (Bi found it abrupt after placing orders): scenes follow story turns, never a clinical action, and never cut into a conversation or a voiced line.
+- Wording awaits Bi. Previews: `/mnt/project-files/story_cutscenes/chapter1_story_scenes_*`.

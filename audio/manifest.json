@@ -1605,6 +1605,102 @@
 			"text": "Your job is to see each patient clearly, and to write down only what is true. Charge Nurse Naomi Bennett is waiting for you at the station."
 		},
 		{
+			"file": "audio/voice/ch1/ch1_sc_handover_01.ogg",
+			"category": "narration",
+			"duration_seconds": 6.365,
+			"ids": [
+				"ch1_sc_handover_01"
+			],
+			"integration_status": "integrated",
+			"license": "LJ Speech dataset: public domain (upstream MODEL_CARD); Piper vits-piper-en_US-ljspeech-high model source attribution retained; Sherpa-ONNX runtime Apache-2.0. The owner-approved recap narrator voice; no voice cloning.",
+			"location": "story_scene",
+			"review_status": "pending_listening_review",
+			"sha256": "aa531f7da1d79bb895068b99a54a2a2fb171392a727ae67e187e23f15d0b15b7",
+			"source": "Piper 'en_US-ljspeech-high' via Sherpa-ONNX (owner-approved narrator voice) speed 0.92, fx 'narration' (tools/audio/generate_voice.py)",
+			"speaker": "narrator",
+			"text": "Interview Room A. The transfer file says who he is, where he came from, and why the court sent him here."
+		},
+		{
+			"file": "audio/voice/ch1/ch1_sc_handover_02.ogg",
+			"category": "narration",
+			"duration_seconds": 5.37,
+			"ids": [
+				"ch1_sc_handover_02"
+			],
+			"integration_status": "integrated",
+			"license": "LJ Speech dataset: public domain (upstream MODEL_CARD); Piper vits-piper-en_US-ljspeech-high model source attribution retained; Sherpa-ONNX runtime Apache-2.0. The owner-approved recap narrator voice; no voice cloning.",
+			"location": "story_scene",
+			"review_status": "pending_listening_review",
+			"sha256": "4fb84e59f463b7c76915c1a449850d1ce883cdfb0330398916dfb8bf46e0d17b",
+			"source": "Piper 'en_US-ljspeech-high' via Sherpa-ONNX (owner-approved narrator voice) speed 0.92, fx 'narration' (tools/audio/generate_voice.py)",
+			"speaker": "narrator",
+			"text": "None of that is an assessment. What you write next has to come from what you see in that room."
+		},
+		{
+			"file": "audio/voice/ch1/ch1_sc_night_01.ogg",
+			"category": "narration",
+			"duration_seconds": 5.937,
+			"ids": [
+				"ch1_sc_night_01"
+			],
+			"integration_status": "integrated",
+			"license": "LJ Speech dataset: public domain (upstream MODEL_CARD); Piper vits-piper-en_US-ljspeech-high model source attribution retained; Sherpa-ONNX runtime Apache-2.0. The owner-approved recap narrator voice; no voice cloning.",
+			"location": "story_scene",
+			"review_status": "pending_listening_review",
+			"sha256": "90297558334c34153aadc576b1fd8b33ea117bc927a09e21304a5efc72e172ce",
+			"source": "Piper 'en_US-ljspeech-high' via Sherpa-ONNX (owner-approved narrator voice) speed 0.92, fx 'narration' (tools/audio/generate_voice.py)",
+			"speaker": "narrator",
+			"text": "Night shift. Half the staff, twice the quiet, and every door still logging who passes through."
+		},
+		{
+			"file": "audio/voice/ch1/ch1_sc_night_02.ogg",
+			"category": "narration",
+			"duration_seconds": 12.113,
+			"ids": [
+				"ch1_sc_night_02"
+			],
+			"integration_status": "integrated",
+			"license": "LJ Speech dataset: public domain (upstream MODEL_CARD); Piper vits-piper-en_US-ljspeech-high model source attribution retained; Sherpa-ONNX runtime Apache-2.0. The owner-approved recap narrator voice; no voice cloning.",
+			"location": "story_scene",
+			"review_status": "pending_listening_review",
+			"sha256": "ba635f537e85046202e8f709b0e02b7e28f4011a2c8d57f0ba2ae5ec5a1bf525",
+			"source": "Piper 'en_US-ljspeech-high' via Sherpa-ONNX (owner-approved narrator voice) speed 0.92, fx 'narration' (tools/audio/generate_voice.py)",
+			"speaker": "narrator",
+			"text": "Then a request appears on Elias Ward's chart: a transfer to W0-B, signed with a credential that was switched off. No one on shift sent it, and the system cannot say who did."
+		},
+		{
+			"file": "audio/voice/ch1/ch1_sc_records_01.ogg",
+			"category": "narration",
+			"duration_seconds": 6.641,
+			"ids": [
+				"ch1_sc_records_01"
+			],
+			"integration_status": "integrated",
+			"license": "LJ Speech dataset: public domain (upstream MODEL_CARD); Piper vits-piper-en_US-ljspeech-high model source attribution retained; Sherpa-ONNX runtime Apache-2.0. The owner-approved recap narrator voice; no voice cloning.",
+			"location": "story_scene",
+			"review_status": "pending_listening_review",
+			"sha256": "735c28e2ec4102eb8735fd572f1e8eb4b1054d2da0ce6fce0cd3c11b6522de7a",
+			"source": "Piper 'en_US-ljspeech-high' via Sherpa-ONNX (owner-approved narrator voice) speed 0.92, fx 'narration' (tools/audio/generate_voice.py)",
+			"speaker": "narrator",
+			"text": "The old roster and his transfer summary share identifiers that should only ever have belonged to one person."
+		},
+		{
+			"file": "audio/voice/ch1/ch1_sc_records_02.ogg",
+			"category": "narration",
+			"duration_seconds": 7.298,
+			"ids": [
+				"ch1_sc_records_02"
+			],
+			"integration_status": "integrated",
+			"license": "LJ Speech dataset: public domain (upstream MODEL_CARD); Piper vits-piper-en_US-ljspeech-high model source attribution retained; Sherpa-ONNX runtime Apache-2.0. The owner-approved recap narrator voice; no voice cloning.",
+			"location": "story_scene",
+			"review_status": "pending_listening_review",
+			"sha256": "51a4ceed141901268b3f8bd8d4ea4ed18c0edafbebd82172f25aa9144a91814b",
+			"source": "Piper 'en_US-ljspeech-high' via Sherpa-ONNX (owner-approved narrator voice) speed 0.92, fx 'narration' (tools/audio/generate_voice.py)",
+			"speaker": "narrator",
+			"text": "It could be a clerical reuse. It could be something else. For now it goes into the record as a question, not an answer."
+		},
+		{
 			"file": "audio/voice/ch1/ch1_v_2e722d1e12.ogg",
 			"category": "dialogue",
 			"duration_seconds": 8.0,

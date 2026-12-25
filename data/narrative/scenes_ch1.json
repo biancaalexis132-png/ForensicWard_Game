@@ -1,0 +1,63 @@
+{
+	"schema_version": "0.1",
+	"chapter": "ch1",
+	"provisional": false,
+	"_note": "Narration for Chapter 1's story scenes (cutscenes with trigger story_beat): cs_ch01_scene_handover after Naomi's handover, cs_ch01_scene_records when the records question is linked on the evidence board, cs_ch01_scene_night when the night-shift transfer request appears. Each recalls only what the player has just seen or been told and states no diagnosis or unexplained event as fact. Written 2026-12-25 at the owner's request (\"make even better\"); the wording awaits the owner's review. Line IDs are stable: never reuse an ID for different wording.",
+	"clinical_review_status": "NOT_CLINICAL",
+	"speakers": {
+		"narrator": ""
+	},
+	"scenes": [
+		{
+			"id": "ch1_scene_handover",
+			"beat": "After Naomi's handover: on the way to Interview Room A",
+			"location": "story_scene",
+			"lines": [
+				{
+					"id": "ch1_sc_handover_01",
+					"speaker": "narrator",
+					"text": "Interview Room A. The transfer file says who he is, where he came from, and why the court sent him here."
+				},
+				{
+					"id": "ch1_sc_handover_02",
+					"speaker": "narrator",
+					"text": "None of that is an assessment. What you write next has to come from what you see in that room."
+				}
+			]
+		},
+		{
+			"id": "ch1_scene_records",
+			"beat": "The records question is linked on the evidence board",
+			"location": "story_scene",
+			"lines": [
+				{
+					"id": "ch1_sc_records_01",
+					"speaker": "narrator",
+					"text": "The old roster and his transfer summary share identifiers that should only ever have belonged to one person."
+				},
+				{
+					"id": "ch1_sc_records_02",
+					"speaker": "narrator",
+					"text": "It could be a clerical reuse. It could be something else. For now it goes into the record as a question, not an answer."
+				}
+			]
+		},
+		{
+			"id": "ch1_scene_night",
+			"beat": "Night shift: a transfer request appears on Elias Ward's chart",
+			"location": "story_scene",
+			"lines": [
+				{
+					"id": "ch1_sc_night_01",
+					"speaker": "narrator",
+					"text": "Night shift. Half the staff, twice the quiet, and every door still logging who passes through."
+				},
+				{
+					"id": "ch1_sc_night_02",
+					"speaker": "narrator",
+					"text": "Then a request appears on Elias Ward's chart: a transfer to W0-B, signed with a credential that was switched off. No one on shift sent it, and the system cannot say who did."
+				}
+			]
+		}
+	]
+}
