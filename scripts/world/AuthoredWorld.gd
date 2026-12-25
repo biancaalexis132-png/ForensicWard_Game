@@ -40,6 +40,7 @@ func _ready() -> void:
 	if not ContentRegistry.is_valid:
 		return
 	configure_chapter(ContentRegistry.get_start_chapter_id())
+	add_child(WardLighting.new())
 	EventBus.environment_state_changed.connect(func(_g: String, _s: String) -> void: _apply_states())
 	EventBus.game_loaded.connect(func(_slot: int) -> void: _apply_states())
 	EventBus.access_revoked.connect(_close_doors_needing)
