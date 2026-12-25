@@ -229,6 +229,30 @@
 		"fx": "narration",
 		"source_hash": "88c24ada75096c043a3d8b0861f1538d310afafa"
 	},
+	"ch1_v_0380f52e7c": {
+		"path": "audio/voice/ch1/ch1_v_0380f52e7c.ogg",
+		"speaker": "narrator",
+		"voice": "en_US-ljspeech-high",
+		"speed": 0.92,
+		"fx": "narration",
+		"source_hash": "74719466b036244d02cf12d737a9806b2587d173"
+	},
+	"ch1_v_0798ad3d40": {
+		"path": "audio/voice/ch1/ch1_v_0798ad3d40.ogg",
+		"speaker": "narrator",
+		"voice": "en_US-ljspeech-high",
+		"speed": 0.92,
+		"fx": "narration",
+		"source_hash": "6f6cf3f3984aa56302a052f559bda1577435378b"
+	},
+	"ch1_v_2769620816": {
+		"path": "audio/voice/ch1/ch1_v_2769620816.ogg",
+		"speaker": "narrator",
+		"voice": "en_US-ljspeech-high",
+		"speed": 0.92,
+		"fx": "narration",
+		"source_hash": "5982f0c799b9aa1692247c9114ab092cd53979da"
+	},
 	"ch1_v_2e722d1e12": {
 		"path": "audio/voice/ch1/ch1_v_2e722d1e12.ogg",
 		"speaker": "staff_bennett",
@@ -269,6 +293,14 @@
 		"fx": "narration",
 		"source_hash": "d9e3745f216c653c5be21b02c58ade94fd062ef9"
 	},
+	"ch1_v_5f3f6d43a3": {
+		"path": "audio/voice/ch1/ch1_v_5f3f6d43a3.ogg",
+		"speaker": "narrator",
+		"voice": "en_US-ljspeech-high",
+		"speed": 0.92,
+		"fx": "narration",
+		"source_hash": "713f0d8c51e7a3b51f9a7fa55f96fdae27b30d8f"
+	},
 	"ch1_v_644ddc544a": {
 		"path": "audio/voice/ch1/ch1_v_644ddc544a.ogg",
 		"speaker": "staff_bennett",
@@ -284,6 +316,14 @@
 		"speed": 0.92,
 		"fx": "narration",
 		"source_hash": "2c064d1dfc11ce5df04943e3653e92ba683625b5"
+	},
+	"ch1_v_8bfcd4bc6e": {
+		"path": "audio/voice/ch1/ch1_v_8bfcd4bc6e.ogg",
+		"speaker": "staff_bennett",
+		"voice": "af_sarah",
+		"speed": 1.0,
+		"fx": "dialogue",
+		"source_hash": "c39a3244101f6acc28d84b13c9050b995e822cd3"
 	},
 	"ch1_v_956fe95776": {
 		"path": "audio/voice/ch1/ch1_v_956fe95776.ogg",
@@ -317,6 +357,22 @@
 		"fx": "narration",
 		"source_hash": "c645acd9310410900460c1c87a888fb95a03cc14"
 	},
+	"ch1_v_ad4561ce2f": {
+		"path": "audio/voice/ch1/ch1_v_ad4561ce2f.ogg",
+		"speaker": "narrator",
+		"voice": "en_US-ljspeech-high",
+		"speed": 0.92,
+		"fx": "narration",
+		"source_hash": "05944b20b1b08855f7d03e4b842dbdf6f9f56033"
+	},
+	"ch1_v_c040b9a832": {
+		"path": "audio/voice/ch1/ch1_v_c040b9a832.ogg",
+		"speaker": "narrator",
+		"voice": "en_US-ljspeech-high",
+		"speed": 0.92,
+		"fx": "narration",
+		"source_hash": "90ca94f47dd45ced7a8d914fee8f46899c0ae15c"
+	},
 	"ch1_v_cea17c0644": {
 		"path": "audio/voice/ch1/ch1_v_cea17c0644.ogg",
 		"speaker": "staff_bennett",
@@ -332,6 +388,14 @@
 		"speed": 0.92,
 		"fx": "narration",
 		"source_hash": "cf9a1bb7f0f0dcb2caeecd66f75a9628f3641903"
+	},
+	"ch1_v_ff771b47b1": {
+		"path": "audio/voice/ch1/ch1_v_ff771b47b1.ogg",
+		"speaker": "narrator",
+		"voice": "en_US-ljspeech-high",
+		"speed": 0.92,
+		"fx": "narration",
+		"source_hash": "560f8fbb05aa3e296d906d024b6c08a9e375f6bf"
 	},
 	"ch2_open_01": {
 		"path": "audio/voice/ch2/ch2_open_01.ogg",
@@ -1900,6 +1964,14 @@
 		"fx": "dialogue",
 		"source_hash": "dcdc823d70a5a483af8326604da331150701c9fd"
 	},
+	"ch2_v_af0f44baf6": {
+		"path": "audio/voice/ch2/ch2_v_af0f44baf6.ogg",
+		"speaker": "staff_bennett",
+		"voice": "af_sarah",
+		"speed": 1.0,
+		"fx": "dialogue",
+		"source_hash": "7f45dbc314d1f040fe6e29059b33925e9a07c3d5"
+	},
 	"ch2_v_b1e70fc30a": {
 		"path": "audio/voice/ch2/ch2_v_b1e70fc30a.ogg",
 		"speaker": "narrator",
@@ -1939,6 +2011,14 @@
 		"speed": 0.92,
 		"fx": "narration",
 		"source_hash": "0b75adea9549b065a9c4d98294fbe1df19f62c6b"
+	},
+	"ch2_v_b39fa1972b": {
+		"path": "audio/voice/ch2/ch2_v_b39fa1972b.ogg",
+		"speaker": "staff_bennett",
+		"voice": "af_sarah",
+		"speed": 1.0,
+		"fx": "dialogue",
+		"source_hash": "3340e3215d67238bda41f8f3bfca2daefc5ea611"
 	},
 	"ch2_v_b3b08c81fc": {
 		"path": "audio/voice/ch2/ch2_v_b3b08c81fc.ogg",
@@ -2931,6 +3011,14 @@
 		"fx": "dialogue",
 		"source_hash": "89cb82079ea3c92b541d0c782e93dab4cf353598"
 	},
+	"ch3_v_39efd8ea62": {
+		"path": "audio/voice/ch3/ch3_v_39efd8ea62.ogg",
+		"speaker": "narrator",
+		"voice": "en_US-ljspeech-high",
+		"speed": 0.92,
+		"fx": "narration",
+		"source_hash": "3a9bf4174b2c25571067b14a4ed5934f5b3bc0ba"
+	},
 	"ch3_v_3feaccd3eb": {
 		"path": "audio/voice/ch3/ch3_v_3feaccd3eb.ogg",
 		"speaker": "narrator",
@@ -2938,6 +3026,14 @@
 		"speed": 0.92,
 		"fx": "narration",
 		"source_hash": "39f88771a3199713300dfff82e696215d08ce994"
+	},
+	"ch3_v_40cef5f158": {
+		"path": "audio/voice/ch3/ch3_v_40cef5f158.ogg",
+		"speaker": "staff_hale",
+		"voice": "am_onyx",
+		"speed": 0.94,
+		"fx": "dialogue",
+		"source_hash": "8b945ae07a82621e531c5b45c0a8ab21c31a57ca"
 	},
 	"ch3_v_4396096a84": {
 		"path": "audio/voice/ch3/ch3_v_4396096a84.ogg",
@@ -2955,6 +3051,22 @@
 				"source_hash": "c10e76e3f7132670698b678341cb1b27d4df8664"
 			}
 		}
+	},
+	"ch3_v_49dc681b53": {
+		"path": "audio/voice/ch3/ch3_v_49dc681b53.ogg",
+		"speaker": "narrator",
+		"voice": "en_US-ljspeech-high",
+		"speed": 0.92,
+		"fx": "narration",
+		"source_hash": "f1f8a36ca84704b8dc525020e439e95cf006cb11"
+	},
+	"ch3_v_4ad642167e": {
+		"path": "audio/voice/ch3/ch3_v_4ad642167e.ogg",
+		"speaker": "narrator",
+		"voice": "en_US-ljspeech-high",
+		"speed": 0.92,
+		"fx": "narration",
+		"source_hash": "81f0e7e7a93921c7cd0b109739ab896c24736322"
 	},
 	"ch3_v_4b4f235feb": {
 		"path": "audio/voice/ch3/ch3_v_4b4f235feb.ogg",
@@ -3044,6 +3156,14 @@
 		"fx": "narration",
 		"source_hash": "e57bf9b59328b4d7bc7bc3591743dbd86ac5836f"
 	},
+	"ch3_v_5ad64b1e03": {
+		"path": "audio/voice/ch3/ch3_v_5ad64b1e03.ogg",
+		"speaker": "narrator",
+		"voice": "en_US-ljspeech-high",
+		"speed": 0.92,
+		"fx": "narration",
+		"source_hash": "796975d87836584535352073e2f09640d42ed91b"
+	},
 	"ch3_v_5c96b49ab9": {
 		"path": "audio/voice/ch3/ch3_v_5c96b49ab9.ogg",
 		"speaker": "engineer",
@@ -3060,6 +3180,14 @@
 		"fx": "dialogue",
 		"source_hash": "b6524fa302e466c9ecf44d3c5b90c5adb90ca66e"
 	},
+	"ch3_v_5cc55157af": {
+		"path": "audio/voice/ch3/ch3_v_5cc55157af.ogg",
+		"speaker": "narrator",
+		"voice": "en_US-ljspeech-high",
+		"speed": 0.92,
+		"fx": "narration",
+		"source_hash": "cd1aed3f83ff82c712a1c71ced5d801be78764fd"
+	},
 	"ch3_v_63fc907f5f": {
 		"path": "audio/voice/ch3/ch3_v_63fc907f5f.ogg",
 		"speaker": "narrator",
@@ -3067,6 +3195,14 @@
 		"speed": 0.92,
 		"fx": "narration",
 		"source_hash": "b05bfb2ec6207aaf673a7029ea1181bd1e989c7e"
+	},
+	"ch3_v_6972d22d25": {
+		"path": "audio/voice/ch3/ch3_v_6972d22d25.ogg",
+		"speaker": "narrator",
+		"voice": "en_US-ljspeech-high",
+		"speed": 0.92,
+		"fx": "narration",
+		"source_hash": "11cb0be038e0f56984ce777cf03ccea31516372d"
 	},
 	"ch3_v_6997c439df": {
 		"path": "audio/voice/ch3/ch3_v_6997c439df.ogg",
@@ -3315,6 +3451,14 @@
 		"speed": 0.94,
 		"fx": "dialogue",
 		"source_hash": "044b5d2ebdcc85663c4a3f0ab0d4f6bcf7fa273a"
+	},
+	"ch3_v_9e2c672267": {
+		"path": "audio/voice/ch3/ch3_v_9e2c672267.ogg",
+		"speaker": "narrator",
+		"voice": "en_US-ljspeech-high",
+		"speed": 0.92,
+		"fx": "narration",
+		"source_hash": "f302e47a6681f42ccd98d0cd5a6474b1aff99aa4"
 	},
 	"ch3_v_9e53217f66": {
 		"path": "audio/voice/ch3/ch3_v_9e53217f66.ogg",
@@ -4567,6 +4711,14 @@
 		"speed": 0.92,
 		"fx": "narration",
 		"source_hash": "c4ac4f89fa18f49d3fc1f322aafcdb154b3c9897"
+	},
+	"ch4_v_dfe7e197d8": {
+		"path": "audio/voice/ch4/ch4_v_dfe7e197d8.ogg",
+		"speaker": "staff_hale",
+		"voice": "am_onyx",
+		"speed": 0.94,
+		"fx": "dialogue",
+		"source_hash": "7f1057fa042efa0dfa68a41d75d6f1d487365526"
 	},
 	"ch4_v_e1f7218853": {
 		"path": "audio/voice/ch4/ch4_v_e1f7218853.ogg",
