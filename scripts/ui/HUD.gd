@@ -20,6 +20,7 @@ var _subtitle: Label
 var _subtitle_box: StyleBoxFlat
 var _subtitle_speaker: String = ""
 var _subtitle_line: String = ""
+var _compass: ObjectiveCompass
 
 const SUBTITLE_FONT_SIZE: int = 24
 
@@ -59,12 +60,16 @@ func _ready() -> void:
 			_update_objective_line())
 	_prompt.text = ""
 	_update_clock()
+	_compass = ObjectiveCompass.new()
+	_compass.main = get_parent()
+	$Root.add_child(_compass)
 
 
 ## Hides the crosshair and prompt while a panel or menu is open.
 func set_world_hud_visible(shown: bool) -> void:
 	_crosshair.visible = shown
 	_prompt.visible = shown
+	_compass.set_world_visible(shown)
 	_place_subtitle(not shown)
 
 
@@ -127,6 +132,11 @@ func _on_objective_changed(_objective_id: String, text: String) -> void:
 func _update_objective_line() -> void:
 	var shown: bool = not objective_text.is_empty() and not Settings.get_value("objective_checklist")
 	_objective.text = "Objective: " + objective_text if shown else ""
+
+
+## The pointer toward the objective (shown briefly, and again when stuck).
+func get_objective_compass() -> ObjectiveCompass:
+	return _compass
 
 
 ## Text of the bottom-left objective line as shown ("" when hidden), for tests.
