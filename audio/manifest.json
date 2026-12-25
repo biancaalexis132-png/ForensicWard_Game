@@ -2045,6 +2045,102 @@
 			"text": "Today the patients still need you. But somewhere in the hospital's records, a stretch of night has gone missing, and someone has to ask why."
 		},
 		{
+			"file": "audio/voice/ch2/ch2_sc_hours_01.ogg",
+			"category": "narration",
+			"duration_seconds": 6.902,
+			"ids": [
+				"ch2_sc_hours_01"
+			],
+			"integration_status": "integrated",
+			"license": "LJ Speech dataset: public domain (upstream MODEL_CARD); Piper vits-piper-en_US-ljspeech-high model source attribution retained; Sherpa-ONNX runtime Apache-2.0. The owner-approved recap narrator voice; no voice cloning.",
+			"location": "story_scene",
+			"review_status": "pending_listening_review",
+			"sha256": "21a6cd878ba352e011810cb55657ba814daa921319af023596ddd7b92daf3587",
+			"source": "Piper 'en_US-ljspeech-high' via Sherpa-ONNX (owner-approved narrator voice) speed 0.92, fx 'narration' (tools/audio/generate_voice.py)",
+			"speaker": "narrator",
+			"text": "Some of the gap is only clocks that never agreed. The rest of the missing hours, the records cannot account for."
+		},
+		{
+			"file": "audio/voice/ch2/ch2_sc_hours_02.ogg",
+			"category": "narration",
+			"duration_seconds": 5.894,
+			"ids": [
+				"ch2_sc_hours_02"
+			],
+			"integration_status": "integrated",
+			"license": "LJ Speech dataset: public domain (upstream MODEL_CARD); Piper vits-piper-en_US-ljspeech-high model source attribution retained; Sherpa-ONNX runtime Apache-2.0. The owner-approved recap narrator voice; no voice cloning.",
+			"location": "story_scene",
+			"review_status": "pending_listening_review",
+			"sha256": "882997f55c2d58bf62d9eca5825aff058c58efbcd38687f6e50457a370062b93",
+			"source": "Piper 'en_US-ljspeech-high' via Sherpa-ONNX (owner-approved narrator voice) speed 0.92, fx 'narration' (tools/audio/generate_voice.py)",
+			"speaker": "narrator",
+			"text": "The analyst will not fill the gap with a guess, and neither will you. It goes into the record as missing."
+		},
+		{
+			"file": "audio/voice/ch2/ch2_sc_lobby_01.ogg",
+			"category": "narration",
+			"duration_seconds": 7.639,
+			"ids": [
+				"ch2_sc_lobby_01"
+			],
+			"integration_status": "integrated",
+			"license": "LJ Speech dataset: public domain (upstream MODEL_CARD); Piper vits-piper-en_US-ljspeech-high model source attribution retained; Sherpa-ONNX runtime Apache-2.0. The owner-approved recap narrator voice; no voice cloning.",
+			"location": "story_scene",
+			"review_status": "pending_listening_review",
+			"sha256": "9e41be5f94d46d02bb0dc9d71fb71c2d0227cb9bce2c67c61c39d598004e0f10",
+			"source": "Piper 'en_US-ljspeech-high' via Sherpa-ONNX (owner-approved narrator voice) speed 0.92, fx 'narration' (tools/audio/generate_voice.py)",
+			"speaker": "narrator",
+			"text": "The lift lobby doors were shut, latched, and reading locked. When you turn back, the right-hand door stands a few centimetres open."
+		},
+		{
+			"file": "audio/voice/ch2/ch2_sc_lobby_02.ogg",
+			"category": "narration",
+			"duration_seconds": 8.213,
+			"ids": [
+				"ch2_sc_lobby_02"
+			],
+			"integration_status": "integrated",
+			"license": "LJ Speech dataset: public domain (upstream MODEL_CARD); Piper vits-piper-en_US-ljspeech-high model source attribution retained; Sherpa-ONNX runtime Apache-2.0. The owner-approved recap narrator voice; no voice cloning.",
+			"location": "story_scene",
+			"review_status": "pending_listening_review",
+			"sha256": "9d970bac88f5f7aaf957bd49d4089bc5a8bc1de7b0853eb3d0104a82ead0b326",
+			"source": "Piper 'en_US-ljspeech-high' via Sherpa-ONNX (owner-approved narrator voice) speed 0.92, fx 'narration' (tools/audio/generate_voice.py)",
+			"speaker": "narrator",
+			"text": "Nobody passed you that you saw. But nobody watched the doors the whole time, either. The work orders come before any conclusion."
+		},
+		{
+			"file": "audio/voice/ch2/ch2_sc_mara_01.ogg",
+			"category": "narration",
+			"duration_seconds": 9.706,
+			"ids": [
+				"ch2_sc_mara_01"
+			],
+			"integration_status": "integrated",
+			"license": "LJ Speech dataset: public domain (upstream MODEL_CARD); Piper vits-piper-en_US-ljspeech-high model source attribution retained; Sherpa-ONNX runtime Apache-2.0. The owner-approved recap narrator voice; no voice cloning.",
+			"location": "story_scene",
+			"review_status": "pending_listening_review",
+			"sha256": "96caeb28016f25a1f16e14251d12f5a72dc0d2966f97acfde525bc69b14182cf",
+			"source": "Piper 'en_US-ljspeech-high' via Sherpa-ONNX (owner-approved narrator voice) speed 0.92, fx 'narration' (tools/audio/generate_voice.py)",
+			"speaker": "narrator",
+			"text": "Mara's question is about her aunt's record from 1988. One copy is dated the twelfth of October. The archive copy says the fourteenth."
+		},
+		{
+			"file": "audio/voice/ch2/ch2_sc_mara_02.ogg",
+			"category": "narration",
+			"duration_seconds": 8.29,
+			"ids": [
+				"ch2_sc_mara_02"
+			],
+			"integration_status": "integrated",
+			"license": "LJ Speech dataset: public domain (upstream MODEL_CARD); Piper vits-piper-en_US-ljspeech-high model source attribution retained; Sherpa-ONNX runtime Apache-2.0. The owner-approved recap narrator voice; no voice cloning.",
+			"location": "story_scene",
+			"review_status": "pending_listening_review",
+			"sha256": "7f52576516200f875e0ca117db95ed400ac0ba48ca8b4633b80f8dff1f68ff1e",
+			"source": "Piper 'en_US-ljspeech-high' via Sherpa-ONNX (owner-approved narrator voice) speed 0.92, fx 'narration' (tools/audio/generate_voice.py)",
+			"speaker": "narrator",
+			"text": "Her assessment stays in her notes. Her question goes to Records. Keeping the two apart is how both get taken seriously."
+		},
+		{
 			"file": "audio/voice/ch2/ch2_v_0112ade4ec.ogg",
 			"category": "dialogue",
 			"duration_seconds": 6.616,
@@ -6401,6 +6497,70 @@
 			"text": "Security Director Marcus Hale has approved one inspection, with escorts, a mapped route and a way back. You are going with them."
 		},
 		{
+			"file": "audio/voice/ch3/ch3_sc_route_01.ogg",
+			"category": "narration",
+			"duration_seconds": 5.843,
+			"ids": [
+				"ch3_sc_route_01"
+			],
+			"integration_status": "integrated",
+			"license": "LJ Speech dataset: public domain (upstream MODEL_CARD); Piper vits-piper-en_US-ljspeech-high model source attribution retained; Sherpa-ONNX runtime Apache-2.0. The owner-approved recap narrator voice; no voice cloning.",
+			"location": "story_scene",
+			"review_status": "pending_listening_review",
+			"sha256": "f954f3a1f58e726e431a120f3774e78bc6ab153c3f0c32b16d31ba667ed82726",
+			"source": "Piper 'en_US-ljspeech-high' via Sherpa-ONNX (owner-approved narrator voice) speed 0.92, fx 'narration' (tools/audio/generate_voice.py)",
+			"speaker": "narrator",
+			"text": "On the way back, a junction marker you already logged on the way in. The corridor never turned."
+		},
+		{
+			"file": "audio/voice/ch3/ch3_sc_route_02.ogg",
+			"category": "narration",
+			"duration_seconds": 7.673,
+			"ids": [
+				"ch3_sc_route_02"
+			],
+			"integration_status": "integrated",
+			"license": "LJ Speech dataset: public domain (upstream MODEL_CARD); Piper vits-piper-en_US-ljspeech-high model source attribution retained; Sherpa-ONNX runtime Apache-2.0. The owner-approved recap narrator voice; no voice cloning.",
+			"location": "story_scene",
+			"review_status": "pending_listening_review",
+			"sha256": "29d78fb184d17564d58e94a41b77758bf5df5e283d2803c136011594c98907c0",
+			"source": "Piper 'en_US-ljspeech-high' via Sherpa-ONNX (owner-approved narrator voice) speed 0.92, fx 'narration' (tools/audio/generate_voice.py)",
+			"speaker": "narrator",
+			"text": "Two areas on the old plans share a label, which could explain it. You write down both readings and hold for dispatch."
+		},
+		{
+			"file": "audio/voice/ch3/ch3_sc_threshold_01.ogg",
+			"category": "narration",
+			"duration_seconds": 6.656,
+			"ids": [
+				"ch3_sc_threshold_01"
+			],
+			"integration_status": "integrated",
+			"license": "LJ Speech dataset: public domain (upstream MODEL_CARD); Piper vits-piper-en_US-ljspeech-high model source attribution retained; Sherpa-ONNX runtime Apache-2.0. The owner-approved recap narrator voice; no voice cloning.",
+			"location": "story_scene",
+			"review_status": "pending_listening_review",
+			"sha256": "eb9f2074245ff65502c67eff4d034bf46ae09390d5fb128588c08e3eca6a99ef",
+			"source": "Piper 'en_US-ljspeech-high' via Sherpa-ONNX (owner-approved narrator voice) speed 0.92, fx 'narration' (tools/audio/generate_voice.py)",
+			"speaker": "narrator",
+			"text": "Facilities clears the circuit, and the sealed corridor opens onto a level no one has worked in for decades."
+		},
+		{
+			"file": "audio/voice/ch3/ch3_sc_threshold_02.ogg",
+			"category": "narration",
+			"duration_seconds": 8.408,
+			"ids": [
+				"ch3_sc_threshold_02"
+			],
+			"integration_status": "integrated",
+			"license": "LJ Speech dataset: public domain (upstream MODEL_CARD); Piper vits-piper-en_US-ljspeech-high model source attribution retained; Sherpa-ONNX runtime Apache-2.0. The owner-approved recap narrator voice; no voice cloning.",
+			"location": "story_scene",
+			"review_status": "pending_listening_review",
+			"sha256": "e7fe865a56cc8f0e51c26a6e3fe31b373f105b4130c12b5ea760442430f5ea3f",
+			"source": "Piper 'en_US-ljspeech-high' via Sherpa-ONNX (owner-approved narrator voice) speed 0.92, fx 'narration' (tools/audio/generate_voice.py)",
+			"speaker": "narrator",
+			"text": "A stencil reads Lower Level B. The old plan calls it W0-B. Hale's rule is simple: stay on the marked route."
+		},
+		{
 			"file": "audio/voice/ch3/ch3_v_01ed2d480f.ogg",
 			"category": "dialogue",
 			"duration_seconds": 3.369,
@@ -8645,6 +8805,102 @@
 			"text": "Now Ashcroft wants it written down. What goes into the official record will decide what anyone is allowed to believe."
 		},
 		{
+			"file": "audio/voice/ch4/ch4_sc_brief_01.ogg",
+			"category": "narration",
+			"duration_seconds": 7.658,
+			"ids": [
+				"ch4_sc_brief_01"
+			],
+			"integration_status": "integrated",
+			"license": "LJ Speech dataset: public domain (upstream MODEL_CARD); Piper vits-piper-en_US-ljspeech-high model source attribution retained; Sherpa-ONNX runtime Apache-2.0. The owner-approved recap narrator voice; no voice cloning.",
+			"location": "story_scene",
+			"review_status": "pending_listening_review",
+			"sha256": "377aaadf53f0855fdd5db09c14b8e8b9bba81fa981b326d2db78899aeb42729e",
+			"source": "Piper 'en_US-ljspeech-high' via Sherpa-ONNX (owner-approved narrator voice) speed 0.92, fx 'narration' (tools/audio/generate_voice.py)",
+			"speaker": "narrator",
+			"text": "One corridor, one straight walk out and back. Two survey teams, two sheets, and nobody copies from anybody."
+		},
+		{
+			"file": "audio/voice/ch4/ch4_sc_brief_02.ogg",
+			"category": "narration",
+			"duration_seconds": 5.508,
+			"ids": [
+				"ch4_sc_brief_02"
+			],
+			"integration_status": "integrated",
+			"license": "LJ Speech dataset: public domain (upstream MODEL_CARD); Piper vits-piper-en_US-ljspeech-high model source attribution retained; Sherpa-ONNX runtime Apache-2.0. The owner-approved recap narrator voice; no voice cloning.",
+			"location": "story_scene",
+			"review_status": "pending_listening_review",
+			"sha256": "11ea98bb406c43f77b18a290f53d63f7f9b0a8536108faa7469b26438e79c06c",
+			"source": "Piper 'en_US-ljspeech-high' via Sherpa-ONNX (owner-approved narrator voice) speed 0.92, fx 'narration' (tools/audio/generate_voice.py)",
+			"speaker": "narrator",
+			"text": "The stop word is hold. Anyone says it, everyone stops, and everyone comes out."
+		},
+		{
+			"file": "audio/voice/ch4/ch4_sc_paper_01.ogg",
+			"category": "narration",
+			"duration_seconds": 8.692,
+			"ids": [
+				"ch4_sc_paper_01"
+			],
+			"integration_status": "integrated",
+			"license": "LJ Speech dataset: public domain (upstream MODEL_CARD); Piper vits-piper-en_US-ljspeech-high model source attribution retained; Sherpa-ONNX runtime Apache-2.0. The owner-approved recap narrator voice; no voice cloning.",
+			"location": "story_scene",
+			"review_status": "pending_listening_review",
+			"sha256": "3fcaf9ef6979a666afe7bbab7503e6e26b8650e60a4927e5872c7b3bb6c27af6",
+			"source": "Piper 'en_US-ljspeech-high' via Sherpa-ONNX (owner-approved narrator voice) speed 0.92, fx 'narration' (tools/audio/generate_voice.py)",
+			"speaker": "narrator",
+			"text": "The outside reviewer has checked the retained originals, allowing for every known display error. The order of events still contradicts itself."
+		},
+		{
+			"file": "audio/voice/ch4/ch4_sc_paper_02.ogg",
+			"category": "narration",
+			"duration_seconds": 5.492,
+			"ids": [
+				"ch4_sc_paper_02"
+			],
+			"integration_status": "integrated",
+			"license": "LJ Speech dataset: public domain (upstream MODEL_CARD); Piper vits-piper-en_US-ljspeech-high model source attribution retained; Sherpa-ONNX runtime Apache-2.0. The owner-approved recap narrator voice; no voice cloning.",
+			"location": "story_scene",
+			"review_status": "pending_listening_review",
+			"sha256": "1c9fcd26e9c245fee336d1c2d7bdefc60882b53ea15d8d50aa4bf5f5edd370c7",
+			"source": "Piper 'en_US-ljspeech-high' via Sherpa-ONNX (owner-approved narrator voice) speed 0.92, fx 'narration' (tools/audio/generate_voice.py)",
+			"speaker": "narrator",
+			"text": "Nobody can make the versions agree without throwing one away. So nobody throws one away."
+		},
+		{
+			"file": "audio/voice/ch4/ch4_sc_repeat_01.ogg",
+			"category": "narration",
+			"duration_seconds": 7.745,
+			"ids": [
+				"ch4_sc_repeat_01"
+			],
+			"integration_status": "integrated",
+			"license": "LJ Speech dataset: public domain (upstream MODEL_CARD); Piper vits-piper-en_US-ljspeech-high model source attribution retained; Sherpa-ONNX runtime Apache-2.0. The owner-approved recap narrator voice; no voice cloning.",
+			"location": "story_scene",
+			"review_status": "pending_listening_review",
+			"sha256": "7bf0bf375188c4c3f2cba25163315ce458b16073b51e92e91b500a1d16a14ce0",
+			"source": "Piper 'en_US-ljspeech-high' via Sherpa-ONNX (owner-approved narrator voice) speed 0.92, fx 'narration' (tools/audio/generate_voice.py)",
+			"speaker": "narrator",
+			"text": "A straight corridor with no turns. Then the junction marker, and a damaged panel the team has already passed."
+		},
+		{
+			"file": "audio/voice/ch4/ch4_sc_repeat_02.ogg",
+			"category": "narration",
+			"duration_seconds": 9.069,
+			"ids": [
+				"ch4_sc_repeat_02"
+			],
+			"integration_status": "integrated",
+			"license": "LJ Speech dataset: public domain (upstream MODEL_CARD); Piper vits-piper-en_US-ljspeech-high model source attribution retained; Sherpa-ONNX runtime Apache-2.0. The owner-approved recap narrator voice; no voice cloning.",
+			"location": "story_scene",
+			"review_status": "pending_listening_review",
+			"sha256": "7bb5046af168c1b35850d926f882c269ee2597b75430e2f9573bb19ad176b28d",
+			"source": "Piper 'en_US-ljspeech-high' via Sherpa-ONNX (owner-approved narrator voice) speed 0.92, fx 'narration' (tools/audio/generate_voice.py)",
+			"speaker": "narrator",
+			"text": "Someone says hold. Both teams stop, and both sheets record the same panel twice. It is logged as observed, and unverified."
+		},
+		{
 			"file": "audio/voice/ch4/ch4_v_005d948389.ogg",
 			"category": "narration",
 			"duration_seconds": 5.518,
@@ -10585,6 +10841,70 @@
 			"source": "Piper 'en_US-ljspeech-high' via Sherpa-ONNX (owner-approved narrator voice) speed 0.92, fx 'narration' (tools/audio/generate_voice.py)",
 			"speaker": "narrator",
 			"text": "One more inspection has been authorized. After it, you will have to decide what Ashcroft does with what it knows."
+		},
+		{
+			"file": "audio/voice/ch5/ch5_sc_care_01.ogg",
+			"category": "narration",
+			"duration_seconds": 6.649,
+			"ids": [
+				"ch5_sc_care_01"
+			],
+			"integration_status": "integrated",
+			"license": "LJ Speech dataset: public domain (upstream MODEL_CARD); Piper vits-piper-en_US-ljspeech-high model source attribution retained; Sherpa-ONNX runtime Apache-2.0. The owner-approved recap narrator voice; no voice cloning.",
+			"location": "story_scene",
+			"review_status": "pending_listening_review",
+			"sha256": "b554c8dca4c120afe474f5db22ca1960781f38a73487e6b0bd8acbc0a35bff13",
+			"source": "Piper 'en_US-ljspeech-high' via Sherpa-ONNX (owner-approved narrator voice) speed 0.92, fx 'narration' (tools/audio/generate_voice.py)",
+			"speaker": "narrator",
+			"text": "Upstairs, a patient has questions about their plan, and a follow-up is due before the evening handoff."
+		},
+		{
+			"file": "audio/voice/ch5/ch5_sc_care_02.ogg",
+			"category": "narration",
+			"duration_seconds": 3.379,
+			"ids": [
+				"ch5_sc_care_02"
+			],
+			"integration_status": "integrated",
+			"license": "LJ Speech dataset: public domain (upstream MODEL_CARD); Piper vits-piper-en_US-ljspeech-high model source attribution retained; Sherpa-ONNX runtime Apache-2.0. The owner-approved recap narrator voice; no voice cloning.",
+			"location": "story_scene",
+			"review_status": "pending_listening_review",
+			"sha256": "beae78a847aaecaa87b627c6a24c694825497fdd0d27c518f43349c2a557d0b1",
+			"source": "Piper 'en_US-ljspeech-high' via Sherpa-ONNX (owner-approved narrator voice) speed 0.92, fx 'narration' (tools/audio/generate_voice.py)",
+			"speaker": "narrator",
+			"text": "The basement can wait. The people on the ward cannot."
+		},
+		{
+			"file": "audio/voice/ch5/ch5_sc_room_01.ogg",
+			"category": "narration",
+			"duration_seconds": 7.994,
+			"ids": [
+				"ch5_sc_room_01"
+			],
+			"integration_status": "integrated",
+			"license": "LJ Speech dataset: public domain (upstream MODEL_CARD); Piper vits-piper-en_US-ljspeech-high model source attribution retained; Sherpa-ONNX runtime Apache-2.0. The owner-approved recap narrator voice; no voice cloning.",
+			"location": "story_scene",
+			"review_status": "pending_listening_review",
+			"sha256": "75fae9228bb639754888a9033b428c89ca56a4b56d7edad536fb99a77bf4df5c",
+			"source": "Piper 'en_US-ljspeech-high' via Sherpa-ONNX (owner-approved narrator voice) speed 0.92, fx 'narration' (tools/audio/generate_voice.py)",
+			"speaker": "narrator",
+			"text": "Two recordings of the same inner door, over what looks like the same minutes. In one, it is shut. In the other, it stands open."
+		},
+		{
+			"file": "audio/voice/ch5/ch5_sc_room_02.ogg",
+			"category": "narration",
+			"duration_seconds": 7.524,
+			"ids": [
+				"ch5_sc_room_02"
+			],
+			"integration_status": "integrated",
+			"license": "LJ Speech dataset: public domain (upstream MODEL_CARD); Piper vits-piper-en_US-ljspeech-high model source attribution retained; Sherpa-ONNX runtime Apache-2.0. The owner-approved recap narrator voice; no voice cloning.",
+			"location": "story_scene",
+			"review_status": "pending_listening_review",
+			"sha256": "67033c9b77b70153b2e17444d0f02f058142ab99634cd12b4631862a3750fa87",
+			"source": "Piper 'en_US-ljspeech-high' via Sherpa-ONNX (owner-approved narrator voice) speed 0.92, fx 'narration' (tools/audio/generate_voice.py)",
+			"speaker": "narrator",
+			"text": "Nobody opens that door to find out. Everyone who went down comes back up, and the recordings are sealed for the analyst."
 		},
 		{
 			"file": "audio/voice/ch5/ch5_v_02ed017586.ogg",

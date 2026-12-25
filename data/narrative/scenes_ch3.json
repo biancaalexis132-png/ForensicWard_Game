@@ -1,0 +1,46 @@
+{
+	"schema_version": "0.1",
+	"chapter": "ch3",
+	"provisional": false,
+	"_note": "Narration for Chapter 3's story scenes (cutscenes with trigger story_beat): cs_ch03_scene_threshold, cs_ch03_scene_route. Each recalls only what the player has just seen or been told in that chapter, keeps patient care separate from the records inquiry, and states no diagnosis or unexplained event as fact. Written 2026-12-25 to continue the owner's \"make even better\" request; the owner approved the wording (\"i approve continue\", 2026-12-25 20:19 UTC). Line IDs are stable: never reuse an ID for different wording.",
+	"clinical_review_status": "NOT_CLINICAL",
+	"speakers": {
+		"narrator": ""
+	},
+	"scenes": [
+		{
+			"id": "ch3_scene_threshold",
+			"beat": "Facilities clears the isolated circuit and the sealed corridor opens",
+			"location": "story_scene",
+			"lines": [
+				{
+					"id": "ch3_sc_threshold_01",
+					"speaker": "narrator",
+					"text": "Facilities clears the circuit, and the sealed corridor opens onto a level no one has worked in for decades."
+				},
+				{
+					"id": "ch3_sc_threshold_02",
+					"speaker": "narrator",
+					"text": "A stencil reads Lower Level B. The old plan calls it W0-B. Hale's rule is simple: stay on the marked route."
+				}
+			]
+		},
+		{
+			"id": "ch3_scene_route",
+			"beat": "Heading back, the team meets a junction marker it already logged",
+			"location": "story_scene",
+			"lines": [
+				{
+					"id": "ch3_sc_route_01",
+					"speaker": "narrator",
+					"text": "On the way back, a junction marker you already logged on the way in. The corridor never turned."
+				},
+				{
+					"id": "ch3_sc_route_02",
+					"speaker": "narrator",
+					"text": "Two areas on the old plans share a label, which could explain it. You write down both readings and hold for dispatch."
+				}
+			]
+		}
+	]
+}
