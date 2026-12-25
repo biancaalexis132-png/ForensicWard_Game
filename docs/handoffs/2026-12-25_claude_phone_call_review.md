@@ -6,7 +6,7 @@
 
 **Why:** this gives the player a real decision between documenting Elias and comparing records. It's a confidentiality judgement, in the same style as the game's other refused-choice scenes. Nothing supernatural is involved, and there are no clinical effects.
 
-## Lines (all new, PENDING your clinical review)
+## Lines (all new; APPROVED by Bi, 2026-12-25 04:42 UTC)
 
 | # | Where | Text |
 |---|---|---|
@@ -22,4 +22,4 @@
 
 **Clinical point to check:** the scene assumes the usual rule that staff can't even confirm a patient is on the ward without the patient's consent.
 
-To reply, say "approve", or give the line numbers to change.
+**Outcome:** Bi replied "approved" on 2026-12-25 at 04:42 UTC. All 9 lines and the confidentiality rule are approved as written.

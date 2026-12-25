@@ -1589,6 +1589,54 @@
 			"text": "The charge nurse is expecting you at the nursing station. Start there."
 		},
 		{
+			"file": "audio/voice/ch1/ch1_v_0380f52e7c.ogg",
+			"category": "narration",
+			"duration_seconds": 8.877,
+			"ids": [
+				"ch1_v_0380f52e7c"
+			],
+			"integration_status": "integrated",
+			"license": "LJ Speech dataset: public domain (upstream MODEL_CARD); Piper vits-piper-en_US-ljspeech-high model source attribution retained; Sherpa-ONNX runtime Apache-2.0. The owner-approved recap narrator voice; no voice cloning.",
+			"location": "CH1 in-game panels and interviews",
+			"review_status": "pending_listening_review",
+			"sha256": "51a36fb796ec882a2bc7a682426a0dbcd8480a35e96a7d26ba4de2da751e0261",
+			"source": "Piper 'en_US-ljspeech-high' via Sherpa-ONNX (owner-approved narrator voice) speed 0.92, fx 'narration' (tools/audio/generate_voice.py)",
+			"speaker": "narrator",
+			"text": "You explain that you can't confirm who is on the ward, take her name and number, and promise the message will reach the right people. You leave a note for Naomi."
+		},
+		{
+			"file": "audio/voice/ch1/ch1_v_0798ad3d40.ogg",
+			"category": "narration",
+			"duration_seconds": 1.602,
+			"ids": [
+				"ch1_v_0798ad3d40"
+			],
+			"integration_status": "integrated",
+			"license": "LJ Speech dataset: public domain (upstream MODEL_CARD); Piper vits-piper-en_US-ljspeech-high model source attribution retained; Sherpa-ONNX runtime Apache-2.0. The owner-approved recap narrator voice; no voice cloning.",
+			"location": "CH1 in-game panels and interviews",
+			"review_status": "pending_listening_review",
+			"sha256": "19692dc04461c6119bd9fd0fb1be12268c0f638339d8f72bd7228da0f078cc03",
+			"source": "Piper 'en_US-ljspeech-high' via Sherpa-ONNX (owner-approved narrator voice) speed 0.92, fx 'narration' (tools/audio/generate_voice.py)",
+			"speaker": "narrator",
+			"text": "The phone is quiet now."
+		},
+		{
+			"file": "audio/voice/ch1/ch1_v_2769620816.ogg",
+			"category": "narration",
+			"duration_seconds": 8.314,
+			"ids": [
+				"ch1_v_2769620816"
+			],
+			"integration_status": "integrated",
+			"license": "LJ Speech dataset: public domain (upstream MODEL_CARD); Piper vits-piper-en_US-ljspeech-high model source attribution retained; Sherpa-ONNX runtime Apache-2.0. The owner-approved recap narrator voice; no voice cloning.",
+			"location": "CH1 in-game panels and interviews",
+			"review_status": "pending_listening_review",
+			"sha256": "3e5650988ce5bf1206895d009896b4374da83cbd232bacc7c03d786b67a73b5f",
+			"source": "Piper 'en_US-ljspeech-high' via Sherpa-ONNX (owner-approved narrator voice) speed 0.92, fx 'narration' (tools/audio/generate_voice.py)",
+			"speaker": "narrator",
+			"text": "She sounds tired, but agrees to try again. His privacy is kept, though she hangs up not knowing if anyone will tell him she called."
+		},
+		{
 			"file": "audio/voice/ch1/ch1_v_2e722d1e12.ogg",
 			"category": "dialogue",
 			"duration_seconds": 8.0,
@@ -1669,6 +1717,22 @@
 			"text": "A structured bedside motor and medical assessment becomes available; no diagnosis is automatically confirmed."
 		},
 		{
+			"file": "audio/voice/ch1/ch1_v_5f3f6d43a3.ogg",
+			"category": "narration",
+			"duration_seconds": 10.991,
+			"ids": [
+				"ch1_v_5f3f6d43a3"
+			],
+			"integration_status": "integrated",
+			"license": "LJ Speech dataset: public domain (upstream MODEL_CARD); Piper vits-piper-en_US-ljspeech-high model source attribution retained; Sherpa-ONNX runtime Apache-2.0. The owner-approved recap narrator voice; no voice cloning.",
+			"location": "CH1 in-game panels and interviews",
+			"review_status": "pending_listening_review",
+			"sha256": "e89446085cd13d35f3fa75ccd5bfc71ee0d3855d2020ca7f6f0c42a852e0f835",
+			"source": "Piper 'en_US-ljspeech-high' via Sherpa-ONNX (owner-approved narrator voice) speed 0.92, fx 'narration' (tools/audio/generate_voice.py)",
+			"speaker": "narrator",
+			"text": "Nobody else is free, so you pick up. Switchboard puts a caller through: a woman who says she is Elias Ward's sister. She asks whether he is on this ward, and how he is doing."
+		},
+		{
 			"file": "audio/voice/ch1/ch1_v_644ddc544a.ogg",
 			"category": "dialogue",
 			"duration_seconds": 5.162,
@@ -1699,6 +1763,22 @@
 			"source": "Piper 'en_US-ljspeech-high' via Sherpa-ONNX (owner-approved narrator voice) speed 0.92, fx 'narration' (tools/audio/generate_voice.py)",
 			"speaker": "narrator",
 			"text": "The patient remains silent. Nursing reports reduced intake; intake chart review is available."
+		},
+		{
+			"file": "audio/voice/ch1/ch1_v_8bfcd4bc6e.ogg",
+			"category": "dialogue",
+			"duration_seconds": 6.443,
+			"ids": [
+				"ch1_v_8bfcd4bc6e"
+			],
+			"integration_status": "integrated",
+			"license": "Generated offline with Kokoro-82M v1.0 (Apache-2.0) via kokoro-onnx (MIT); phonemized at generation time by espeak-ng (GPL-3.0, bundled by espeakng-loader), which is not distributed with the game. Stock synthetic voice, not cloned from a real person.",
+			"location": "CH1 in-game panels and interviews",
+			"review_status": "pending_listening_review",
+			"sha256": "9ad3811b5e6cdda7735169baaf36fb2889f1201212ae7245859f754344601272",
+			"source": "Kokoro TTS voice 'af_sarah' speed 1.0, fx 'dialogue' (tools/audio/generate_voice.py)",
+			"speaker": "staff_bennett",
+			"text": "Thanks for taking that call. I've put the message in Elias's notes, so he can decide about contact when he's ready."
 		},
 		{
 			"file": "audio/voice/ch1/ch1_v_956fe95776.ogg",
@@ -1765,6 +1845,38 @@
 			"text": "No verbal response. An orderly closes the observation window."
 		},
 		{
+			"file": "audio/voice/ch1/ch1_v_ad4561ce2f.ogg",
+			"category": "narration",
+			"duration_seconds": 9.865,
+			"ids": [
+				"ch1_v_ad4561ce2f"
+			],
+			"integration_status": "integrated",
+			"license": "LJ Speech dataset: public domain (upstream MODEL_CARD); Piper vits-piper-en_US-ljspeech-high model source attribution retained; Sherpa-ONNX runtime Apache-2.0. The owner-approved recap narrator voice; no voice cloning.",
+			"location": "CH1 in-game panels and interviews",
+			"review_status": "pending_listening_review",
+			"sha256": "e2a9d3132506b5ea94219fab8064588cbfb3098f86fdbafc8d9c405245ac9fa6",
+			"source": "Piper 'en_US-ljspeech-high' via Sherpa-ONNX (owner-approved narrator voice) speed 0.92, fx 'narration' (tools/audio/generate_voice.py)",
+			"speaker": "narrator",
+			"text": "You stop yourself. You can't verify who she is, and Elias hasn't agreed to share anything about his care. Nothing about his assessment can go to a caller."
+		},
+		{
+			"file": "audio/voice/ch1/ch1_v_c040b9a832.ogg",
+			"category": "narration",
+			"duration_seconds": 3.837,
+			"ids": [
+				"ch1_v_c040b9a832"
+			],
+			"integration_status": "integrated",
+			"license": "LJ Speech dataset: public domain (upstream MODEL_CARD); Piper vits-piper-en_US-ljspeech-high model source attribution retained; Sherpa-ONNX runtime Apache-2.0. The owner-approved recap narrator voice; no voice cloning.",
+			"location": "CH1 in-game panels and interviews",
+			"review_status": "pending_listening_review",
+			"sha256": "54bbdef2c49316464f3de5d1bf3d7c71b3982d8a6fd186b1a5430f8179e918c5",
+			"source": "Piper 'en_US-ljspeech-high' via Sherpa-ONNX (owner-approved narrator voice) speed 0.92, fx 'narration' (tools/audio/generate_voice.py)",
+			"speaker": "narrator",
+			"text": "The phone is quiet. An extension list is taped beside it."
+		},
+		{
 			"file": "audio/voice/ch1/ch1_v_cea17c0644.ogg",
 			"category": "dialogue",
 			"duration_seconds": 3.755,
@@ -1795,6 +1907,22 @@
 			"source": "Piper 'en_US-ljspeech-high' via Sherpa-ONNX (owner-approved narrator voice) speed 0.92, fx 'narration' (tools/audio/generate_voice.py)",
 			"speaker": "narrator",
 			"text": "You note the bedside findings so far and return to general questions."
+		},
+		{
+			"file": "audio/voice/ch1/ch1_v_ff771b47b1.ogg",
+			"category": "narration",
+			"duration_seconds": 7.525,
+			"ids": [
+				"ch1_v_ff771b47b1"
+			],
+			"integration_status": "integrated",
+			"license": "LJ Speech dataset: public domain (upstream MODEL_CARD); Piper vits-piper-en_US-ljspeech-high model source attribution retained; Sherpa-ONNX runtime Apache-2.0. The owner-approved recap narrator voice; no voice cloning.",
+			"location": "CH1 in-game panels and interviews",
+			"review_status": "pending_listening_review",
+			"sha256": "f371c9d4b785f8b82bfe05080d9f8a37ca00c9d6a72ce15e22d736634b652fe2",
+			"source": "Piper 'en_US-ljspeech-high' via Sherpa-ONNX (owner-approved narrator voice) speed 0.92, fx 'narration' (tools/audio/generate_voice.py)",
+			"speaker": "narrator",
+			"text": "Even saying that he is on the ward is personal information. Without his consent, you can't confirm whether he is here at all."
 		},
 		{
 			"file": "audio/voice/ch1/female/ch1_b2_player_001.ogg",
