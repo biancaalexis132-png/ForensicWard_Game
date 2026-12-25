@@ -2,7 +2,7 @@
 	"schema_version": "0.1",
 	"chapter": "ch1",
 	"provisional": false,
-	"_note": "Narration for the New Game prologue cs_ch01_prologue, over the owner's painted Chapter 1 illustrations. Sets up who the player is, where they are and what is at stake, without revealing what Chapter 1 uncovers: no diagnosis, no Ward Zero, nothing unexplained shown as fact. Rewritten 2026-12-25 at the owner's request (the game opened with no story); the wording awaits the owner's review. The 2026-10-21 lines ch1_pro_01..05 are retired, and their IDs are never reused. Line IDs are stable: never reuse an ID for different wording.",
+	"_note": "Narration for the New Game prologue cs_ch01_prologue, over the owner's painted Chapter 1 illustrations. Sets up who the player is, where they are and what is at stake, without revealing what Chapter 1 uncovers: no diagnosis, no Ward Zero, nothing unexplained shown as fact. Rewritten 2026-12-25 at the owner's request (the game opened with no story); the owner approved the wording on 2026-12-25 (\"yes approve\", project thread \"Open the game with story cutscenes\"). The 2026-10-21 lines ch1_pro_01..05 are retired, and their IDs are never reused. Line IDs are stable: never reuse an ID for different wording.",
 	"clinical_review_status": "NOT_CLINICAL",
 	"speakers": {
 		"narrator": ""

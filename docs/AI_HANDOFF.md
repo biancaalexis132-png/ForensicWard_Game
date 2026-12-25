@@ -20,7 +20,7 @@ One row per branch that someone is working on. Claim the folders or files you wi
 
 | Workstream | Branch | Agent / session | Latest verified commit | Claimed files | State |
 |---|---|---|---|---|---|
-| Story cutscenes: painted, narrated New Game opening and chapter openings | `claude/story-cutscenes` (draft PR to `main`) | Claude Code (cloud) | `f3ba909` | `data/cutscenes/cs_ch01_prologue.json`, `cs_ch0[2-5]_title.json`, `cs_ch0[1-5]_static_gn.json`, `data/narrative/{prologue_ch1,opening_ch2..5}.json`, `assets/cutscenes/static_gn_v1/ch01_alt/`, new clips in `audio/voice/ch1..5/`, `audio/voice/voice_lines.json`, `audio/manifest.json`, `tools/cutscenes/import_static_graphic_novel.py`, `test_cutscene.gd`, `test_narration.gd`, `test_presentation.gd`, `tests/qa/test_cutscenes.py` | Full QA stages pass (see Log); wording awaits Bi |
+| Story cutscenes: painted, narrated New Game opening and chapter openings | `claude/story-cutscenes` (draft PR to `main`) | Claude Code (cloud) | `f3ba909` | `data/cutscenes/cs_ch01_prologue.json`, `cs_ch0[2-5]_title.json`, `cs_ch0[1-5]_static_gn.json`, `data/narrative/{prologue_ch1,opening_ch2..5}.json`, `assets/cutscenes/static_gn_v1/ch01_alt/`, new clips in `audio/voice/ch1..5/`, `audio/voice/voice_lines.json`, `audio/manifest.json`, `tools/cutscenes/import_static_graphic_novel.py`, `test_cutscene.gd`, `test_narration.gd`, `test_presentation.gd`, `tests/qa/test_cutscenes.py` | Approved by Bi 2026-12-25; ready for Bi to merge (#158) |
 | Live Naomi handover | `codex/live-naomi-handover` (#154) | Codex | `fb1919e` | `scripts/ui/InfoPanel.gd`, `scripts/tests/test_playtest_voice.gd` | CI passed, Mac visual and audio review pending |
 | Staff remember earlier choices | `claude/staff-remember-choices` (draft PR to `main`) | Claude Code (cloud) | see Log | `data/acknowledgements.json`, `scripts/narrative/Acknowledgements.gd`, `test_acknowledgements.gd`; 5 lines in `Character.gd` | Lines approved by Bi 2026-11-05 |
 | Elias meds and labs (approved by Bi 2026-11-05) | `claude/meds-labs-approved` (draft PR to `main`; #134 merged) | Claude Code (cloud) | see PR | `data/clinical_workups/*`, `scripts/clinical/ClinicalWorkup.gd`, `ClinicalOrders.result_for`, `scripts/tests/test_clinical_workup.gd` | Draft; locked in every build until approved. The "Flesh out the Elias encounter" session owns the encounter UI and `data/elias_encounter.json` |
@@ -690,6 +690,10 @@ Copy this block to the top of the log and fill every field. Write "none" rather 
 ```
 
 ## Log
+
+### 2026-12-25 03:20 UTC — Claude Code — #158 approved
+
+- Bi: "yes approve" (project thread "Open the game with story cutscenes", 03:17 UTC), answering whether the 14 narration lines and the fixed female protagonist in the art are fine. Notes updated; PR #158 marked ready for review. Bi merges. Next round in this thread: painted, subtitled story beats inside Chapter 1.
 
 ### 2026-12-25 later — Claude Code — #158 CI fix
 

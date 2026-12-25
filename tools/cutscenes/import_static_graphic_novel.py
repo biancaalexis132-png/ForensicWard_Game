@@ -81,7 +81,7 @@ def import_alternates(archive: zipfile.ZipFile, zip_name: str) -> None:
         "review_status": "OWNER_APPROVED_ART_REVIEW_ONLY_PLACEMENT",
         "art_approval": APPROVAL + " The seven alternate Chapter 1 illustrations come from the same package; "
             "the owner asked on 2026-12-25 for the game to open with these painted cutscenes and subtitles.",
-        "placement": "New Game prologue (cs_ch01_prologue), requested by the owner on 2026-12-25; the sequence awaits the owner's look in game.",
+        "placement": "New Game prologue (cs_ch01_prologue), requested by the owner on 2026-12-25; the owner approved the sequence, its narration and the fixed protagonist in the art on 2026-12-25.",
         "licence": "Owner-supplied generated illustrations from the owner's own package; tool and licence terms as recorded by the owner (not verified in this repository).",
         "warnings": [
             "Legible paperwork, dates, names, diagnoses and record numbers in the art are illustrative only, never clinical or story data or evidence.",
