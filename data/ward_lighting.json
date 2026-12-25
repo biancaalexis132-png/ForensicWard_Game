@@ -1,0 +1,26 @@
+{
+	"schema_version": 1,
+	"notes": "Room lighting by shift (WardLighting). Lights are grouped by the environment scene they belong to. 'energy' scales a light's built energy and its room's ceiling-panel glow and 'color' tints it. 'panel', if given, scales the ceiling-panel glow instead. Scenes not listed (the historic wing, Ward Zero) are never touched, so their own lighting and anomaly states stay as built. Cosmetic only.",
+	"day": {
+		"ambient_energy": 0.3,
+		"ambient_color": "#9ea8ad",
+		"scenes": {
+			"ENV_PsychiatristOffice": {"energy": 0.95, "color": "#ffe8cf"},
+			"ENV_RecordsArchive": {"energy": 0.9, "color": "#ffe4c2"},
+			"ENV_InterviewRoom_A": {"energy": 1.0, "color": "#eef3ff"}
+		}
+	},
+	"night": {
+		"ambient_energy": 0.13,
+		"ambient_color": "#7f8fa8",
+		"scenes": {
+			"ENV_ClinicalCorridor_20m": {"energy": 0.3, "panel": 0.5, "color": "#cfdcff"},
+			"ENV_NursingStation": {"energy": 0.8, "color": "#fff0dc"},
+			"ENV_PsychiatristOffice": {"energy": 0.22, "panel": 0.3, "color": "#ffd9b0"},
+			"ENV_RecordsArchive": {"energy": 0.18, "panel": 0.28, "color": "#ffd9b0"},
+			"ENV_InterviewRoom_A": {"energy": 0.3, "color": "#d6e2ff"},
+			"ENV_PatientRoom_01": {"energy": 0.1, "color": "#b9c8ff"},
+			"ENV_PatientRoom_02": {"energy": 0.1, "color": "#b9c8ff"}
+		}
+	}
+}
