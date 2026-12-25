@@ -46,6 +46,7 @@ const PROLOGUE: String = "PROLOGUE"
 const GAMEPLAY: String = "GAMEPLAY"
 const MILESTONE: String = "MILESTONE"
 const CHAPTER_RECAP: String = "CHAPTER_RECAP"
+const STORY_SCENE: String = "STORY_SCENE"
 const CHAPTER_COMPLETE: String = "CHAPTER_COMPLETE"
 
 var _presentation_state: String = GAMEPLAY
@@ -95,6 +96,10 @@ func _ready() -> void:
 	conversation_range.name = "ConversationRange"
 	conversation_range.target = _player
 	add_child(conversation_range)
+	var story_scenes: StoryScenes = StoryScenes.new()
+	story_scenes.name = "StoryScenes"
+	story_scenes.host = self
+	add_child(story_scenes)
 	var campus: CampusBackdrop = CampusBackdrop.new()
 	campus.name = "CampusBackdrop"
 	add_child(campus)
@@ -200,6 +205,12 @@ func _unhandled_input(event: InputEvent) -> void:
 		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 
 
+## True while a screen, the pause menu, the title or a zone transition holds the
+## player: story scenes (StoryScenes) wait until it is false.
+func is_presentation_busy() -> bool:
+	return _is_ui_open() or _zones.in_transition
+
+
 func _is_ui_open() -> bool:
 	return _top_panel() != null or _pause_menu.is_open or _title.is_open
 
@@ -298,7 +309,12 @@ func _derive_presentation_state() -> String:
 	if _title.is_open:
 		return TITLE
 	if _cutscene.is_open:
-		return CHAPTER_RECAP if _cutscene.get_trigger_kind() == "chapter_complete" else PROLOGUE
+		match _cutscene.get_trigger_kind():
+			"chapter_complete":
+				return CHAPTER_RECAP
+			"story_beat":
+				return STORY_SCENE
+		return PROLOGUE
 	if _milestones.is_open:
 		return MILESTONE
 	if _chapter_complete_showing and _info_panel.is_open:

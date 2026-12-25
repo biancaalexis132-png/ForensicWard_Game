@@ -1,5 +1,14 @@
 # AI session handoff
 
+## Claude Code Chapter 1 story scenes — 2026-12-25
+
+- Objective: Bi's "make even better" after approving the painted opening: keep the story's pull inside the chapters, starting with Chapter 1.
+- Branch `claude/story-scenes-ch1` (draft PR to `claude/story-cutscenes`, #158), latest verified commit `6d6e602`.
+- Done: `story_beat` trigger, `StoryScenes` queue, three Chapter 1 scenes with 6 voiced, subtitled lines, tests. Full QA stages pass (see `docs/AI_HANDOFF.md` Log).
+- Bi approved the 6 lines (2026-12-25 04:14 UTC). Pending Bi: merge #158 first, then this PR (retarget to `main`). Mac look and listen.
+- Next exact step: apply wording changes and re-voice (`tools/audio/generate_voice.py <ids>`, `build_manifest.py`); rerun `test_story_scenes`, audio test. Then Chapters 2–5 scenes if asked.
+- Constraints: scenes follow story turns, never clinical actions (Bi found the split-screen after orders abrupt); owner art unchanged; no reveal before its scene. Last updated 2026-12-25.
+
 ## Claude Code story cutscenes — 2026-12-25
 
 - Objective: Bi asked for real story at the start, using the painted cutscenes with subtitles. Graphics and gameplay belong to the thread "Make the game more compelling".

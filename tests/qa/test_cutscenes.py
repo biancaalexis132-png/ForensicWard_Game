@@ -34,6 +34,10 @@ OWNER_APPROVED_CAMPAIGN = {
     **{f"cs_ch0{n}_title": "chapter_start" for n in (2, 3, 4, 5)},
     **{f"cs_ch0{n}_static_gn": "chapter_complete" for n in (1, 2, 3, 4, 5)},
     "cs_ch01_prologue": "new_game",  # Owner approved 2026-10-21; repainted at the owner's request 2026-12-25.
+    # Chapter 1 story scenes, asked for by the owner on 2026-12-25 ("make even better").
+    "cs_ch01_scene_handover": {"kind": "story_beat", "beat_id": "beat_b2_handover"},
+    "cs_ch01_scene_records": {"kind": "story_beat", "beat_id": "beat_b5_records"},
+    "cs_ch01_scene_night": {"kind": "story_beat", "beat_id": "beat_b6_intercom"},
 }
 
 
@@ -63,7 +67,8 @@ class CutsceneContractTests(unittest.TestCase):
                 if path.stem in OWNER_APPROVED_CAMPAIGN:
                     self.assertEqual(data["mode"], "campaign")
                     self.assertIs(data["approved"], True)
-                    self.assertEqual(data["trigger"], {"kind": OWNER_APPROVED_CAMPAIGN[path.stem]})
+                    expected = OWNER_APPROVED_CAMPAIGN[path.stem]
+                    self.assertEqual(data["trigger"], expected if isinstance(expected, dict) else {"kind": expected})
                     continue
                 self.assertEqual(data["mode"], "review_only")
                 self.assertIs(data["approved"], False, "only the owner approves a cutscene")
@@ -146,6 +151,20 @@ class CutsceneContractTests(unittest.TestCase):
                 self.assertIn(panel["layers"][0]["texture"], allowed)
                 self.assertNotIn(panel["layers"][0]["texture"], recap)
                 self.assertIn(panel["line_id"], self.lines, "every panel is narrated and subtitled")
+
+    def test_story_scenes_follow_real_beats(self):
+        for path in self.files:
+            data = load(path)
+            if data["trigger"]["kind"] != "story_beat":
+                continue
+            with self.subTest(cutscene=path.stem):
+                number = int(data["chapter_id"][2:])
+                story = load(ROOT / f"data/story_chapter{number}.json")
+                self.assertIn(data["trigger"]["beat_id"], [b["id"] for b in story["beats"]])
+                for panel in data["panels"]:
+                    self.assertEqual(len(panel["layers"]), 1, "no overlay painted on owner art")
+                    self.assertTrue(panel["layers"][0]["texture"].startswith("res://assets/cutscenes/static_gn_v1/"))
+                    self.assertIn(panel["line_id"], self.lines, "every panel is narrated and subtitled")
 
     def test_pilot_shape(self):
         data = load(CUTSCENES / "cs_ch01_first_shift_pilot.json")
