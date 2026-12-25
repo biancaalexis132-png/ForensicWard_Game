@@ -156,6 +156,17 @@
 					"flag": "records_question_linked"
 				}
 			]
+		},
+		{
+			"id": "beat_ch1_phone_rings",
+			"when": {
+				"note_saved": "pt_elias_ward"
+			},
+			"actions": [
+				{
+					"notify": "The phone at the nursing station is ringing."
+				}
+			]
 		}
 	],
 	"staff_lines": [
@@ -188,9 +199,63 @@
 		{
 			"staff_id": "staff_bennett",
 			"when": {
+				"flag": "ch1_phone_message_taken"
+			},
+			"text": "Thanks for taking that call. I've put the message in Elias's notes, so he can decide about contact when he's ready."
+		},
+		{
+			"staff_id": "staff_bennett",
+			"when": {
 				"note_saved": "pt_elias_ward"
 			},
 			"text": "I saw your note on Elias. Thank you. The night team will need it."
+		}
+	],
+	"interactions": [
+		{
+			"id": "interaction_ch1_relative_call",
+			"interactable_id": "NS_Phone",
+			"title": "Nursing station phone",
+			"body": "Nobody else is free, so you pick up. Switchboard puts a caller through: a woman who says she is Elias Ward's sister. She asks whether he is on this ward, and how he is doing.",
+			"when": {
+				"note_saved": "pt_elias_ward"
+			},
+			"options": [
+				{
+					"id": "share_progress",
+					"label": "Tell her how today's assessment went",
+					"response": "You stop yourself. You can't verify who she is, and Elias hasn't agreed to share anything about his care. Nothing about his assessment can go to a caller."
+				},
+				{
+					"id": "confirm_only",
+					"label": "Confirm he's here, but say nothing more",
+					"response": "Even saying that he is on the ward is personal information. Without his consent, you can't confirm whether he is here at all."
+				},
+				{
+					"id": "take_message",
+					"label": "Take her name and number for the team",
+					"flag": "ch1_phone_message_taken",
+					"response": "You explain that you can't confirm who is on the ward, take her name and number, and promise the message will reach the right people. You leave a note for Naomi."
+				},
+				{
+					"id": "call_back",
+					"label": "Ask her to call back another time",
+					"flag": "ch1_phone_call_back",
+					"response": "She sounds tired, but agrees to try again. His privacy is kept, though she hangs up not knowing if anyone will tell him she called."
+				}
+			],
+			"unavailable_body": "The phone is quiet. An extension list is taped beside it.",
+			"expires_when": {
+				"any": [
+					{
+						"flag": "ch1_phone_message_taken"
+					},
+					{
+						"flag": "ch1_phone_call_back"
+					}
+				]
+			},
+			"completed_body": "The phone is quiet now."
 		}
 	],
 	"sign_out": {

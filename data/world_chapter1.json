@@ -20,7 +20,8 @@
 		{"node": "OF_Document_TransferSummary", "type": "clue_pickup", "clue_id": "clue_transfer"},
 		{"node": "AR_Document_WardRoster1968", "type": "clue_pickup", "clue_id": "clue_roster"},
 		{"node": "W0B_AccessPanel", "type": "clue_terminal", "title": "Security Access Log", "clue_id": "clue_access"},
-		{"node": "NS_NoticeBoard", "type": "shift_signout", "title": "Shift handover board (sign out)"}
+		{"node": "NS_NoticeBoard", "type": "shift_signout", "title": "Shift handover board (sign out)"},
+		{"node": "NS_Phone", "type": "story_terminal", "title": "Nursing station phone"}
 	],
 	"characters": [
 		{"marker": "MARK_Character_DrVoss", "kind": "staff", "character_id": "staff_voss", "exit_after_talk": {"points": [[-0.273, -0.073], [-2.092, 0.977], [-1.292, 2.362]], "door": "door_office"}},
