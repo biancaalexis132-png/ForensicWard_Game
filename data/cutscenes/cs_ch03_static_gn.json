@@ -3,7 +3,7 @@
   "cutscene_id": "cs_ch03_static_gn",
   "chapter_id": "ch3",
   "source_scene_id": "CH03_FULL_CHAPTER",
-  "source": "Owner-approved Static Graphic-Novel Cutscenes Final v1 artwork (2026-10-19), panels copied unchanged into assets/cutscenes/static_gn_v1/. Static panels with transitions, music, captions from campaign.json and restrained push/pan only; no dialogue, no character animation. Owner chose the placement on 2026-10-19: a recap when the chapter is completed, so every reveal has already played. The chapter title cards stay at chapter start.",
+  "source": "Owner-approved Static Graphic-Novel Cutscenes Final v1 artwork (2026-10-19), panels copied unchanged into assets/cutscenes/static_gn_v1/. Static panels with transitions, music, captions from campaign.json and restrained push/pan only; no dialogue, no character animation. Owner chose the placement on 2026-10-19: a recap when the chapter is completed, so every reveal has already played. The chapter title cards stay at chapter start. On 2026-12-25 (owner asked for the game to open with the painted cutscenes) panels p01 moved out of the recap: the chapter's opening now shows its title panel.",
   "mode": "campaign",
   "approved": true,
   "trigger": {
@@ -18,38 +18,10 @@
   },
   "panels": [
     {
-      "id": "p01",
-      "duration_seconds": 6.5,
-      "transition": "fade_black",
-      "transition_seconds": 1.2,
-      "frame": "inset",
-      "layers": [
-        {
-          "texture": "res://assets/cutscenes/static_gn_v1/ch03/chapter_03_panel_01.png",
-          "parallax": 1.0
-        }
-      ],
-      "motion": {
-        "zoom_from": 1.0,
-        "zoom_to": 1.03,
-        "pan_from": [
-          0.0,
-          0.0
-        ],
-        "pan_to": [
-          -0.006,
-          0.0
-        ]
-      },
-      "caption_ref": null,
-      "line_id": null,
-      "narration_ref": "ch3:p01"
-    },
-    {
       "id": "p02",
       "duration_seconds": 5.5,
-      "transition": "dissolve",
-      "transition_seconds": 0.8,
+      "transition": "fade_black",
+      "transition_seconds": 1.0,
       "frame": "inset",
       "layers": [
         {

@@ -1,0 +1,29 @@
+{
+	"schema_version": "0.1",
+	"chapter": "ch2",
+	"provisional": false,
+	"_note": "Narration for the opening of Chapter 2 (The Missing Hours), cs_ch02_title, over the owner's painted chapter title panel. Recalls what the player has already seen and sets the chapter's stakes, revealing nothing the chapter has not played yet. Written 2026-12-25 at the owner's request for a stronger story; the owner approved the wording on 2026-12-25 (\"yes approve\", project thread \"Open the game with story cutscenes\"). Line IDs are stable: never reuse an ID for different wording.",
+	"clinical_review_status": "NOT_CLINICAL",
+	"speakers": {
+		"narrator": ""
+	},
+	"scenes": [
+		{
+			"id": "ch2_opening",
+			"beat": "Chapter 2 opening: the story so far and what is at stake",
+			"location": "chapter_opening",
+			"lines": [
+				{
+					"id": "ch2_open_01",
+					"speaker": "narrator",
+					"text": "Your first shift ended with a transfer request nobody would own, logged under a credential that should no longer work."
+				},
+				{
+					"id": "ch2_open_02",
+					"speaker": "narrator",
+					"text": "Today the patients still need you. But somewhere in the hospital's records, a stretch of night has gone missing, and someone has to ask why."
+				}
+			]
+		}
+	]
+}

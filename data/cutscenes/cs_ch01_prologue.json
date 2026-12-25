@@ -3,7 +3,7 @@
   "cutscene_id": "cs_ch01_prologue",
   "chapter_id": "ch1",
   "source_scene_id": "CH01_SCENE_01_NEW_BADGE",
-  "source": "New Game prologue: five plates from the review-only Chapter 1 pilot (assets/cutscenes/ch01_pilot, unchanged; the unapproved Naomi likeness and the records shelf are left out) with narrator lines from data/narrative/prologue_ch1.json. Arrival only: it does not repeat the Chapter 1 recap or show Ward Zero. Owner approved the plates and narration on 2026-10-21; plays once on New Game.",
+  "source": "New Game prologue over the owner's painted Chapter 1 illustrations (Static Graphic-Novel Cutscenes Final v1, assets/cutscenes/static_gn_v1/ch01_alt, byte-identical, single layer, no overlay) with narrated subtitles from data/narrative/prologue_ch1.json. The owner asked on 2026-12-25 for the game to open with these cutscenes and subtitles instead of the empty greybox plates. It sets up who you are, where you are and what is at stake, and stops before anything Chapter 1 reveals; the Chapter 1 recap now starts after the arrival, so no image plays twice. Plays once on New Game.",
   "mode": "campaign",
   "approved": true,
   "trigger": {
@@ -18,143 +18,15 @@
   },
   "panels": [
     {
-      "id": "p01_arrival",
-      "duration_seconds": 6.0,
+      "id": "p01_checkpoint",
+      "duration_seconds": 7.0,
       "transition": "fade_black",
       "transition_seconds": 1.5,
       "frame": "inset",
       "layers": [
         {
-          "texture": "res://assets/cutscenes/ch01_pilot/p01_staff_entry.png",
+          "texture": "res://assets/cutscenes/static_gn_v1/ch01_alt/original_01_first_shift_at_the_secure_hospital_checkpoint.png",
           "parallax": 1.0
-        },
-        {
-          "texture": "res://assets/cutscenes/ch01_pilot/glaze.png",
-          "parallax": 1.8
-        }
-      ],
-      "motion": {
-        "zoom_from": 1.0,
-        "zoom_to": 1.03,
-        "pan_from": [
-          0.0,
-          0.0
-        ],
-        "pan_to": [
-          -0.006,
-          0.0
-        ]
-      },
-      "caption_ref": "institution.name",
-      "line_id": "ch1_pro_01_arrival"
-    },
-    {
-      "id": "p02_badge",
-      "duration_seconds": 6.0,
-      "transition": "dissolve",
-      "transition_seconds": 1.5,
-      "frame": "inset",
-      "layers": [
-        {
-          "texture": "res://assets/cutscenes/ch01_pilot/p02_badge_door.png",
-          "parallax": 1.0
-        },
-        {
-          "texture": "res://assets/cutscenes/ch01_pilot/glaze.png",
-          "parallax": 1.8
-        }
-      ],
-      "motion": {
-        "zoom_from": 1.03,
-        "zoom_to": 1.0,
-        "pan_from": [
-          0.006,
-          0.0
-        ],
-        "pan_to": [
-          0.0,
-          0.0
-        ]
-      },
-      "caption_ref": null,
-      "line_id": "ch1_pro_02_badge"
-    },
-    {
-      "id": "p03_desk",
-      "duration_seconds": 6.0,
-      "transition": "dissolve",
-      "transition_seconds": 1.5,
-      "frame": "inset",
-      "layers": [
-        {
-          "texture": "res://assets/cutscenes/ch01_pilot/p03_office_desk.png",
-          "parallax": 1.0
-        },
-        {
-          "texture": "res://assets/cutscenes/ch01_pilot/glaze.png",
-          "parallax": 1.8
-        }
-      ],
-      "motion": {
-        "zoom_from": 1.0,
-        "zoom_to": 1.03,
-        "pan_from": [
-          0.0,
-          0.004
-        ],
-        "pan_to": [
-          0.0,
-          -0.004
-        ]
-      },
-      "caption_ref": null,
-      "line_id": "ch1_pro_03_desk"
-    },
-    {
-      "id": "p04_corridor",
-      "duration_seconds": 6.0,
-      "transition": "dissolve",
-      "transition_seconds": 1.5,
-      "frame": "inset",
-      "layers": [
-        {
-          "texture": "res://assets/cutscenes/ch01_pilot/p04_corridor.png",
-          "parallax": 1.0
-        },
-        {
-          "texture": "res://assets/cutscenes/ch01_pilot/glaze.png",
-          "parallax": 1.8
-        }
-      ],
-      "motion": {
-        "zoom_from": 1.03,
-        "zoom_to": 1.0,
-        "pan_from": [
-          -0.006,
-          0.0
-        ],
-        "pan_to": [
-          0.006,
-          0.0
-        ]
-      },
-      "caption_ref": null,
-      "line_id": "ch1_pro_04_corridor"
-    },
-    {
-      "id": "p05_start",
-      "duration_seconds": 6.0,
-      "transition": "dissolve",
-      "transition_seconds": 1.5,
-      "frame": "inset",
-      "layers": [
-        {
-          "texture": "res://assets/cutscenes/ch01_pilot/p07_corridor_return.png",
-          "parallax": 1.0
-        },
-        {
-          "texture": "res://assets/cutscenes/ch01_pilot/glaze.png",
-          "parallax": 1.8
         }
       ],
       "motion": {
@@ -165,12 +37,147 @@
           0.0
         ],
         "pan_to": [
+          -0.01,
+          0.0
+        ]
+      },
+      "caption_ref": "institution.name",
+      "line_id": "ch1_pro2_01_checkpoint"
+    },
+    {
+      "id": "p02_corridor",
+      "duration_seconds": 7.0,
+      "transition": "dissolve",
+      "transition_seconds": 1.5,
+      "frame": "inset",
+      "layers": [
+        {
+          "texture": "res://assets/cutscenes/static_gn_v1/ch01_alt/original_02_through_the_forensic_hospital_corridor.png",
+          "parallax": 1.0
+        }
+      ],
+      "motion": {
+        "zoom_from": 1.0,
+        "zoom_to": 1.06,
+        "pan_from": [
+          0.0,
+          0.0
+        ],
+        "pan_to": [
+          0.0,
+          -0.006
+        ]
+      },
+      "caption_ref": null,
+      "line_id": "ch1_pro2_02_corridor"
+    },
+    {
+      "id": "p03_file",
+      "duration_seconds": 7.0,
+      "transition": "dissolve",
+      "transition_seconds": 1.5,
+      "frame": "inset",
+      "layers": [
+        {
+          "texture": "res://assets/cutscenes/static_gn_v1/ch01_alt/original_03_forensic_file_review_at_dusk.png",
+          "parallax": 1.0
+        }
+      ],
+      "motion": {
+        "zoom_from": 1.06,
+        "zoom_to": 1.0,
+        "pan_from": [
+          0.012,
+          0.0
+        ],
+        "pan_to": [
+          0.0,
+          0.0
+        ]
+      },
+      "caption_ref": null,
+      "line_id": "ch1_pro2_03_file"
+    },
+    {
+      "id": "p04_archive",
+      "duration_seconds": 7.0,
+      "transition": "dissolve",
+      "transition_seconds": 1.5,
+      "frame": "inset",
+      "layers": [
+        {
+          "texture": "res://assets/cutscenes/static_gn_v1/ch01_alt/original_05_forensic_archive_investigation.png",
+          "parallax": 1.0
+        }
+      ],
+      "motion": {
+        "zoom_from": 1.0,
+        "zoom_to": 1.05,
+        "pan_from": [
+          -0.01,
+          0.0
+        ],
+        "pan_to": [
+          0.01,
+          0.0
+        ]
+      },
+      "caption_ref": null,
+      "line_id": "ch1_pro2_04_archive"
+    },
+    {
+      "id": "p05_door",
+      "duration_seconds": 7.0,
+      "transition": "dissolve",
+      "transition_seconds": 1.8,
+      "frame": "inset",
+      "layers": [
+        {
+          "texture": "res://assets/cutscenes/static_gn_v1/ch01_alt/original_07_nurse_at_the_locked_security_door.png",
+          "parallax": 1.0
+        }
+      ],
+      "motion": {
+        "zoom_from": 1.0,
+        "zoom_to": 1.08,
+        "pan_from": [
+          0.0,
+          0.0
+        ],
+        "pan_to": [
+          0.0,
+          0.0
+        ]
+      },
+      "caption_ref": null,
+      "line_id": "ch1_pro2_05_door"
+    },
+    {
+      "id": "p06_station",
+      "duration_seconds": 8.0,
+      "transition": "dissolve",
+      "transition_seconds": 1.5,
+      "frame": "inset",
+      "layers": [
+        {
+          "texture": "res://assets/cutscenes/static_gn_v1/ch01_alt/original_04_nursing_station_chart_handoff.png",
+          "parallax": 1.0
+        }
+      ],
+      "motion": {
+        "zoom_from": 1.04,
+        "zoom_to": 1.0,
+        "pan_from": [
+          0.008,
+          0.0
+        ],
+        "pan_to": [
           0.0,
           0.0
         ]
       },
       "caption_ref": "chapter.ch1.title",
-      "line_id": "ch1_pro_05_start"
+      "line_id": "ch1_pro2_06_station"
     }
   ]
 }
