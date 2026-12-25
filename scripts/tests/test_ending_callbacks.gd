@@ -4,7 +4,7 @@ extends TestCase
 ## Lines are gated until Bi approves them.
 
 const MAIN_SCENE: String = "res://scenes/main/Main.tscn"
-const IDS: Array[String] = ["ack_ch1_phone_visit_ch5", "ack_ch1_phone_late_ch5", "ack_ch3_time_logged_ch5"]
+const IDS: Array[String] = ["ack_ch5_phone_visit", "ack_ch5_phone_late", "ack_ch5_time_note"]
 
 var _main: Main
 
@@ -61,13 +61,13 @@ func test_data_is_valid_and_gated() -> void:
 func test_naomi_remembers_the_message() -> void:
 	Acknowledgements.override(_approved_copies())
 	await _play_to_chapter5({"ch1": ["ch1_phone_message_taken"]})
-	check_eq(str(Acknowledgements.pending(_director(), "staff_bennett").get("id", "")), "ack_ch1_phone_visit_ch5", "the visit")
+	check_eq(str(Acknowledgements.pending(_director(), "staff_bennett").get("id", "")), "ack_ch5_phone_visit", "the visit")
 
 
 func test_naomi_remembers_the_call_back() -> void:
 	Acknowledgements.override(_approved_copies())
 	await _play_to_chapter5({"ch1": ["ch1_phone_call_back"]})
-	check_eq(str(Acknowledgements.pending(_director(), "staff_bennett").get("id", "")), "ack_ch1_phone_late_ch5", "the late call")
+	check_eq(str(Acknowledgements.pending(_director(), "staff_bennett").get("id", "")), "ack_ch5_phone_late", "the late call")
 
 
 func test_voss_remembers_the_time_note_only_if_logged() -> void:
@@ -80,4 +80,4 @@ func test_voss_remembers_the_time_note_only_if_logged() -> void:
 	SaveManager.reset_all()
 	await runner.get_tree().process_frame
 	await _play_to_chapter5({"ch3": ["ch3_time_logged"]})
-	check_eq(str(Acknowledgements.pending(_director(), "staff_voss").get("id", "")), "ack_ch3_time_logged_ch5", "the time note")
+	check_eq(str(Acknowledgements.pending(_director(), "staff_voss").get("id", "")), "ack_ch5_time_note", "the time note")

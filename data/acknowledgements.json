@@ -283,7 +283,7 @@
 			"approved": true
 		},
 		{
-			"id": "ack_ch1_phone_visit_ch5",
+			"id": "ack_ch5_phone_visit",
 			"review_ref": "E1",
 			"chapter": "ch5",
 			"staff_id": "staff_bennett",
@@ -297,7 +297,7 @@
 			"approved": false
 		},
 		{
-			"id": "ack_ch1_phone_late_ch5",
+			"id": "ack_ch5_phone_late",
 			"review_ref": "E2",
 			"chapter": "ch5",
 			"staff_id": "staff_bennett",
@@ -311,7 +311,7 @@
 			"approved": false
 		},
 		{
-			"id": "ack_ch3_time_logged_ch5",
+			"id": "ack_ch5_time_note",
 			"review_ref": "E3",
 			"chapter": "ch5",
 			"staff_id": "staff_voss",
