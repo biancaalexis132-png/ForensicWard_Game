@@ -4,7 +4,7 @@
 	"title": "Chapter 1: The Admission",
 	"provisional": false,
 	"clinical_review_status": "PENDING",
-	"notes": "Drives the playable Chapter 1 slice (GDD §12 beats 1-3, 5, 6). Objectives are shown in order; the current one is the first neither complete nor expired (day-shift objectives expire when the night shift begins). Beats fire once. Staff lines were covered by the owner's narrative approval on 2026-10-19; clinical status stays PENDING. Beat 4 (second stable patient) needs a second authored patient and is not implemented.",
+	"notes": "Drives the playable Chapter 1 slice (GDD §12 beats 1-3, 5, 6). Objectives are shown in order; the current one is the first neither complete nor expired (day-shift objectives expire when the night shift begins). Beats fire once. Staff lines were covered by the owner's narrative approval on 2026-10-19; clinical status stays PENDING. Beat 4 (second stable patient) needs a second authored patient and is not implemented. beat_b5_records only sets the flag records_question_linked: it marks the moment the records question is linked, so the story scene cs_ch01_scene_records can follow it (2026-12-25).",
 	"objectives": [
 		{
 			"id": "obj_meet_bennett",
@@ -61,7 +61,7 @@
 		},
 		{
 			"id": "obj_sign_out",
-			"text": "Sign out at the nursing station handover board.",
+			"text": "Sign out at the nursing station handover board. Before the night is over, today's other admissions need accepted plans (EHR, Ward round).",
 			"complete_when": {
 				"shift": "night"
 			}
@@ -78,7 +78,7 @@
 		},
 		{
 			"id": "obj_end",
-			"text": "Sign out for the night at the handover board.",
+			"text": "Check every ward round plan is accepted (EHR, Ward round), then sign out for the night at the handover board.",
 			"complete_when": {
 				"flag": "chapter_complete"
 			}
@@ -108,7 +108,7 @@
 					}
 				]
 			},
-			"delay_minutes": 15,
+			"delay_minutes": 5,
 			"actions": [
 				{
 					"audio_event": "ch1_after_hours_intercom"
@@ -143,6 +143,17 @@
 						"group": "interviewA_observation_shutter",
 						"state": "closed"
 					}
+				}
+			]
+		},
+		{
+			"id": "beat_b5_records",
+			"when": {
+				"hypothesis_supported": "hyp_identity_reuse"
+			},
+			"actions": [
+				{
+					"flag": "records_question_linked"
 				}
 			]
 		}

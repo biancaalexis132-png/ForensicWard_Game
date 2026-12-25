@@ -1,0 +1,29 @@
+{
+	"schema_version": "0.1",
+	"chapter": "ch5",
+	"provisional": false,
+	"_note": "Narration for the opening of Chapter 5 (Beyond the Lines), cs_ch05_title, over the owner's painted chapter title panel. Recalls what the player has already seen and sets the chapter's stakes, revealing nothing the chapter has not played yet. Written 2026-12-25 at the owner's request for a stronger story; the owner approved the wording on 2026-12-25 (\"yes approve\", project thread \"Open the game with story cutscenes\"). Line IDs are stable: never reuse an ID for different wording.",
+	"clinical_review_status": "NOT_CLINICAL",
+	"speakers": {
+		"narrator": ""
+	},
+	"scenes": [
+		{
+			"id": "ch5_opening",
+			"beat": "Chapter 5 opening: the story so far and what is at stake",
+			"location": "chapter_opening",
+			"lines": [
+				{
+					"id": "ch5_open_01",
+					"speaker": "narrator",
+					"text": "The official record kept every contradiction, including a corridor that would not end where the plans said it should."
+				},
+				{
+					"id": "ch5_open_02",
+					"speaker": "narrator",
+					"text": "One more inspection has been authorized. After it, you will have to decide what Ashcroft does with what it knows."
+				}
+			]
+		}
+	]
+}

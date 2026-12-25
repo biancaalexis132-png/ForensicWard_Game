@@ -42,6 +42,9 @@ var _status: Label
 var _loading: Label
 ## Paths still loading in the background, and how many the preload started with.
 var _preloading: Array[String] = []
+## Loads the buttons stopped waiting for (timeout or a new preload); still collected on close,
+## so no loader thread outlives the title and races the game's own loads.
+var _abandoned: Array[String] = []
 var _preload_total: int = 0
 var _preload_time: float = 0.0
 ## Kept so the loaded resources stay cached until the game starts.
@@ -104,6 +107,7 @@ static func preload_paths() -> Array[String]:
 
 
 func start_preload(paths: Array[String]) -> void:
+	_abandoned.append_array(_preloading)
 	_preloading.clear()
 	_preload_time = 0.0
 	for path: String in paths.slice(0, MAX_PRELOAD):
@@ -134,7 +138,9 @@ func _process(delta: float) -> void:
 			push_warning("TitleScreen: could not preload %s" % path)
 			_preloading.erase(path)
 	if _preload_time > PRELOAD_TIMEOUT:
-		_preloading.clear()  # Never hold the player at the title; the rest loads on demand.
+		# Never hold the player at the title; close() still collects these loads.
+		_abandoned.append_array(_preloading)
+		_preloading.clear()
 	_update_loading()
 	_update_buttons()
 
@@ -170,8 +176,10 @@ func _exit_tree() -> void:
 ## Collects any background load still in flight, so none is left orphaned when
 ## the title closes early (tests, quitting) or the scene is freed.
 func _finish_preload() -> void:
-	for path: String in _preloading:
-		ResourceLoader.load_threaded_get(path)
+	for path: String in _abandoned + _preloading:
+		if ResourceLoader.load_threaded_get_status(path) != ResourceLoader.THREAD_LOAD_INVALID_RESOURCE:
+			ResourceLoader.load_threaded_get(path)
+	_abandoned.clear()
 	_preloading.clear()
 
 

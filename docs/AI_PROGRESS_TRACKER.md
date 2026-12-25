@@ -1,5 +1,25 @@
 # AI progress tracker
 
+## Chapter 1 story scenes — Claude Code (cloud), 2026-12-25
+
+| Task | State | Depends on | Paths | Validation | Next action |
+|---|---|---|---|---|---|
+| `story_beat` trigger and `StoryScenes` queue | Done, draft PR | #158 | `scripts/cutscene/{StoryScenes,CutsceneRegistry}.gd`, `Main.gd` | `test_story_scenes` 5/0, full QA | Bi merges after #158 |
+| Three Chapter 1 scenes (handover, records, night) | Done, draft PR | | `data/cutscenes/cs_ch01_scene_*.json`, `data/narrative/scenes_ch1.json` | `test_cutscenes.py`, audio 1790/0 | Bi reviews wording |
+| Combined Chapter 1 playthrough and pacing fixes | Done, draft PR 166 | | `data/story_chapter1.json`, `scripts/clinical/WardRounds.gd` | `test_ward_rounds` 11/0, `test_sprint3` 18/0, replay | Bi reviews |
+| Story scenes for Chapters 2–5 | Done, draft PR (`claude/story-scenes-ch2-5`) | #161 | `data/cutscenes/cs_ch0[2-5]_scene_*.json`, `data/narrative/scenes_ch2..5.json`, beats in `data/story_chapter2..5.json` | `test_story_scenes` 5/0, `test_cutscene` 21/0, audio 1830/0 | Approved by Bi; merging |
+| Three Chapter 1 scenes (handover, records, night) | Done, draft PR | | `data/cutscenes/cs_ch01_scene_*.json`, `data/narrative/scenes_ch1.json` | `test_cutscenes.py`, audio 1790/0 | Approved by Bi; merge after #158 |
+| Story scenes for Chapters 2–5 | Not started | Bi's go-ahead | `data/story_chapter2..5.json` beats | | Ask Bi |
+
+## Story cutscenes — Claude Code (cloud), 2026-12-25
+
+| Task | State | Depends on | Paths | Validation | Next action |
+|---|---|---|---|---|---|
+| Painted, narrated New Game prologue | Done, draft PR | | `data/cutscenes/cs_ch01_prologue.json`, `data/narrative/prologue_ch1.json`, `assets/cutscenes/static_gn_v1/ch01_alt/` | `test_presentation` 7/0, `test_cutscenes.py` 7/0 | Bi reviews wording and preview |
+| Painted, narrated Chapter 2–5 openings | Done, draft PR | | `data/cutscenes/cs_ch0[2-5]_title.json`, `data/narrative/opening_ch*.json` | `test_cutscene` 21/0 | Bi reviews wording |
+| Recaps trimmed so nothing plays twice | Done, draft PR | | `data/cutscenes/cs_ch0[1-5]_static_gn.json` | `test_narration` 11/0 | |
+| Opening art for a male psychiatrist | Blocked | New art needs Bi's approval | | | Ask Bi if wanted |
+
 ## Elias bedside encounter — Claude Code (cloud), 2026-11-05
 
 ## Make the game more compelling (Bi's roadmap) — Claude Code (cloud), 2026-11-05

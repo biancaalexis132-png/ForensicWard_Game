@@ -3,7 +3,7 @@
   "cutscene_id": "cs_ch03_title",
   "chapter_id": "ch3",
   "source_scene_id": "CH03_S01",
-  "source": "Chapter title card, approved by the owner 2026-10-19 and played when the chapter opens: environment plates only (tools/cutscenes/ch03_title_plates.json), no dialogue or character likeness.",
+  "source": "Chapter 3 opening over the owner's painted chapter title panel (Static Graphic-Novel Cutscenes Final v1, panel 01, unchanged, single layer), held across two narrated lines from data/narrative/opening_ch3.json: the story so far, then what is at stake. Replaces the greybox environment plates at the owner's request on 2026-12-25 (more story); the chapter recap now starts at panel 02 so the title panel does not play twice. The old plates stay in assets/cutscenes/ch03_title.",
   "mode": "campaign",
   "approved": true,
   "trigger": {
@@ -18,94 +18,58 @@
   },
   "panels": [
     {
-      "id": "p01_stairwell",
+      "id": "p01",
       "duration_seconds": 7.0,
       "transition": "fade_black",
       "transition_seconds": 1.2,
+      "frame": "inset",
       "layers": [
         {
-          "texture": "res://assets/cutscenes/ch03_title/p01_stairwell.png",
+          "texture": "res://assets/cutscenes/static_gn_v1/ch03/chapter_03_panel_01.png",
           "parallax": 1.0
-        },
-        {
-          "texture": "res://assets/cutscenes/ch03_title/glaze.png",
-          "parallax": 1.8
         }
       ],
       "motion": {
-        "zoom_from": 1.06,
-        "zoom_to": 1.02,
+        "zoom_from": 1.0,
+        "zoom_to": 1.035,
         "pan_from": [
-          0.015,
+          0.0,
           0.0
         ],
         "pan_to": [
-          -0.01,
-          0.0
-        ]
-      },
-      "caption_ref": "chapter.ch3.title",
-      "line_id": null
-    },
-    {
-      "id": "p02_sealed_corridor",
-      "duration_seconds": 6.0,
-      "transition": "dissolve",
-      "transition_seconds": 0.6,
-      "layers": [
-        {
-          "texture": "res://assets/cutscenes/ch03_title/p02_sealed_corridor.png",
-          "parallax": 1.0
-        },
-        {
-          "texture": "res://assets/cutscenes/ch03_title/glaze.png",
-          "parallax": 1.8
-        }
-      ],
-      "motion": {
-        "zoom_from": 1.02,
-        "zoom_to": 1.05,
-        "pan_from": [
-          -0.01,
-          0.005
-        ],
-        "pan_to": [
-          0.01,
+          -0.006,
           0.0
         ]
       },
       "caption_ref": null,
-      "line_id": null
+      "line_id": "ch3_open_01"
     },
     {
-      "id": "p03_historic_corridor",
-      "duration_seconds": 7.0,
-      "transition": "dissolve",
-      "transition_seconds": 0.6,
+      "id": "p01b",
+      "duration_seconds": 7.5,
+      "transition": "cut",
+      "transition_seconds": 0.0,
+      "frame": "inset",
       "layers": [
         {
-          "texture": "res://assets/cutscenes/ch03_title/p03_historic_corridor.png",
+          "texture": "res://assets/cutscenes/static_gn_v1/ch03/chapter_03_panel_01.png",
           "parallax": 1.0
-        },
-        {
-          "texture": "res://assets/cutscenes/ch03_title/glaze.png",
-          "parallax": 1.8
         }
       ],
       "motion": {
-        "zoom_from": 1.03,
+        "zoom_from": 1.035,
         "zoom_to": 1.07,
         "pan_from": [
-          0.0,
+          -0.006,
           0.0
         ],
         "pan_to": [
-          0.0,
-          -0.006
+          -0.012,
+          0.0
         ]
       },
       "caption_ref": null,
-      "line_id": null
+      "line_id": "ch3_open_02"
     }
   ]
 }

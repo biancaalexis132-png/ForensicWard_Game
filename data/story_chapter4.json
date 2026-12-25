@@ -4,7 +4,7 @@
 	"title": "Chapter 4: The Official Record",
 	"provisional": false,
 	"clinical_review_status": "PENDING",
-	"notes": "Revised CH04 (The Official Record). Proposed dialogue pending narrative review. Scenes 01, 02, 03 and 05: Voss's meeting keeps the transfer audit and the spatial survey as separate incident files; the junior summary's 'confirmed mapping error' is corrected with the first version kept; Rahman states the clinical boundary; an outside reviewer finds a time-order contradiction that cannot be removed without excluding an original. Scene 04 (optional, owner asked for the content gaps to be filled 2026-10-19): Mara's follow-up in Interview Room A after Rahman's boundary and before the door check, using the screenplay lines only; her care continues and nothing goes into the incident record. The executive producer approved this dialogue exactly as shown on 2026-10-19, including the insomnia, anxiety, daily functioning and follow-up wording. Scene 06 (optional): a personal call at the nursing station after the paper trail, from the contact chosen at the end of Chapter 2 (partner, friend, family, own reminder, or, when the player left the message or the save predates it, only a neutral break reminder so no relationship is assumed); accept support, keep it short or set a boundary; no patient or inquiry detail is shared. The Scene 09 corridor-loop reveal waits for the owner's approval of its effect. Scenes 07-08 (Door-state replication attempt, Institutional disagreement): a controlled, continuously watched check of the lift lobby doors; nothing happens during the watch, and the result cannot exclude an authorized entry between the original checks, so repeatability stays open (no 'corroborated' from repeated logs). Voss, Hale and Rahman agree patient care continues and the restriction stands; the player proposes external verification, a coordinated briefing or documented dissent; safety notifications happen regardless.",
+	"notes": "Revised CH04 (The Official Record). Proposed dialogue pending narrative review. Scenes 01, 02, 03 and 05: Voss's meeting keeps the transfer audit and the spatial survey as separate incident files; the junior summary's 'confirmed mapping error' is corrected with the first version kept; Rahman states the clinical boundary; an outside reviewer finds a time-order contradiction that cannot be removed without excluding an original. Scene 04 (optional, owner asked for the content gaps to be filled 2026-10-19): Mara's follow-up in Interview Room A after Rahman's boundary and before the door check, using the screenplay lines only; her care continues and nothing goes into the incident record. The executive producer approved this dialogue exactly as shown on 2026-10-19, including the insomnia, anxiety, daily functioning and follow-up wording. Scene 06 (optional): a personal call at the nursing station after the paper trail, from the contact chosen at the end of Chapter 2 (partner, friend, family, own reminder, or, when the player left the message or the save predates it, only a neutral break reminder so no relationship is assumed); accept support, keep it short or set a boundary; no patient or inquiry detail is shared. The Scene 09 corridor-loop reveal waits for the owner's approval of its effect. Scenes 07-08 (Door-state replication attempt, Institutional disagreement): a controlled, continuously watched check of the lift lobby doors; nothing happens during the watch, and the result cannot exclude an authorized entry between the original checks, so repeatability stays open (no 'corroborated' from repeated logs). Voss, Hale and Rahman agree patient care continues and the restriction stands; the player proposes external verification, a coordinated briefing or documented dissent; safety notifications happen regardless. beat_ch4_loop_briefed only sets a flag that marks a story turn, so the matching story scene (data/cutscenes/cs_ch04_scene_*.json) can follow it (2026-12-25).",
 	"objectives": [
 		{
 			"id": "obj_ch4_meeting",
@@ -174,6 +174,17 @@
 						"connection": "conn_w0_threshold",
 						"from": "zone_ward_zero"
 					}
+				}
+			]
+		},
+		{
+			"id": "beat_ch4_loop_briefed",
+			"when": {
+				"flag": "ch4_loop_protocol"
+			},
+			"actions": [
+				{
+					"flag": "ch4_loop_briefed"
 				}
 			]
 		}

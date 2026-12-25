@@ -1,0 +1,46 @@
+{
+	"schema_version": "0.1",
+	"chapter": "ch5",
+	"provisional": false,
+	"_note": "Narration for Chapter 5's story scenes (cutscenes with trigger story_beat): cs_ch05_scene_room, cs_ch05_scene_care. Each recalls only what the player has just seen or been told in that chapter, keeps patient care separate from the records inquiry, and states no diagnosis or unexplained event as fact. Written 2026-12-25 to continue the owner's \"make even better\" request; the owner approved the wording (\"i approve continue\", 2026-12-25 20:19 UTC). Line IDs are stable: never reuse an ID for different wording.",
+	"clinical_review_status": "NOT_CLINICAL",
+	"speakers": {
+		"narrator": ""
+	},
+	"scenes": [
+		{
+			"id": "ch5_scene_room",
+			"beat": "Two recordings show the observation room's inner door in two states over the same interval",
+			"location": "story_scene",
+			"lines": [
+				{
+					"id": "ch5_sc_room_01",
+					"speaker": "narrator",
+					"text": "Two recordings of the same inner door, over what looks like the same minutes. In one, it is shut. In the other, it stands open."
+				},
+				{
+					"id": "ch5_sc_room_02",
+					"speaker": "narrator",
+					"text": "Nobody opens that door to find out. Everyone who went down comes back up, and the recordings are sealed for the analyst."
+				}
+			]
+		},
+		{
+			"id": "ch5_scene_care",
+			"beat": "Naomi Bennett calls the player back to ward work that has nothing to do with the basement",
+			"location": "story_scene",
+			"lines": [
+				{
+					"id": "ch5_sc_care_01",
+					"speaker": "narrator",
+					"text": "Upstairs, a patient has questions about their plan, and a follow-up is due before the evening handoff."
+				},
+				{
+					"id": "ch5_sc_care_02",
+					"speaker": "narrator",
+					"text": "The basement can wait. The people on the ward cannot."
+				}
+			]
+		}
+	]
+}

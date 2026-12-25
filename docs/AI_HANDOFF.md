@@ -20,6 +20,9 @@ One row per branch that someone is working on. Claim the folders or files you wi
 
 | Workstream | Branch | Agent / session | Latest verified commit | Claimed files | State |
 |---|---|---|---|---|---|
+| Chapter 2–5 story scenes | `claude/story-scenes-ch2-5` (draft PR to `claude/story-scenes-ch1`) | Claude Code (cloud) | see PR | `data/cutscenes/cs_ch0[2-5]_scene_*.json`, `data/narrative/scenes_ch2..5.json`, seven flag-only beats in `data/story_chapter2..5.json`, new clips in `audio/voice/ch2..5/`, manifest; `test_story_scenes.gd`, `tests/qa/test_cutscenes.py` | Full QA stages pass; Bi approved the wording |
+| Chapter 1 story scenes (painted, narrated scenes at plot turns) | `claude/story-scenes-ch1` (draft PR to `claude/story-cutscenes`) | Claude Code (cloud) | `6d6e602` | `scripts/cutscene/StoryScenes.gd`, `CutsceneRegistry.gd` (`story_beat`), `data/cutscenes/cs_ch01_scene_*.json`, `data/narrative/scenes_ch1.json`, `beat_b5_records` in `data/story_chapter1.json`, new clips in `audio/voice/ch1/`, manifest; small edits to `Main.gd`; `test_story_scenes.gd`, one line each in `test_campaign.gd`, `test_cutscene.gd` | Full QA stages pass; Bi approved the wording |
+| Story cutscenes: painted, narrated New Game opening and chapter openings | `claude/story-cutscenes` (draft PR to `main`) | Claude Code (cloud) | `f3ba909` | `data/cutscenes/cs_ch01_prologue.json`, `cs_ch0[2-5]_title.json`, `cs_ch0[1-5]_static_gn.json`, `data/narrative/{prologue_ch1,opening_ch2..5}.json`, `assets/cutscenes/static_gn_v1/ch01_alt/`, new clips in `audio/voice/ch1..5/`, `audio/voice/voice_lines.json`, `audio/manifest.json`, `tools/cutscenes/import_static_graphic_novel.py`, `test_cutscene.gd`, `test_narration.gd`, `test_presentation.gd`, `tests/qa/test_cutscenes.py` | Approved by Bi 2026-12-25; ready for Bi to merge (#158) |
 | Live Naomi handover | `codex/live-naomi-handover` (#154) | Codex | `fb1919e` | `scripts/ui/InfoPanel.gd`, `scripts/tests/test_playtest_voice.gd` | CI passed, Mac visual and audio review pending |
 | Staff remember earlier choices | `claude/staff-remember-choices` (draft PR to `main`) | Claude Code (cloud) | see Log | `data/acknowledgements.json`, `scripts/narrative/Acknowledgements.gd`, `test_acknowledgements.gd`; 5 lines in `Character.gd` | Lines approved by Bi 2026-11-05 |
 | Elias meds and labs (approved by Bi 2026-11-05) | `claude/meds-labs-approved` (draft PR to `main`; #134 merged) | Claude Code (cloud) | see PR | `data/clinical_workups/*`, `scripts/clinical/ClinicalWorkup.gd`, `ClinicalOrders.result_for`, `scripts/tests/test_clinical_workup.gd` | Draft; locked in every build until approved. The "Flesh out the Elias encounter" session owns the encounter UI and `data/elias_encounter.json` |
@@ -689,6 +692,44 @@ Copy this block to the top of the log and fill every field. Write "none" rather 
 ```
 
 ## Log
+
+### 2026-12-25 05:30 UTC — Claude Code — combined Chapter 1 playthrough
+
+- Bi: "approved now make it even better". Merged PRs 157–164 on a local branch (not pushed), full suite 506/3 (the 3 were in the gameplay thread's PRs 160/164, since fixed there), and played Chapter 1 New Game to recap with a scripted real-time player.
+- Fixes: PR 166 (`claude/ch1-pacing`, from `main`): intercom 5 game minutes into the night instead of 15; sign-out objectives name the ward round; blocked notice lists names with commas. PR 161: `beat_b5_records` moved after the original beats and its `test_campaign` check matched to PR 164's. See `docs/handoffs/2026-12-25_claude_ch1_pacing.md` on PR 166.
+- Seen and fine: prologue 43 s into gameplay; handover scene right after Naomi's last line; records scene 1.3 s after the board closes; no scene ever cut into a screen or voiced line.
+- Next: Bi reviews PRs 162 (20 lines) and 166. Merge order for the stack: 158, 161, 162; 166 any time.
+
+### 2026-12-25 04:30 UTC (later) — Claude Code — Chapter 2–5 story scenes
+
+- Coordinator's go-ahead (not Bi's approval) to carry the Chapter 1 scenes on to Chapters 2–5 as a separate draft PR. Branch `claude/story-scenes-ch2-5`, stacked on `claude/story-scenes-ch1` (#161). Ten scenes, 20 voiced lines (`NOT_CLINICAL`): Ch2 Mara's question, the lobby door found ajar, the missing hours; Ch3 the threshold, the repeated route marker; Ch4 the paper trail, the loop briefing, the repeated panel; Ch5 the door in two states, back to ward work. Details: `docs/CUTSCENES.md` "Chapter story scenes", `docs/handoffs/2026-12-25_claude_story_scenes_ch2_5.md`.
+- Tests (Godot 4.7 Linux headless): `tests/qa/run.py`: Python OK, pharmacology 0 failures, QA 19/0/0, GLB 211/0, gameplay 487/2. Both failures were the new scene files missing `source_scene_id` (`test_cutscene`, `test_story_scenes`); fixed with the screenplay scene ids, then `test_cutscene` 21/0, `test_story_scenes` 5/0. By hand: boot OK, audio 1830/0, CH1_SEQUENCE_DONE, `test_cutscenes.py`, `test_audio_manifest.py`, `test_json.py` OK. One of six isolated `test_story_scenes` runs ended with `4 resources still in use at exit` (not seen in the full suite or the other five runs). No single end-to-end exit 0 claimed. Mac not run.
+- Next: (1) Bi reviews the 20 lines (`/mnt/project-files/story_cutscenes/chapters2to5_story_scenes_*`); (2) merge order #158, #161, this PR; retarget each to `main` as the one below merges.
+### 2026-12-25 04:15 UTC — Claude Code — Chapter 1 scene lines approved
+
+- Bi: "i approve" (project chat, 04:14 UTC), answering whether the 6 Chapter 1 scene lines in #161 work. Notes updated; #161 marked ready for review (hosted CI green on `7b1b7b4`). Bi merges after #158.
+
+### 2026-12-25 04:30 UTC — Claude Code — Chapter 1 story scenes
+
+- Bi: "make even better" after approving #158. Branch `claude/story-scenes-ch1` stacked on `claude/story-cutscenes`; latest verified commit `6d6e602`. Three painted, narrated scenes at Chapter 1's plot turns via a new `story_beat` cutscene trigger and `StoryScenes` queue (waits for no screen, menu, transition or dialogue; saved). Details: `docs/CUTSCENES.md` "Chapter story scenes", `docs/handoffs/2026-12-25_claude_story_scenes_ch1.md`.
+- Tests (Godot 4.7 Linux headless): runner: Python OK, pharmacology 0 failures, QA 19/0/0, GLB 211/0, gameplay 487/2. The 2 were `test_campaign` (exact Chapter 1 beat list) and `test_cutscene` (used `story_beat` as an example of an invalid trigger kind); both updated, then `test_campaign` 26/0, `test_cutscene` 21/0, `test_story_scenes` 5/0. Then by hand: boot OK, audio 1790/0, CH1_SEQUENCE_DONE, `test_cutscenes.py` OK. No single end-to-end exit 0 claimed. Mac not run.
+- Next: (1) Bi reviews the 6 lines (`/mnt/project-files/story_cutscenes/chapter1_story_scenes_*`); (2) retarget the PR to `main` after #158 merges; (3) same for Chapters 2–5 if Bi wants.
+
+### 2026-12-25 03:20 UTC — Claude Code — #158 approved
+
+- Bi: "yes approve" (project thread "Open the game with story cutscenes", 03:17 UTC), answering whether the 14 narration lines and the fixed female protagonist in the art are fine. Notes updated; PR #158 marked ready for review. Bi merges. Next round in this thread: painted, subtitled story beats inside Chapter 1.
+
+### 2026-12-25 later — Claude Code — #158 CI fix
+
+- Hosted CI on `147c069` logged one `ERROR: Parameter "t" is null` (dummy `texture_2d_initialize`) while patient models loaded after New Game; tests were 484/0. `805f77e` makes `TitleScreen` keep the threaded preloads it stops waiting for (timeout or restart) and collect them on close. Hosted `validate` passed on `805f77e`; PR #158 is mergeable. Waiting on Bi's review of the wording.
+
+### 2026-12-25 — Claude Code — painted, narrated New Game opening and chapter openings
+
+- Bi: "the game starting now has like no story ... start with the cut scenes ... we made them with images and we can just add subtitles". Branch `claude/story-cutscenes` from `main` `555a6fc`; latest verified commit `f3ba909`.
+- New Game prologue: six of Bi's painted alternate Chapter 1 illustrations (`assets/cutscenes/static_gn_v1/ch01_alt/`, byte-identical) with six new narrated, subtitled lines `ch1_pro2_01..06`, replacing five greybox renders. Chapters 2–5 open on their painted title panel with two narrated lines each (`data/narrative/opening_chN.json`). Recaps trimmed (Ch1 from panel 04, Ch2–5 from panel 02) so nothing plays twice. Narration is `NOT_CLINICAL`; wording awaits Bi. Details and rollback: `docs/CUTSCENES.md`, `docs/handoffs/2026-12-25_claude_story_cutscenes.md`.
+- Tests (Godot 4.7 stable Linux, headless): `python3 tests/qa/run.py` ran Python tests OK, pharmacology 0 failures, QA 19/0/0, GLB 211/0, then gameplay 481/3; the 3 were `test_narration` tests indexing the old recap panels, fixed and rerun (`FW_TEST_FILTER=test_narration` 11/0, `test_cutscene` 21/0, `test_presentation` 7/0, `test_title_screen` 4/0). Remaining stages run by hand: boot OK, audio 1778/0 (after a reimport for one re-voiced clip), CH1_SEQUENCE_DONE. No single end-to-end exit 0 is claimed. Mac not run.
+- Local-only: Piper model in `tools/audio/models/` and `sherpa-onnx==1.13.8` (not in `requirements.txt`).
+- Next: (1) Bi reviews the wording and preview (`/mnt/project-files/story_cutscenes/`); (2) edit lines in `data/narrative/*` and re-voice with `tools/audio/generate_voice.py <ids>` then `build_manifest.py`; (3) Mac look and listen.
 
 ### 2026-12-20 — Codex — Chapter 1 live handover (#154)
 
