@@ -147,6 +147,8 @@ func test_patients_admit_with_their_chapter_and_gate_its_close() -> void:
 	check(director.sign_out().is_empty(), "night sign-out is blocked")
 	check(not director.has_completed("ch1"), "chapter stays open")
 	check(WardRounds.blocked_message("ch1").contains("Daniel Ortiz"), "notice names the patients")
+	check(WardRounds.blocked_message("ch1").contains("Daniel Ortiz, Priya Natarajan,"), "names read as a list, not 'and ... and'")
+	check_eq(WardRounds._join_names(["A", "B"] as Array[String]), "A and B", "two names")
 	for id: String in WardRounds.admitted_case_ids():
 		var solved: Dictionary = _solve(WardRounds.get_case(id))
 		check(not WardRounds.submit_plan(id, solved["plan"]).is_empty(), "submission accepted for judging")
