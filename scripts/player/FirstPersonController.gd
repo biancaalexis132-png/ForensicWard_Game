@@ -1,9 +1,10 @@
 class_name FirstPersonController
 extends CharacterBody3D
-## FirstPersonController: WASD movement, mouse look, E to interact.
+## FirstPersonController: WASD movement, mouse look, E to interact, F for the
+## torch in the closed wing (PlayerTorch).
 ##
 ## Input actions (Project Settings > Input Map): move_forward, move_back,
-## move_left, move_right, sprint, interact. Mouse look works only while the
+## move_left, move_right, sprint, interact, torch. Mouse look works only while the
 ## mouse is captured; Main owns capture and calls set_input_enabled() when
 ## UI opens or closes. Head bob respects Settings "reduce_motion".
 
@@ -26,6 +27,7 @@ var _gravity: float = ProjectSettings.get_setting("physics/3d/default_gravity", 
 var _bob_time: float = 0.0
 var _focused: Interactable = null
 var _head_base_y: float = 0.0
+var _torch: PlayerTorch = null
 
 @onready var _head: Node3D = $Head
 @onready var _camera: Camera3D = $Head/Camera3D
@@ -35,6 +37,11 @@ var _head_base_y: float = 0.0
 func _ready() -> void:
 	_head_base_y = _head.position.y
 	_ray.add_exception(self)
+	_torch = PlayerTorch.attach(_camera)
+
+
+func get_torch() -> PlayerTorch:
+	return _torch
 
 
 func set_input_enabled(enabled: bool) -> void:
@@ -69,6 +76,9 @@ func _unhandled_input(event: InputEvent) -> void:
 	elif event.is_action_pressed("interact") and _focused != null:
 		_focused.interact(self)
 		refresh_focus_prompt() # e.g. "Open door" becomes "Close door".
+		get_viewport().set_input_as_handled()
+	elif event.is_action_pressed(PlayerTorch.ACTION) and _torch != null:
+		_torch.toggle()
 		get_viewport().set_input_as_handled()
 
 
