@@ -68,3 +68,26 @@ func test_applying_twice_adds_nothing_and_changes_no_state() -> void:
 	check_eq(SurfaceDetail.apply(_main.get_node("World")), 0, "a second pass adds nothing")
 	check_eq(_main.get_node("World").find_children(SurfaceDetail.NODE_PREFIX + "*", "MeshInstance3D", true, false).size(), count, "same overlays")
 	check_eq(SaveManager.capture_state(), before, "game state unchanged")
+
+
+func _zone_overlays(zone_id: String) -> Array[String]:
+	var world: AuthoredWorld = _main.get_node("World") as AuthoredWorld
+	if not world.has_zone(zone_id):
+		world.build_zone(zone_id, AuthoredWorld.load_zone_scenes(zone_id))
+	var props: Array[String] = []
+	for node: Node in world.get_zone_root(zone_id).find_children(SurfaceDetail.NODE_PREFIX + "*", "MeshInstance3D", true, false):
+		props.append(String(node.get_parent().get_parent().name))
+	return props
+
+
+func test_the_old_wing_and_ward_zero_keep_their_period_boards() -> void:
+	await runner.get_tree().process_frame
+	for zone_id: String in SurfaceDetail.PERIOD_ZONES:
+		check_eq(_zone_overlays(zone_id), [] as Array[String], zone_id + " has no modern signage")
+
+
+func test_a_switched_off_terminal_shows_no_lock_screen() -> void:
+	await runner.get_tree().process_frame
+	var props: Array[String] = _zone_overlays("zone_research_level")
+	check(not "PO_Terminal_Offline" in props, "the offline terminal stays dark")
+	check("OA_Terminal" in props, "working terminals still show their screen")
