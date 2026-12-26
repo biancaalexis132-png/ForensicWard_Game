@@ -1,5 +1,11 @@
 # AI session handoff
 
+## Claude Code merge of the finished work — 2026-12-25
+
+- Bi chose on a card for Claude to merge the finished PRs this once. Merged #157–#166 into `main` (now `b4e338b`). Full QA on that main: exit 0 (gameplay 516/0, audio 1868/0).
+- Then, on a second card from Bi: #167 (basement details), #169 (Chapter 5 remembers early choices) and this docs PR #168 merged. Open: Codex drafts #153, #155, #156.
+- Next exact step: Bi pulls `main` in `~/Developer/forensicward-release`, runs `tools/release/export_macos.sh` and plays. Never git on the SSK drive; never merge without Bi's explicit ask. Last updated 2026-12-25.
+
 ## Claude Code combined Chapter 1 playthrough — 2026-12-25
 
 - Objective: Bi's "make it even better": check how the open PRs feel together and fix pacing.
