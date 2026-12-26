@@ -695,6 +695,7 @@ Copy this block to the top of the log and fill every field. Write "none" rather 
 - Bi chose "Yes, merge them this once" on a decision card (20:28 UTC), after "i approve continue" to merging the finished work. The standing rule (Claude never merges) still holds for later work.
 - Merged with merge commits, each with green CI on its head: #157, #158, #159, #160, #166; then #161 and #162 after main was merged into each and CI passed again; then #163, #164, #165 (main merged in and CI green by the thread "Make the game more compelling"; both beats kept in `story_chapter1.json` and `story_chapter3.json`). Not merged: #167 (awaits Bi), #153/#155/#156 (Codex drafts).
 - Full QA on main `b4e338b` (Godot 4.7 stable Linux, headless): `tests/qa/run.py` exit 0: Python OK, pharmacology 0 failures, QA 19/0/0, GLB 211/0, gameplay 516/0, boot OK, audio 1868/0, CH1_SEQUENCE_DONE. Earlier, on `6b26a5a` (before #163–#165): exit 0, gameplay 502/0, audio 1830/0.
+- Later (2026-12-25 23:54 UTC), on a second card, Bi said yes to merging #167, #168 and #169 only. Merged #167, then #169 after main was merged in and CI passed again, then this docs PR #168.
 - Next: Bi builds `main` on the Mac (`docs/MAC_RELEASE_BUILD.md` §2–3) and plays New Game through Chapter 1.
 
 ### 2026-12-25 05:30 UTC — Claude Code — combined Chapter 1 playthrough
