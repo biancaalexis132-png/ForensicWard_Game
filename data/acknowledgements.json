@@ -281,6 +281,48 @@
 			},
 			"text": "Before handover: a woman rang asking for Elias again. Switchboard didn't know who to put her through to. If she calls back, I'll make sure the team gets her number.",
 			"approved": true
+		},
+		{
+			"id": "ack_ch5_phone_visit",
+			"review_ref": "E1",
+			"chapter": "ch5",
+			"staff_id": "staff_bennett",
+			"when": {
+				"chapter_flag": {
+					"chapter": "ch1",
+					"flag": "ch1_phone_message_taken"
+				}
+			},
+			"text": "Elias's sister came in for her visit this week. He sat with her the whole hour. I thought you'd want to know.",
+			"approved": true
+		},
+		{
+			"id": "ack_ch5_phone_late",
+			"review_ref": "E2",
+			"chapter": "ch5",
+			"staff_id": "staff_bennett",
+			"when": {
+				"chapter_flag": {
+					"chapter": "ch1",
+					"flag": "ch1_phone_call_back"
+				}
+			},
+			"text": "Elias's sister rang back in the end. The team has her number now. It took longer than it should have.",
+			"approved": true
+		},
+		{
+			"id": "ack_ch5_time_note",
+			"review_ref": "E3",
+			"chapter": "ch5",
+			"staff_id": "staff_voss",
+			"when": {
+				"chapter_flag": {
+					"chapter": "ch3",
+					"flag": "ch3_time_logged"
+				}
+			},
+			"text": "Your eleven-minute note from the first inspection is still in the file. Everything we've measured since has had to fit around it.",
+			"approved": true
 		}
 	]
 }

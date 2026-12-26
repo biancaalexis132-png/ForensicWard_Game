@@ -5408,6 +5408,14 @@
 		"fx": "dialogue",
 		"source_hash": "596fb55441370f0067d7f892ad92d993bbc76e8d"
 	},
+	"ch5_v_84380bab5e": {
+		"path": "audio/voice/ch5/ch5_v_84380bab5e.ogg",
+		"speaker": "staff_bennett",
+		"voice": "af_sarah",
+		"speed": 1.0,
+		"fx": "dialogue",
+		"source_hash": "48b18e32fa9478ac085eefcc5ab5c5fbdbfac60c"
+	},
 	"ch5_v_851d43a3b3": {
 		"path": "audio/voice/ch5/ch5_v_851d43a3b3.ogg",
 		"speaker": "staff_bennett",
@@ -5692,6 +5700,14 @@
 		"fx": "narration",
 		"source_hash": "97f483c50f42d190c1b1bce4af2f946871ef1c73"
 	},
+	"ch5_v_d4a5383e0b": {
+		"path": "audio/voice/ch5/ch5_v_d4a5383e0b.ogg",
+		"speaker": "staff_voss",
+		"voice": "bf_emma",
+		"speed": 0.92,
+		"fx": "dialogue",
+		"source_hash": "1ff9e81137f24fb234c138439dd93b3f61f310c2"
+	},
 	"ch5_v_d7b257e9ff": {
 		"path": "audio/voice/ch5/ch5_v_d7b257e9ff.ogg",
 		"speaker": "staff_hale",
@@ -5844,6 +5860,14 @@
 		"speed": 0.92,
 		"fx": "dialogue",
 		"source_hash": "0c99d021f54810800e8d8e5737581514b6f0b58d"
+	},
+	"ch5_v_f88609f2dd": {
+		"path": "audio/voice/ch5/ch5_v_f88609f2dd.ogg",
+		"speaker": "staff_bennett",
+		"voice": "af_sarah",
+		"speed": 1.0,
+		"fx": "dialogue",
+		"source_hash": "abd64718c6ae7c4755b4d00b20b1814dc5c51458"
 	},
 	"ch5_v_fc420e7bcb": {
 		"path": "audio/voice/ch5/ch5_v_fc420e7bcb.ogg",

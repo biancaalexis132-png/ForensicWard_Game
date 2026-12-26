@@ -12043,6 +12043,22 @@
 			"text": "And nobody forgets why this matters to the patients upstairs."
 		},
 		{
+			"file": "audio/voice/ch5/ch5_v_84380bab5e.ogg",
+			"category": "dialogue",
+			"duration_seconds": 5.821,
+			"ids": [
+				"ch5_v_84380bab5e"
+			],
+			"integration_status": "integrated",
+			"license": "Generated offline with Kokoro-82M v1.0 (Apache-2.0) via kokoro-onnx (MIT); phonemized at generation time by espeak-ng (GPL-3.0, bundled by espeakng-loader), which is not distributed with the game. Stock synthetic voice, not cloned from a real person.",
+			"location": "CH5 in-game panels and interviews",
+			"review_status": "pending_listening_review",
+			"sha256": "5e372c61b74172a5222c15d1c8045ff8e16cc3acc7c4f1a1e2c77494c99c5dc2",
+			"source": "Kokoro TTS voice 'af_sarah' speed 1.0, fx 'dialogue' (tools/audio/generate_voice.py)",
+			"speaker": "staff_bennett",
+			"text": "Elias's sister came in for her visit this week. He sat with her the whole hour. I thought you'd want to know."
+		},
+		{
 			"file": "audio/voice/ch5/ch5_v_851d43a3b3.ogg",
 			"category": "dialogue",
 			"duration_seconds": 5.12,
@@ -12539,6 +12555,22 @@
 			"text": "Ward Zero is sealed under documented restriction, with its evidence preserved and a periodic review."
 		},
 		{
+			"file": "audio/voice/ch5/ch5_v_d4a5383e0b.ogg",
+			"category": "dialogue",
+			"duration_seconds": 6.827,
+			"ids": [
+				"ch5_v_d4a5383e0b"
+			],
+			"integration_status": "integrated",
+			"license": "Generated offline with Kokoro-82M v1.0 (Apache-2.0) via kokoro-onnx (MIT); phonemized at generation time by espeak-ng (GPL-3.0, bundled by espeakng-loader), which is not distributed with the game. Stock synthetic voice, not cloned from a real person.",
+			"location": "CH5 in-game panels and interviews",
+			"review_status": "pending_listening_review",
+			"sha256": "9da20d7eb9772aa3b7a8770faeed2a40b8a7893b11d547cf9fa1d14975337d3b",
+			"source": "Kokoro TTS voice 'bf_emma' speed 0.92, fx 'dialogue' (tools/audio/generate_voice.py)",
+			"speaker": "staff_voss",
+			"text": "Your eleven-minute note from the first inspection is still in the file. Everything we've measured since has had to fit around it."
+		},
+		{
 			"file": "audio/voice/ch5/ch5_v_d7b257e9ff.ogg",
 			"category": "dialogue",
 			"duration_seconds": 5.086,
@@ -12825,6 +12857,22 @@
 			"source": "Kokoro TTS voice 'bf_emma' speed 0.92, fx 'dialogue' (tools/audio/generate_voice.py)",
 			"speaker": "staff_voss",
 			"text": "Then we prepare a factual referral."
+		},
+		{
+			"file": "audio/voice/ch5/ch5_v_f88609f2dd.ogg",
+			"category": "dialogue",
+			"duration_seconds": 5.845,
+			"ids": [
+				"ch5_v_f88609f2dd"
+			],
+			"integration_status": "integrated",
+			"license": "Generated offline with Kokoro-82M v1.0 (Apache-2.0) via kokoro-onnx (MIT); phonemized at generation time by espeak-ng (GPL-3.0, bundled by espeakng-loader), which is not distributed with the game. Stock synthetic voice, not cloned from a real person.",
+			"location": "CH5 in-game panels and interviews",
+			"review_status": "pending_listening_review",
+			"sha256": "3868334418f5ce69fa5d38bd47566e7d3714faf901898e034728b4c2c87e8f46",
+			"source": "Kokoro TTS voice 'af_sarah' speed 1.0, fx 'dialogue' (tools/audio/generate_voice.py)",
+			"speaker": "staff_bennett",
+			"text": "Elias's sister rang back in the end. The team has her number now. It took longer than it should have."
 		},
 		{
 			"file": "audio/voice/ch5/ch5_v_fc420e7bcb.ogg",
