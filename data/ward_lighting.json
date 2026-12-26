@@ -22,5 +22,13 @@
 			"ENV_PatientRoom_01": {"energy": 0.1, "color": "#b9c8ff"},
 			"ENV_PatientRoom_02": {"energy": 0.1, "color": "#b9c8ff"}
 		}
+	},
+	"period": {
+		"notes": "While the player is in the closed historic wing or Ward Zero, whatever the shift: dimmer, damp-grey fill and a thin haze. Their lights are never changed.",
+		"zones": ["zone_historic_sublevel", "zone_ward_zero"],
+		"ambient_energy": 0.16,
+		"ambient_color": "#8f9a90",
+		"fog_density": 0.045,
+		"fog_color": "#2e3330"
 	}
 }
