@@ -538,6 +538,21 @@
 					"id": "ch5_v_ee82ff0ae7",
 					"speaker": "staff_bennett",
 					"text": "You left on time last night. Good. Do it again."
+				},
+				{
+					"id": "ch5_v_84380bab5e",
+					"speaker": "staff_bennett",
+					"text": "Elias's sister came in for her visit this week. He sat with her the whole hour. I thought you'd want to know."
+				},
+				{
+					"id": "ch5_v_f88609f2dd",
+					"speaker": "staff_bennett",
+					"text": "Elias's sister rang back in the end. The team has her number now. It took longer than it should have."
+				},
+				{
+					"id": "ch5_v_d4a5383e0b",
+					"speaker": "staff_voss",
+					"text": "Your eleven-minute note from the first inspection is still in the file. Everything we've measured since has had to fit around it."
 				}
 			]
 		}
