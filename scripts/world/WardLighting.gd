@@ -6,7 +6,8 @@ extends Node
 ## warm, offices and patient rooms drop low, and the ambient fill turns cool.
 ## Rooms are told apart by the environment scene a light belongs to; scenes not
 ## listed in data/ward_lighting.json (the historic wing, Ward Zero) are never
-## touched. Flickering lights keep their pattern; only their level follows the room. Cosmetic only.
+## touched; while the player is down there the ambient fill dims and a thin haze
+## comes in (the "period" profile). Flickering lights keep their pattern; only their level follows the room. Cosmetic only.
 
 const DATA_PATH: String = "res://data/ward_lighting.json"
 const BASE_ENERGY: StringName = &"ward_lighting_energy"
@@ -19,6 +20,8 @@ var _environment: Environment = null
 var _shift: String = ""
 var _known: int = -1
 var _scan: float = 0.0
+var _zone: String = ""
+var _fog_built: Dictionary = {}
 
 
 func _ready() -> void:
@@ -27,7 +30,15 @@ func _ready() -> void:
 	_data = parsed if parsed is Dictionary else {}
 	EventBus.shift_changed.connect(func(_day: int, _s: String) -> void: apply())
 	EventBus.game_loaded.connect(func(_slot: int) -> void: apply())
+	EventBus.zone_changed.connect(func(zone_id: String, _previous: String) -> void:
+		_zone = zone_id
+		apply())
 	apply.call_deferred()
+
+
+## True while the player is in the closed historic wing or Ward Zero.
+func in_period_zone() -> bool:
+	return _zone in _data.get("period", {}).get("zones", [])
 
 
 ## Profile for the current shift: "day" or "night".
@@ -125,5 +136,19 @@ func _apply_ambient(world: Node, profile: Dictionary) -> void:
 		# A copy: the scene's Environment is shared by every instance.
 		holder.environment = holder.environment.duplicate()
 		_environment = holder.environment
-	_environment.ambient_light_energy = float(profile.get("ambient_energy", 0.3))
-	_environment.ambient_light_color = Color(str(profile.get("ambient_color", "#9ea8ad")))
+	if _fog_built.is_empty():
+		_fog_built = {"enabled": _environment.fog_enabled, "density": _environment.fog_density,
+				"color": _environment.fog_light_color}
+	# Down in the basement the fill and haze are the basement's, by day or night.
+	var period: Dictionary = _data.get("period", {})
+	var fill: Dictionary = period if in_period_zone() else profile
+	_environment.ambient_light_energy = float(fill.get("ambient_energy", 0.3))
+	_environment.ambient_light_color = Color(str(fill.get("ambient_color", "#9ea8ad")))
+	if in_period_zone():
+		_environment.fog_enabled = true
+		_environment.fog_density = float(period.get("fog_density", 0.04))
+		_environment.fog_light_color = Color(str(period.get("fog_color", "#2e3330")))
+	else:
+		_environment.fog_enabled = bool(_fog_built["enabled"])
+		_environment.fog_density = float(_fog_built["density"])
+		_environment.fog_light_color = _fog_built["color"]
